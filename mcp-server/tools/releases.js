@@ -105,7 +105,8 @@ export const RELEASE_TOOLS = [
       '["api", {deliverable: "web", version: "1.6.0"}] — omitted, the ones changed since their last release or already ' +
       'planned (an epic: the ones its work touched); freeze? — the dry run: per deliverable its last release, changes, ' +
       'suggested version, versionOnMain and bump (none|pr), the ordered plan, and checks (severity ok|info|warn|error; ' +
-      'canStart is false while any is an error: no deploy workflow, a version that already reached production, nothing ' +
+      'canStart is false while any is an error: no deploy workflow on a deliverable nothing bumps (one that needs a ' +
+      'bump only warns: its own CI deploys it when the bump merges), a version that already reached production, nothing ' +
       'picked, a run already going). Show the user the plan and checks before start); ' +
       'start (same arguments — starts it: a milestone run attaches a release at each version to the milestone, starts ' +
       'the deploy of deliverables main already has at that version, and bumps the rest one at a time (one bump per commit); ' +
