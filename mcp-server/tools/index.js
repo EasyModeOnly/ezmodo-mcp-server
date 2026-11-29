@@ -27,6 +27,7 @@ import { FOLDER_TOOLS } from './folders.js';
 import { ATTACHMENT_TOOLS } from './attachments.js';
 import { ENTITY_TOOLS } from './entities.js';
 import { LINK_TOOLS } from './links.js';
+import { JUDGE_TOOLS } from './judge.js';
 import { ACCESS_TOOLS } from './access.js';
 import { GRAPH_TOOLS } from './graph.js';
 import { TAG_TOOLS } from './tags.js';
@@ -75,6 +76,7 @@ export const TOOLS = [
   ...ATTACHMENT_TOOLS,
   ...ENTITY_TOOLS,
   ...LINK_TOOLS,
+  ...JUDGE_TOOLS,
   ...ACCESS_TOOLS,
   ...GRAPH_TOOLS,
   ...TAG_TOOLS,

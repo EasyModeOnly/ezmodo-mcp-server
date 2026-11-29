@@ -96,6 +96,8 @@ export const READ_ONLY_TOOLS = new Set([
   'resolve_concepts',
   // POST to refs/resolve, mounted behind OptionalReadScopeMiddleware (E-335).
   'resolve_refs',
+  // POST to judge (E:350), behind OptionalReadScopeMiddleware; answers only, stores nothing.
+  'decide',
   'search_epics',
   'search_features',
   'search_tasks',

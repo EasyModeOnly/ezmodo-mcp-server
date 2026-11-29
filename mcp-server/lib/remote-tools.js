@@ -168,6 +168,8 @@ export const REMOTE_SAFE_TOOLS = Object.freeze([
   'resolve_link_suggestions',
   'resolve_links',
   'resolve_refs',
+  // E:350 T:4147: API-only; remote callers pass projectId (no checkout to default from).
+  'decide',
   'resolve_unmapped',
   'manage_plan_proposal',
   'run_agent_now',

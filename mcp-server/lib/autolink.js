@@ -92,14 +92,19 @@ export function partitionProposals(proposals = []) {
   const autoLinked = [];
   const linkSuggestions = [];
   for (const p of proposals) {
-    (p?.autoApplies ? autoLinked : linkSuggestions).push({
+    const entry = {
       targetType: p.targetType,
       targetId: p.targetId,
       linkType: p.linkType,
       rule: p.rule,
       confidence: p.confidence,
       evidence: p.evidence,
-    });
+    };
+    // E:350 T:4146: a shared-path suggestion ranked by the judge carries its
+    // probability and the examples behind it. Advisory: still a suggestion.
+    if (typeof p.probability === 'number') entry.probability = p.probability;
+    if (Array.isArray(p.judgeEvidence) && p.judgeEvidence.length > 0) entry.judgeEvidence = p.judgeEvidence;
+    (p?.autoApplies ? autoLinked : linkSuggestions).push(entry);
   }
   return { autoLinked, linkSuggestions };
 }

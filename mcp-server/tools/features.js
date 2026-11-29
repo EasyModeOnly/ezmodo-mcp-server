@@ -27,7 +27,9 @@ export const FEATURE_TOOLS = [
     name: 'manage_feature',
     description: 'Create, update, or delete a Feature (a durable product capability), or link/unlink it ' +
       'to existing work artifacts. Features are org-level and live on a separate axis from work — they ' +
-      'LINK to epics/tasks/milestones/etc., they do not contain them.',
+      'LINK to epics/tasks/milestones/etc., they do not contain them. A create may return ' +
+      '`possibleDuplicates: [{ref, title, probability}]`: existing features the judge thinks this one ' +
+      'duplicates. Advisory; the feature is already created. Search with search_features BEFORE creating.',
     inputSchema: {
       type: 'object',
       properties: {

@@ -30,7 +30,11 @@ export const TASK_TOOLS = [
       'search_features), and pass changedFiles — the files resolve to the features that own those paths. ' +
       '"link_commit" also applies the commit to the project\'s context manifest (added, modified, deleted ' +
       'and renamed files) and returns `manifest.needsSummary`: write a summary for each of those paths ' +
-      'with update_manifest_entries. Pass updateManifest:false to skip the manifest. ' + REF_HINT,
+      'with update_manifest_entries. Pass updateManifest:false to skip the manifest. ' +
+      'A create may return `possibleDuplicates: [{ref, title, probability}]`: existing tasks the ' +
+      'judge thinks this one duplicates, from the project\'s own history. Advisory only, and the task ' +
+      'is already created: look at them, and if one is the same work, say so to your person rather ' +
+      'than continuing on the new one. Absent means no confident match, not proof there is none. ' + REF_HINT,
     inputSchema: {
       type: 'object',
       properties: {

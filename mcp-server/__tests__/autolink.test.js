@@ -95,6 +95,18 @@ describe('partitionProposals', () => {
     expect(linkSuggestions[0].confidence).toBe(0.7);
   });
 
+  it('keeps the judge\'s ranking on shared-path suggestions (T:4146), and stays a suggestion', () => {
+    const ev = [{ ref: 'web/T:3', label: 'f2', similarity: 0.91 }];
+    const { autoLinked, linkSuggestions } = partitionProposals([
+      { targetType: 'feature', targetId: 'f2', autoApplies: false, rule: 'code.path_to_feature', probability: 0.7, judgeEvidence: ev },
+      { targetType: 'feature', targetId: 'f1', autoApplies: false, rule: 'code.path_to_feature' },
+    ]);
+    expect(autoLinked).toHaveLength(0);
+    expect(linkSuggestions[0]).toMatchObject({ targetId: 'f2', probability: 0.7, judgeEvidence: ev });
+    expect(linkSuggestions[1]).not.toHaveProperty('probability');
+    expect(linkSuggestions[1]).not.toHaveProperty('judgeEvidence');
+  });
+
   it('handles an empty or absent list', () => {
     expect(partitionProposals()).toEqual({ autoLinked: [], linkSuggestions: [] });
     expect(partitionProposals([])).toEqual({ autoLinked: [], linkSuggestions: [] });

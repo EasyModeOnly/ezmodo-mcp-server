@@ -6,6 +6,7 @@
  * Each manage_* handler dispatches to internal helpers based on action param.
  */
 
+import * as judgeHandlers from './judge.js';
 import * as organizationHandlers from './organizations.js';
 import * as projectHandlers from './projects.js';
 import * as epicHandlers from './epics.js';
@@ -177,6 +178,7 @@ export const HANDLERS = {
   list_links: linkHandlers.listLinks,
   resolve_links: linkHandlers.resolveLinks,
   resolve_refs: linkHandlers.resolveRefs,
+  decide: judgeHandlers.decide,
   preview_links: linkHandlers.previewLinks,
 
   // Entity access control (#2170) — polymorphic over the types the access
