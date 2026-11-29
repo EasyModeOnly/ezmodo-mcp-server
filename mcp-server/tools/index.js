@@ -50,6 +50,7 @@ import { AGENT_TOOLS } from './agents.js';
 import { RECURRING_TASK_TOOLS } from './recurring-tasks.js';
 import { WORK_TEMPLATE_TOOLS } from './work-templates.js';
 import { AUTH_TOOLS } from './auth.js';
+import { CODE_OPS_TOOLS } from './code-ops.js';
 
 export const TOOLS = [
   // First in the list on purpose: it is the one tool that works before the
@@ -96,4 +97,6 @@ export const TOOLS = [
   ...ACTIVITY_TOOLS,
   ...FACT_TOOLS,
   ...AGENT_TOOLS,
+  // Local only (E-356): see lib/remote-tools.js and tools/code-ops.js.
+  ...CODE_OPS_TOOLS,
 ];

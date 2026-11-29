@@ -1,0 +1,12 @@
+{
+  "//": "Lets tsserver see this package as one project, so code operations (E-356) find references across files. Without it tsserver builds an inferred project from the open files only and found 1 of 537 references to callEzmodoAPI (T:4160).",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2022",
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true
+  },
+  "exclude": ["node_modules", "coverage"]
+}

@@ -50,6 +50,14 @@ export const LOCAL_ONLY_TOOLS = Object.freeze([
   // container.
   'authenticate',
   'detect_git_repository',
+  // Code operations (E-356, DEC:258): they need the files and write the
+  // working tree, so they mean nothing in a container and must never run
+  // there. Also hidden locally outside a tracked checkout (create-server.js).
+  'find_references',
+  'go_to_definition',
+  'rename_symbol',
+  'move_file',
+  'organize_imports',
   'get_current_project_context',
   'initialize_project_context',
   'list_project_worktrees',

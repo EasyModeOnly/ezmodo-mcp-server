@@ -34,6 +34,8 @@ import {
 import { getInstructions } from './instructions.js';
 import { getApiKey } from './env.js';
 import { startSignIn as defaultStartSignIn } from '../handlers/auth.js';
+import { CODE_OPS_TOOL_NAMES } from '../tools/code-ops.js';
+import { isCodeOpsAvailable } from './code-ops/checkout.js';
 
 /**
  * @param {object} [options]
@@ -89,8 +91,15 @@ function toText(value) {
   return JSON.stringify(value);
 }
 
-export function createServer({ surface = 'local', startSignIn = defaultStartSignIn } = {}) {
+export function createServer({ surface = 'local', startSignIn = defaultStartSignIn, codeOps } = {}) {
   const log = getLogger();
+
+  // Code operations (E-356) are local-only twice over: remote-tools.js keeps
+  // them off the connector, and here the local server lists them only when
+  // it runs in a git checkout EzModo tracks (DEC:258), since they do nothing
+  // anywhere else. `codeOps` overrides the detection for tests.
+  const codeOpsHere = surface !== 'remote' && (codeOps ?? isCodeOpsAvailable());
+  const codeOpsNames = new Set(CODE_OPS_TOOL_NAMES);
 
   // Filtered ONCE here rather than at each call site, so listing and dispatch
   // cannot disagree. They must agree: filtering only tools/list would leave
@@ -98,7 +107,7 @@ export function createServer({ surface = 'local', startSignIn = defaultStartSign
   // which is the failure this whole module exists to prevent.
   const tools = (
     surface === 'remote' ? TOOLS.filter((tool) => isRemoteSafe(tool.name)).map(withoutRefusedArgs) : TOOLS
-  ).map(annotate);
+  ).filter((tool) => codeOpsHere || !codeOpsNames.has(tool.name)).map(annotate);
   const available = new Set(tools.map((tool) => tool.name));
 
   const server = new Server(
@@ -122,6 +131,12 @@ export function createServer({ surface = 'local', startSignIn = defaultStartSign
     // refused even though HANDLERS still contains it.
     if (!available.has(name)) {
       const handler = HANDLERS[name];
+      if (handler && surface !== 'remote' && codeOpsNames.has(name)) {
+        throw new Error(
+          `Tool "${name}" runs only in a local git checkout that EzModo tracks (.ezmodo/config.json), ` +
+            'and this server was not started in one.'
+        );
+      }
       if (handler) {
         log.warn('Refused a tool not served on this surface', { tool: name, surface });
         throw new Error(

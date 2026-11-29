@@ -49,6 +49,7 @@ import * as recurringTaskHandlers from './recurring-tasks.js';
 import * as workTemplateHandlers from './work-templates.js';
 import { manageWorktree, listProjectWorktrees } from '../lib/worktree-tools.js';
 import { authenticate } from './auth.js';
+import * as codeOpsHandlers from './code-ops.js';
 
 /**
  * Map of tool names to handler functions
@@ -56,6 +57,12 @@ import { authenticate } from './auth.js';
  */
 export const HANDLERS = {
   authenticate,
+  // Code operations, local only (E-356)
+  find_references: codeOpsHandlers.findReferences,
+  go_to_definition: codeOpsHandlers.goToDefinition,
+  rename_symbol: codeOpsHandlers.renameSymbol,
+  move_file: codeOpsHandlers.moveFile,
+  organize_imports: codeOpsHandlers.organizeImports,
   // Organizations
   get_organization: organizationHandlers.getOrganization,
 

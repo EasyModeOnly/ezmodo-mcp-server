@@ -32,6 +32,9 @@ export const READ_ONLY_TOOLS = new Set([
   'catch_up',
   'detect_git_repository',
   'estimate_task',
+  // Code operations that only ask the language server (E-356).
+  'find_references',
+  'go_to_definition',
   'evaluate_feature_flag',
   'get_access',
   'get_ai_insights',
