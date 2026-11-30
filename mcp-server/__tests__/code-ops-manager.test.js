@@ -11,7 +11,7 @@ import { PassThrough } from 'node:stream';
 
 import { LspConnection } from '../lib/code-ops/lsp-connection.js';
 import { LanguageServerManager } from '../lib/code-ops/server-manager.js';
-import { DART, GO, TYPESCRIPT, NotAvailableError, languageForFile } from '../lib/code-ops/languages.js';
+import { DART, GO, TSLS_VERSION, TYPESCRIPT, NotAvailableError, languageForFile, scriptRuntime } from '../lib/code-ops/languages.js';
 import { LocalOnlyError, isCodeOpsAvailable, resolveCheckout, resolveInRoot } from '../lib/code-ops/checkout.js';
 import { fakeLanguage, makeCheckout, spawnWithEnv } from './code-ops-helpers.js';
 
@@ -113,6 +113,62 @@ describe('languages', () => {
     const { command, args } = TYPESCRIPT.resolveServer({});
     expect(command).toBe(process.execPath);
     expect(args[0]).toMatch(/typescript-language-server[/\\]lib[/\\]cli\.mjs$/);
+  });
+
+  describe('typescript-language-server outside a node install (T:4169)', () => {
+    let dir;
+    const exe = (name) => writeFileSync(path.join(dir, name), '#!/bin/sh\n', { mode: 0o755 });
+    // A bun-compiled CLI: bun is running, execPath is the ezmodo binary.
+    const compiled = { versions: { bun: '1.3.0' }, execPath: '/usr/local/bin/ezmodo' };
+    const notShipped = { bundled: () => '/build-machine/node_modules/typescript-language-server/lib/cli.mjs' };
+    beforeEach(() => { dir = realpathSync(mkdtempSync(path.join(tmpdir(), 'bin-'))); });
+    afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+    it('pins the npx fallback to the version package.json ships', () => {
+      const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+      expect(pkg.dependencies['typescript-language-server']).toBe(TSLS_VERSION);
+    });
+
+    it('runs the shipped script with node from PATH in a compiled binary, never the binary itself', () => {
+      exe('node');
+      const shipped = path.join(dir, 'cli.mjs');
+      writeFileSync(shipped, '');
+      const r = TYPESCRIPT.resolveServer({ PATH: dir }, { ...compiled, bundled: () => shipped });
+      expect(r).toEqual({ command: path.join(dir, 'node'), args: [shipped, '--stdio'] });
+    });
+
+    it('uses bun itself under bun run', () => {
+      expect(scriptRuntime({ PATH: '' }, { versions: { bun: '1.3.0' }, execPath: '/home/u/.bun/bin/bun' })).toBe('/home/u/.bun/bin/bun');
+      expect(scriptRuntime({ PATH: '' }, { versions: {}, execPath: '/usr/bin/node' })).toBe('/usr/bin/node');
+    });
+
+    it('falls back to one on PATH when the shipped copy is not on disk', () => {
+      exe('typescript-language-server');
+      exe('npx');
+      const r = TYPESCRIPT.resolveServer({ PATH: dir }, { ...compiled, ...notShipped });
+      expect(r).toEqual({ command: path.join(dir, 'typescript-language-server'), args: ['--stdio'] });
+    });
+
+    it('then to npx at the pinned version', () => {
+      exe('npx');
+      const r = TYPESCRIPT.resolveServer({ PATH: dir }, { ...compiled, ...notShipped });
+      expect(r).toEqual({ command: path.join(dir, 'npx'), args: ['-y', `typescript-language-server@${TSLS_VERSION}`, '--stdio'] });
+    });
+
+    it('says what to install when there is no node at all', () => {
+      let err;
+      try { TYPESCRIPT.resolveServer({ PATH: dir }, { ...compiled, ...notShipped }); } catch (e) { err = e; }
+      expect(err).toBeInstanceOf(NotAvailableError);
+      expect(err.fix).toMatch(/Node\.js/);
+      expect(err.fix).toMatch(/@ezmodo\/mcp-server/);
+    });
+
+    it('runs an explicit EZMODO_TSLS_PATH script with a real runtime', () => {
+      exe('node');
+      const r = TYPESCRIPT.resolveServer({ PATH: dir, EZMODO_TSLS_PATH: '/opt/tsls/cli.mjs' }, compiled);
+      expect(r.command).toBe(path.join(dir, 'node'));
+      expect(TYPESCRIPT.resolveServer({ EZMODO_TSLS_PATH: '/opt/tsls/bin' }).command).toBe('/opt/tsls/bin');
+    });
   });
 });
 

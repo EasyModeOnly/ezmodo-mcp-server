@@ -126,9 +126,17 @@ const TS_LANGUAGE_IDS = {
  * TypeScript: tsserver comes from the project, because typescript 7 has no
  * tsserver at all and a different version would disagree with the project's
  * own type-check.
+ *
+ * The legacy CLI bundles this server into a bun-compiled binary (T:4169),
+ * which changes two things. The package is not on the user's disk (the path
+ * bun recorded is the build machine's), so resolution falls back to PATH and
+ * then to npx at the pinned version. And process.execPath is the ezmodo
+ * binary, not a JavaScript runtime: handing it cli.mjs ran `ezmodo <path>`
+ * ("unknown command"). Under bun a script is run with node from PATH instead.
  */
-function resolveTsls(env) {
-  if (env.EZMODO_TSLS_PATH) return env.EZMODO_TSLS_PATH;
+export const TSLS_VERSION = '5.3.0';
+
+function bundledTsls() {
   try {
     const require = createRequire(import.meta.url);
     const pkg = require.resolve('typescript-language-server/package.json');
@@ -136,6 +144,43 @@ function resolveTsls(env) {
   } catch {
     return null;
   }
+}
+
+/**
+ * The program that runs a .js/.mjs file. Under node, node itself. Under bun,
+ * the bun executable when this is `bun run`, or node from PATH when this is a
+ * compiled binary, whose execPath only knows the CLI's own commands.
+ */
+export function scriptRuntime(env, { versions = process.versions, execPath = process.execPath } = {}) {
+  if (!versions.bun) return execPath;
+  if (/^bun(\.exe)?$/i.test(path.basename(execPath))) return execPath;
+  return findOnPath('node', env.PATH);
+}
+
+const isScript = (file) => file.endsWith('.js') || file.endsWith('.mjs');
+
+/**
+ * How to start typescript-language-server, or null. In order: an explicit
+ * EZMODO_TSLS_PATH, the copy installed with this package, one on PATH, then
+ * npx at the pinned version (downloaded once, then cached by npm).
+ */
+export function resolveTsls(env, { bundled = bundledTsls, ...runtime } = {}) {
+  const scriptCommand = (file) => {
+    if (!isScript(file)) return { command: file, args: ['--stdio'] };
+    const js = scriptRuntime(env, runtime);
+    return js ? { command: js, args: [file, '--stdio'] } : null;
+  };
+  if (env.EZMODO_TSLS_PATH) return scriptCommand(env.EZMODO_TSLS_PATH);
+  const shipped = bundled();
+  if (shipped && existsSync(shipped)) {
+    const started = scriptCommand(shipped);
+    if (started) return started;
+  }
+  const onPath = findOnPath('typescript-language-server', env.PATH);
+  if (onPath) return { command: onPath, args: ['--stdio'] };
+  const npx = findOnPath('npx', env.PATH);
+  if (npx) return { command: npx, args: ['-y', `typescript-language-server@${TSLS_VERSION}`, '--stdio'] };
+  return null;
 }
 
 /** The project's own typescript package directory, searched upward to the root. */
@@ -158,17 +203,15 @@ export const TYPESCRIPT = Object.freeze({
     return pkg ? { folder: pkg, projectKind: 'inferred' } : null;
   },
   missingProjectMessage: 'no tsconfig.json, jsconfig.json or package.json between this file and the repository root',
-  resolveServer(env = process.env) {
-    const cli = resolveTsls(env);
-    if (!cli || !existsSync(cli)) {
+  resolveServer(env = process.env, deps) {
+    const server = resolveTsls(env, deps);
+    if (!server) {
       throw new NotAvailableError(
-        'typescript-language-server is not installed with @ezmodo/mcp-server',
-        { language: 'typescript', fix: 'npm install (in the checkout that runs the MCP server) or reinstall @ezmodo/mcp-server' }
+        'typescript-language-server is not available: it is not installed with this server, not on PATH, and there is no Node.js (npx) to fetch it',
+        { language: 'typescript', fix: `install Node.js 20 or later, or npm install -g typescript-language-server@${TSLS_VERSION}; or use the plugin's server (npx -y -p @ezmodo/mcp-server@latest ezmodo-mcp-server), which ships it` }
       );
     }
-    return cli.endsWith('.js') || cli.endsWith('.mjs')
-      ? { command: process.execPath, args: [cli, '--stdio'] }
-      : { command: cli, args: ['--stdio'] };
+    return server;
   },
   prerequisites(folder, _env, root) {
     const ts = findTypeScript(folder, root || folder);
