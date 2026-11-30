@@ -23,7 +23,8 @@ export const JUDGE_TOOLS = [
       '`probabilities` (or per-candidate `probability`), `confidence`, the `threshold` it had to clear, ' +
       '`evidence` (the decided examples that voted, as refs; null ref = an example you cannot open) and ' +
       '`examples`. "unsure" comes with a `reason`: no_examples, too_few_close_examples, below_threshold, ' +
-      'not_measured (thresholds not yet measured offline), not_in_plan, unknown_question. Unsure means ' +
+      'not_measured (thresholds not yet measured offline), switched_off (the question is turned off ' +
+      'for this workspace; duplicate is off for now), not_in_plan, unknown_question. Unsure means ' +
       'decide yourself or ask your person, never treat it as "no".\n\n' +
       'WHEN NOT TO USE IT: anything that needs multi-step reasoning, reading code, or exact ' +
       'computation; questions about a specific file\'s behaviour; anything you can check directly. It ' +
