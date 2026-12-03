@@ -285,6 +285,7 @@ export const ENDPOINT_MAP = {
   'mcpListFacts':  { route: 'mcp/v1/facts', method: 'GET' },
   'mcpUpdateFact': { route: 'mcp/v1/facts', method: 'PUT' },
   'mcpDeleteFact': { route: 'mcp/v1/facts', method: 'DELETE' },
+  'mcpSignalFact': { route: 'mcp/v1/facts/signal', method: 'POST' },
 
   // Milestones (version releases and initiatives)
   'mcpCreateMilestone': { route: 'mcp/v1/milestones', method: 'POST' },

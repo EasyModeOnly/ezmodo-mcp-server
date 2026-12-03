@@ -12,6 +12,7 @@
 
 import { callEzmodoAPI } from '../lib/http-client.js';
 import { invalidateCacheSection } from '../lib/local-cache.js';
+import { getAgentSessionId } from '../lib/agent-session.js';
 
 /**
  * Dispatch manage_fact actions to the appropriate handler
@@ -22,6 +23,8 @@ export async function manageFact(args) {
   case 'create': return createFact(params);
   case 'update': return updateFact(params);
   case 'delete': return deleteFact(params);
+  case 'confirm': return signalFact('confirm', params);
+  case 'contradict': return signalFact('contradict', params);
   default: throw new Error(`Unknown action: ${action}`);
   }
 }
@@ -30,8 +33,8 @@ export async function manageFact(args) {
  * List facts for a project, optionally retrieving a single fact by ID.
  */
 export async function listFacts(args) {
-  const { projectId, factId } = args;
-  return callEzmodoAPI('mcpListFacts', { projectId, factId });
+  const { projectId, factId, excludeStale } = args;
+  return callEzmodoAPI('mcpListFacts', { projectId, factId, excludeStale });
 }
 
 /**
@@ -57,6 +60,27 @@ async function updateFact(args) {
  */
 async function deleteFact(args) {
   const result = await callEzmodoAPI('mcpDeleteFact', args);
+  await invalidateCacheSection('facts');
+  return result;
+}
+
+/**
+ * Confirm or contradict a fact (E:363 T:4203). The stdio server's session id
+ * goes with it so the API counts this session once; over HTTP there is none
+ * and the API counts the user instead.
+ */
+async function signalFact(kind, args) {
+  const { projectId, factId, note } = args;
+  if (!projectId || !factId) {
+    throw new Error(`${kind} needs projectId and factId`);
+  }
+  if (kind === 'contradict' && !note) {
+    throw new Error('contradict needs a note saying what you found');
+  }
+  const body = { projectId, factId, kind, note };
+  const sessionId = getAgentSessionId();
+  if (sessionId) body.sessionId = sessionId;
+  const result = await callEzmodoAPI('mcpSignalFact', body);
   await invalidateCacheSection('facts');
   return result;
 }

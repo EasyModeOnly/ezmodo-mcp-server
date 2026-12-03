@@ -72,7 +72,8 @@ const MAX_CONTEXT_FACTS = 50;
  */
 async function fetchProjectFacts(projectId) {
   try {
-    const result = await callEzmodoAPI('mcpListFacts', { projectId });
+    // Stale facts are left out: context is what an agent acts on (T:4203).
+    const result = await callEzmodoAPI('mcpListFacts', { projectId, excludeStale: true });
     const facts = result.facts || [];
     return facts.slice(0, MAX_CONTEXT_FACTS);
   } catch {
