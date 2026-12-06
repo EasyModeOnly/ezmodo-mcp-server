@@ -1,0 +1,105 @@
+name: stdio smoke
+
+# GENERATED. This file lives in the EzModo monorepo at
+# .github/mirror-files/mcp-server/.github/workflows/smoke.yml and is copied
+# here by public-mirror.yml, with the harness it runs (scripts/ci/). An edit
+# made in this repo is overwritten by the next sync.
+#
+# Launches @ezmodo/mcp-server the way a client does, through npx over stdio,
+# on macOS and Windows and every supported Node, and checks it answers MCP.
+# See scripts/ci/mcp-stdio-smoke.mjs for the checks.
+#
+# WHY HERE (T:4011). This repo is public, so its GitHub-hosted minutes are
+# free; in the private monorepo a macOS minute bills as ten, and the release of
+# 1.6.2 stalled when that budget ran out. The monorepo still runs Linux / Node
+# 22 on its own runners, and dispatches this before anyone is asked to approve
+# the publish, following it to the end. publish.yml calls it too, so a
+# hand-dispatched publish cannot skip it.
+#
+# No secrets: the server runs with no credential and an API URL that points
+# nowhere.
+
+run-name: stdio smoke ${{ inputs.version }} ${{ inputs.request && format('[{0}]', inputs.request) || '' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version expected in mcp-server/package.json. Refuses to test anything else."
+        required: true
+        type: string
+      request:
+        description: "Set by the monorepo so it can find this run. Leave empty by hand."
+        required: false
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: stdio ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      # Every cell reports: a Windows-only failure must not hide behind a
+      # cancelled macOS run.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        # engines.node is >=20; 20 is the floor, 24 the newest.
+        node: ['20', '22', '24']
+        exclude:
+          # The monorepo runs this cell on its own runners before dispatching.
+          - os: ubuntu-latest
+            node: '22'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      # No npm cache and no npm ci on purpose: the server is installed by npx
+      # into an empty cache, as on a user's first launch.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # The sync and the dispatch are separate events. Refusing a mismatch means
+      # a pass here always describes the version being released.
+      - name: Check the version is the one requested
+        env:
+          EXPECTED: ${{ inputs.version }}
+        run: |
+          ACTUAL=$(node -p "require('./mcp-server/package.json').version")
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "::error::mcp-server/package.json is $ACTUAL, dispatch asked for $EXPECTED"
+            exit 1
+          fi
+
+      # The tarball is what npm would publish, so a file missing from
+      # package.json "files" fails here.
+      - name: Pack the server
+        run: |
+          mkdir -p .smoke
+          (cd mcp-server && npm pack --pack-destination ../.smoke)
+          ls .smoke
+
+      - name: Launch over stdio
+        run: node scripts/ci/mcp-stdio-smoke.mjs --spec "$(ls .smoke/*.tgz)" --junit "mcp-stdio-${{ runner.os }}-node${{ matrix.node }}.xml"
+
+      - name: Keep the JUnit report
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcp-stdio-${{ runner.os }}-node${{ matrix.node }}
+          path: mcp-stdio-*.xml
+          if-no-files-found: warn
+          retention-days: 14

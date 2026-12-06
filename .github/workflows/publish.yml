@@ -15,10 +15,13 @@ name: Publish to npm
 # the source that was synced. Publishing from here is what puts a provenance
 # badge on @ezmodo/mcp-server without making the monorepo public.
 #
-# WHAT THIS DOES NOT DO: test. Everything that needs dependencies (the test
-# suite, the plugin pin check) and the human approval stay in the monorepo's
-# mcp-server-publish.yml, which dispatches this workflow only once they pass.
-# The package has no build step, so publishing needs no install here.
+# WHAT THIS TESTS: only the launch, through smoke.yml (T:4011), on macOS,
+# Windows and every supported Node, before anything is staged. The monorepo
+# already ran it before the approval; running it again here means a publish
+# dispatched by hand cannot skip it. Everything that needs dependencies (the
+# test suite, the plugin pin check) and the human approval stay in the
+# monorepo's mcp-server-publish.yml, which dispatches this workflow only once
+# they pass. The package has no build step, so publishing needs no install.
 #
 # STAGED, NOT PUBLISHED. This runs `npm stage publish`: the version lands on
 # npm as a staged release that nobody can install until a maintainer approves
@@ -29,6 +32,8 @@ name: Publish to npm
 #
 # Dispatch-only, never on push: a sync commit is not a release decision.
 
+run-name: Publish ${{ inputs.version }} ${{ inputs.request && format('[{0}]', inputs.request) || '' }}
+
 on:
   workflow_dispatch:
     inputs:
@@ -36,6 +41,11 @@ on:
         description: "Version expected in mcp-server/package.json. Refuses to publish anything else."
         required: true
         type: string
+      request:
+        description: "Set by the monorepo so it can find this run. Leave empty by hand."
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -46,8 +56,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # macOS, Windows and every Node, free in a public repo (T:4011).
+  smoke:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/smoke.yml
+    with:
+      version: ${{ inputs.version }}
+
   publish:
     name: Publish @ezmodo/mcp-server
+    needs: smoke
     runs-on: ubuntu-latest
     # Named in the npm Trusted Publisher configuration. A dispatch from any
     # other environment, workflow or repository cannot publish.

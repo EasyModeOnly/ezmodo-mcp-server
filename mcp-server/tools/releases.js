@@ -109,7 +109,7 @@ export const RELEASE_TOOLS = [
       'hold_all (blockerId, holdAll?: pause or resume the milestone\'s other deliverables); ' +
       'waive_problem (blockerId, reason: go on; the bug stays open); ' +
       'drop (milestoneId? or next: true: move the deliverable to another milestone, or none); ' +
-      'retry_deploy (environment?: rerun the current build\'s FAILED deploy); ' +
+      'retry_deploy (environment?: rerun the current build\'s FAILED deploy, or one the release gate HELD); ' +
       'hotfix (shipped release: the next version in its scheme; pass its run to preview_run); ' +
       'rollback (USER-ONLY; environment? default production: dispatches the deliverable\'s rollback workflow to ' +
       'the previous release). ' +
