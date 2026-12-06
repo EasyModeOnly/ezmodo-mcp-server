@@ -143,7 +143,13 @@ const inFlight = new AsyncLocalStorage();
 // 'remote': excludes tools that operate on a local checkout, which do not
 // exist here and whose git helpers shell out with caller-supplied arguments
 // (#2614).
-const mcpHandler = createMcpHandler(() => createServer({ surface: 'remote' }), {
+//
+// ?tools=core on the connector URL serves the core tool set with stubs for the
+// rest (T:4208), for a client that loads every tool up front. Unset, the
+// connector lists every tool in full: see lib/tool-profile.js.
+const buildServer = () =>
+  createServer({ surface: 'remote', toolProfile: requestedToolProfile(inFlight.getStore()?.req?.url) });
+const mcpHandler = createMcpHandler(buildServer, {
   onerror: (error) => {
     const current = inFlight.getStore();
     log.warn('MCP transport rejected request', {
@@ -153,6 +159,15 @@ const mcpHandler = createMcpHandler(() => createServer({ surface: 'remote' }), {
     });
   },
 });
+
+/** The ?tools= query on the connector URL, or undefined. */
+function requestedToolProfile(rawUrl) {
+  try {
+    return new URL(rawUrl ?? '/', 'http://localhost').searchParams.get('tools') ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 const serveMcp = toNodeHandler(mcpHandler, {
   // The adapter itself failed (converting the request, or the handler threw)

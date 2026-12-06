@@ -12,33 +12,27 @@
 export const CONTEXT_MANIFEST_TOOLS = [
   {
     name: 'get_context',
-    description:
-      'Get contextual information about any entity (project, task, epic, file, tag). ' +
-      'Replaces search_project_context, get_related_files, get_project_overview, get_critical_files, ' +
-      'query_project_graph, analyze_impact, get_graph_stats, analyze_project_organization. ' +
-      'Use `query` for keyword search, or `entityType` + `entityId` for entity-specific context. ' +
-      'Control what\'s returned via `include` array.',
+    description: 'Context on a project, task, epic, file or tag: `query` for keyword search, or entityType + ' +
+      'entityId. `include` picks the sections.',
     inputSchema: {
       type: 'object',
       properties: {
         projectId: {
           type: 'string',
-          description: 'Project ID (required)',
+          description: 'Required',
         },
         entityType: {
           type: 'string',
           enum: ['project', 'task', 'epic', 'file', 'tag'],
-          description: 'Type of entity to get context for',
+          description: 'With entityId',
         },
         entityId: {
           type: 'string',
-          description:
-            'Entity ID or file path (required when entityType is not project)',
+          description: 'ID or file path (unless entityType is project)',
         },
         query: {
           type: 'string',
-          description:
-            'Search query for keyword-based context search (alternative to entityType+entityId)',
+          description: 'Keyword search (instead of entityType + entityId)',
         },
         include: {
           type: 'array',
@@ -55,36 +49,35 @@ export const CONTEXT_MANIFEST_TOOLS = [
               'organization',
             ],
           },
-          description:
-            'What to include in response. Defaults to all relevant sections for the entityType.',
+          description: 'Default: every section relevant to entityType',
         },
         queryType: {
           type: 'string',
           enum: ['context', 'impact', 'feature', 'task_context', 'connection'],
-          description: 'Graph query type (when include contains "graph")',
+          description: 'With include "graph"',
         },
         depth: {
           type: 'number',
-          description: 'Graph traversal depth (default: 2)',
+          description: 'Graph depth (default 2)',
         },
         format: {
           type: 'string',
           enum: ['compact', 'detailed', 'structured'],
-          description: 'Output format for file context',
+          description: 'File context',
         },
         limit: {
           type: 'number',
-          description: 'Max results for search queries',
+          description: 'Search results',
         },
         tags: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Filter by tags (for context search)',
+          description: 'Context search',
         },
         direction: {
           type: 'string',
           enum: ['forward', 'reverse', 'both'],
-          description: 'Dependency traversal direction (for file context)',
+          description: 'File context',
         },
       },
       required: ['projectId'],
@@ -118,38 +111,28 @@ export const CONTEXT_MANIFEST_TOOLS = [
   },
   {
     name: 'update_manifest_entries',
-    description:
-      'Write AI-enriched summaries to the project\'s context manifest, which lives in the API. ' +
-      'This is the follow-up to manage_task action:"link_commit": its response lists ' +
-      '`manifest.needsSummary` — paths the commit added that have no summary yet — so read ' +
-      'each one and write a summary here. Entries that do not exist yet are created. Pass ' +
-      '`deletes` to remove paths. Marks entries as LLM-enriched; a local manifest file, if ' +
-      'the repo has one, gets the same change.',
+    description: 'Write summaries to the project\'s context manifest: the follow-up to link_commit, for each ' +
+      'path in its `manifest.needsSummary`. Missing entries are created; `deletes` removes paths.',
     inputSchema: {
       type: 'object',
       properties: {
         project_id: {
           type: 'string',
-          description:
-            'Project whose manifest to write. Defaults to this repo\'s configured project; ' +
-            'required when there is none (e.g. over the remote connector).',
+          description: 'Default: this repo\'s project; required without one (remote connector)',
         },
         updates: {
           type: 'array',
-          description: 'Entries to write. A path not yet in the manifest is created.',
+          description: 'Paths not in the manifest are created',
           items: {
             type: 'object',
             properties: {
               path: {
                 type: 'string',
-                description: 'File path relative to project root',
+                description: 'Relative to the project root',
               },
               summary: {
                 type: 'string',
-                description:
-                  'New AI-enriched summary. Should capture intent, ' +
-                  'key behaviors, integrations, and gotchas. ' +
-                  'Keep under 200 words.',
+                description: 'Intent, key behaviours, integrations, gotchas; under 200 words',
               },
               criticality_score: {
                 type: 'number',

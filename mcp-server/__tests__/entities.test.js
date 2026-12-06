@@ -150,6 +150,25 @@ describe('Entity Operations', () => {
         expect(result.teamId).toBe('team-new');
       });
 
+      // T:4313: the API's mcp/v1/teams route reads these names as given.
+      it('passes members, leader and the flat settings through unchanged', async () => {
+        mockCallEzmodoAPI.mockResolvedValueOnce({ teamId: 'team-new' });
+        const args = {
+          name: 'Agents',
+          memberIds: ['u1', 'u2'],
+          leaderId: 'u2',
+          sprintOverride: { enabled: true, duration: 7 },
+          capacityOverrides: [{ memberId: 'u1', pointsPerSprint: 5 }],
+        };
+        await manageTeam({ action: 'create', ...args });
+        expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpCreateTeam', args);
+      });
+
+      it('posts to mcp/v1/teams, the route the API serves', async () => {
+        const { ENDPOINT_MAP } = await import('../config/endpoint-map.js');
+        expect(ENDPOINT_MAP.mcpCreateTeam).toEqual({ route: 'mcp/v1/teams', method: 'POST' });
+      });
+
       it('should propagate API errors', async () => {
         mockCallEzmodoAPI.mockRejectedValueOnce(createMockError('Organization not found', 404));
         await expect(manageTeam({ action: 'create', organizationId: 'bad', name: 'Team' })).rejects.toThrow('Organization not found');

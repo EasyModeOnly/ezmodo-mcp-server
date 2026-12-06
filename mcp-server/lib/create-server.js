@@ -22,6 +22,13 @@ import { getLogger } from './logger.js';
 import { isRemoteSafe, refusedRemoteArgs, remoteRefusalMessage, withoutRefusedArgs } from './remote-tools.js';
 import { annotate } from './tool-annotations.js';
 import {
+  DESCRIBE_TOOLS_NAME,
+  buildToolSurface,
+  checkArgs,
+  describeTools,
+  resolveToolProfile,
+} from './tool-profile.js';
+import {
   EMAIL_ALREADY_REGISTERED,
   MISSING_SCOPE,
   NOT_AUTHENTICATED,
@@ -33,6 +40,7 @@ import {
 } from './auth-guidance.js';
 import { getInstructions } from './instructions.js';
 import { getApiKey } from './env.js';
+import { scheduleTokenUsageUpload } from './token-usage-upload.js';
 import { startSignIn as defaultStartSignIn } from '../handlers/auth.js';
 import { CODE_OPS_TOOL_NAMES } from '../tools/code-ops.js';
 import { isCodeOpsAvailable } from './code-ops/checkout.js';
@@ -43,6 +51,9 @@ import { isCodeOpsAvailable } from './code-ops/checkout.js';
  *   'local' (the default) is the full set, for stdio on a user's machine.
  *   'remote' excludes tools that operate on the local filesystem or git — see
  *   lib/remote-tools.js for why that is an allowlist and not a denylist.
+ * @param {'all'|'core'} [options.toolProfile] Force a tool profile (the
+ *   connector's ?tools= query, tests). Otherwise EZMODO_TOOLS, then the client
+ *   decides: see lib/tool-profile.js.
  */
 /**
  * Whether a failure means "nobody is signed in" rather than "the call went
@@ -91,7 +102,7 @@ function toText(value) {
   return JSON.stringify(value);
 }
 
-export function createServer({ surface = 'local', startSignIn = defaultStartSignIn, codeOps } = {}) {
+export function createServer({ surface = 'local', startSignIn = defaultStartSignIn, codeOps, toolProfile } = {}) {
   const log = getLogger();
 
   // Code operations (E-356) are local-only twice over: remote-tools.js keeps
@@ -108,7 +119,6 @@ export function createServer({ surface = 'local', startSignIn = defaultStartSign
   const tools = (
     surface === 'remote' ? TOOLS.filter((tool) => isRemoteSafe(tool.name)).map(withoutRefusedArgs) : TOOLS
   ).filter((tool) => codeOpsHere || !codeOpsNames.has(tool.name)).map(annotate);
-  const available = new Set(tools.map((tool) => tool.name));
 
   const server = new Server(
     { name: 'ezmodo-mcp-server', version: MCP_VERSION },
@@ -122,14 +132,33 @@ export function createServer({ surface = 'local', startSignIn = defaultStartSign
     }
   );
 
-  server.setRequestHandler('tools/list', async () => ({ tools }));
+  // The profile (T:4208): every tool in full, or the core set in full and the
+  // rest as stubs. Resolved when asked rather than at construction, because on
+  // stdio it depends on the client's name, which arrives with initialize. Same
+  // client, same answer, so a session's list never changes under it. Listing
+  // and dispatch both read this one surface, so they cannot disagree.
+  const surfaces = new Map();
+  const toolSurface = () => {
+    const profile = resolveToolProfile({
+      surface,
+      requested: toolProfile,
+      env: process.env.EZMODO_TOOLS,
+      clientName: server.getClientVersion()?.name,
+    });
+    if (!surfaces.has(profile)) surfaces.set(profile, buildToolSurface(tools, profile));
+    return surfaces.get(profile);
+  };
+
+  server.setRequestHandler('tools/list', async () => ({ tools: toolSurface().listed }));
 
   server.setRequestHandler('tools/call', async (request) => {
     const { name, arguments: args } = request.params;
+    const { full, stubbed } = toolSurface();
 
     // Checked before the handler lookup: a tool excluded from this surface is
-    // refused even though HANDLERS still contains it.
-    if (!available.has(name)) {
+    // refused even though HANDLERS still contains it. A STUBBED tool is not
+    // excluded: it is listed, and it dispatches like any other.
+    if (!full.has(name)) {
       const handler = HANDLERS[name];
       if (handler && surface !== 'remote' && codeOpsNames.has(name)) {
         throw new Error(
@@ -147,9 +176,40 @@ export function createServer({ surface = 'local', startSignIn = defaultStartSign
       throw new Error(`Unknown tool: ${name}`);
     }
 
+    // Answered here, not from HANDLERS: it describes this surface's tools,
+    // which only this closure knows.
+    if (name === DESCRIBE_TOOLS_NAME) {
+      try {
+        return { content: [{ type: 'text', text: toText(describeTools(full, args)) }] };
+      } catch (error) {
+        return { content: [{ type: 'text', text: toText({ error: error.message }) }], isError: true };
+      }
+    }
+
     const handler = HANDLERS[name];
     if (!handler) {
       throw new Error(`Unknown tool: ${name}`);
+    }
+
+    // The agent saw only a stub, so it may be guessing. Arguments that do not
+    // fit come back with the full definition, which costs one round trip
+    // instead of a wrong call to the API.
+    if (stubbed.has(name)) {
+      const problems = checkArgs(full.get(name).inputSchema, args);
+      if (problems.length > 0) {
+        const tool = full.get(name);
+        return {
+          content: [{
+            type: 'text',
+            text: toText({
+              error: `Arguments do not fit ${name}: ${problems.join('; ')}. ` +
+                'Its full definition follows; call it again with these parameters.',
+              tool: { name, description: tool.description, inputSchema: tool.inputSchema },
+            }),
+          }],
+          isError: true,
+        };
+      }
     }
 
     // A remote-safe tool can still take an argument that names a local file,
@@ -167,6 +227,10 @@ export function createServer({ surface = 'local', startSignIn = defaultStartSign
     try {
       const result = await handler(args || {});
       log.debug('Tool call succeeded', { tool: name, durationMs: Date.now() - start });
+      // Send what the token-usage hook spooled (E:363 T:4209). Throttled, except
+      // after manage_task: the hook flushes just before one, since a status
+      // change is when usage stops belonging to the task being left.
+      if (surface !== 'remote') scheduleTokenUsageUpload({ force: name === 'manage_task' });
       return {
         content: [{ type: 'text', text: toText(result) }],
       };

@@ -19,156 +19,135 @@ import { LINKS_ARRAY_SCHEMA } from './link-params.js';
 export const DESIGN_TOOLS = [
   {
     name: 'manage_design',
-    description: 'Create, update, or delete a Design (an AI-authored HTML/CSS artifact in the living ' +
-      'design system: kind theme|component|page, name, html, css, status), or link/unlink it to ' +
-      'existing artifacts. A design belongs to a project; designs every project should use (the ' +
-      'house theme, shared components) go in the workspace\'s shared-library project. Designs LINK ' +
-      'to features/epics/tasks/milestones/etc., they do not contain them. Before authoring a new design, call get_design_system first to ' +
-      'learn the established house style. To change an existing design, send `edits` ' +
-      '(find-and-replace) rather than the whole html/css, plus expectedUpdatedAt. Create and ' +
-      'update return the design\'s summary and new updatedAt, not its markup. action:"restore" makes ' +
-      'an older version current again (designId + historyEntryId + expectedUpdatedAt); find it with ' +
-      'get_design includeHistory:true and check it with diffFrom first. action:"paths" sets the code ' +
-      'paths a THEME owns (designId + paths + pathsMode), so a project can have several themes: ' +
-      'get_design_system picks the one owning the longest prefix of the file being written.',
+    description: 'Create, update or delete a Design (an AI-authored HTML/CSS artifact: theme, ' +
+      'component or page), or link it to features, epics, tasks and the like. A design belongs to a ' +
+      'project; ones every project uses (house theme, shared components) go in the shared-library ' +
+      'project. Call get_design_system before authoring, to learn the house style. To change a design ' +
+      'send `edits` (find-and-replace), not the whole html/css, plus expectedUpdatedAt. Create and ' +
+      'update return the summary and new updatedAt, not the markup. "restore" makes an older version ' +
+      'current (find it with get_design includeHistory:true, check it with diffFrom). "paths" sets the ' +
+      'code paths a THEME owns, so a project can have several: get_design_system picks the theme ' +
+      'owning the longest prefix of the file being written; one with no paths is the default. A ' +
+      'component belongs to the theme above it (parentDesignId).',
     inputSchema: {
       type: 'object',
       properties: {
         action: {
           type: 'string',
           enum: ['create', 'update', 'delete', 'link', 'unlink', 'restore', 'paths'],
-          description: 'Action to perform. "link"/"unlink" attach/detach the design to an artifact ' +
-            '(pass designId + targetType + targetId). "restore" makes a history entry the current ' +
-            'version (designId + historyEntryId + expectedUpdatedAt). "paths" adds, removes or ' +
-            'replaces the repo-relative files/folders a theme owns (designId + paths + pathsMode); ' +
-            'a theme with no paths is its project\'s default. Only themes own paths; a component ' +
-            'belongs to the theme above it (parentDesignId).',
+          description: 'link/unlink: designId + targetType + targetId. restore: designId + ' +
+            'historyEntryId + expectedUpdatedAt. paths: designId + paths + pathsMode.',
         },
         // --- Identifiers ---
         organizationId: {
           type: 'string',
-          description: 'Organization ID (required for create)',
+          description: 'Required for create',
         },
         designId: {
           type: 'string',
-          description: 'Design ID (required for update, delete, link, unlink, restore, paths)',
+          description: 'Required for every action but create',
         },
         historyEntryId: {
           type: 'string',
-          description: 'The history entry to restore (required for restore). Ids come from get_design ' +
-            'includeHistory:true.',
+          description: 'restore: from get_design includeHistory:true',
         },
         // --- Create / update fields ---
         kind: {
           type: 'string',
           enum: ['theme', 'component', 'page'],
-          description: 'Design kind: "theme" (the house style/tokens), "component" (a reusable UI ' +
-            'piece), or "page" (a full page layout). Required for create (create, update).',
+          description: 'Required for create. theme = house style/tokens; component = reusable piece; ' +
+            'page = full layout',
         },
         name: {
           type: 'string',
-          description: 'Design name (required for create), e.g. "Primary Button" or "Dashboard Theme" ' +
-            '(create, update)',
+          description: 'Required for create, e.g. "Primary Button"',
         },
         slug: {
           type: 'string',
-          description: 'URL-friendly slug for the design (create, update)',
         },
         html: {
           type: 'string',
-          description: 'The HTML markup of the design, typically Tailwind-classed (create, update)',
+          description: 'Markup, usually Tailwind-classed',
         },
         css: {
           type: 'string',
-          description: 'The CSS for the design (create, update)',
         },
         description: {
           type: 'string',
-          description: 'Description of the design / how it is used, supports markdown (create, update)',
+          description: 'How it is used; markdown',
         },
         parentDesignId: {
           type: 'string',
-          description: 'Parent design ID for nesting (e.g. a component within a theme) (create, update)',
+          description: 'Design to nest under, e.g. a component\'s theme',
         },
         status: {
           type: 'string',
           enum: ['draft', 'active', 'deprecated'],
-          description: 'Design lifecycle status (default: "draft") (create, update)',
+          description: 'Default "draft"',
         },
         projectId: {
           type: 'string',
-          description: 'The project the design belongs to (create, update). On create, omitted = ' +
-            'this checkout\'s project, else the workspace\'s shared library; with neither the ' +
-            'create is refused. Cannot be cleared: there are no org-wide designs.',
+          description: 'Owning project; cannot be cleared. Omitted on create: this checkout\'s ' +
+            'project, else the shared library, else refused.',
         },
         fromFiles: {
           type: 'boolean',
-          description: 'Push the design\'s local files (update): the html, css and description that ' +
-            'get_design wrote to .ezmodo/designs/<slug>/ and you edited there. Only edited fields are ' +
-            'sent, conditional on the version you downloaded. Do not also send html/css/description/' +
-            'edits. On a conflict the files are refreshed to the current version and yours are kept ' +
-            'beside them as *.mine.*. Local checkouts only.',
+          description: 'Update from the files get_design wrote to .ezmodo/designs/<slug>/: only edited ' +
+            'fields, conditional on the downloaded version. Not with html/css/description/edits. On a ' +
+            'conflict the files are refreshed and yours kept as *.mine.*. Local checkouts only.',
         },
         edits: {
           type: 'array',
           maxItems: 50,
-          description: 'Change html, css or description by find-and-replace instead of resending the ' +
-            'whole field (update). Prefer this for any change smaller than a rewrite. Applied in ' +
-            'order; each oldString must occur exactly once (copy it exactly, whitespace included, and ' +
-            'add surrounding text if it is not unique). If any edit fails, nothing is written.',
+          description: 'Update by find-and-replace; prefer it to resending a field. In order; each ' +
+            'oldString must match exactly once, whitespace included. One failure writes nothing.',
           items: {
             type: 'object',
             properties: {
               field: { type: 'string', enum: ['html', 'css', 'description'] },
-              oldString: { type: 'string', description: 'Exact text to replace; must match once' },
-              newString: { type: 'string', description: 'Replacement text' },
+              oldString: { type: 'string' },
+              newString: { type: 'string' },
             },
             required: ['field', 'oldString', 'newString'],
           },
         },
         expectedUpdatedAt: {
           type: 'string',
-          description: 'The updatedAt you read the design at, copied exactly (update; required for ' +
-            'restore). When set, the update is refused with a 409 if the design changed since, instead ' +
-            'of silently overwriting someone else\'s edit. On a 409, fetch it again, reapply your change ' +
-            'and retry with the new updatedAt. Always send it when updating a design you read earlier.',
+          description: 'The updatedAt you read, exactly (update; required for restore). A design ' +
+            'changed since is refused with 409, not overwritten: fetch, reapply, retry. Always send it.',
         },
         // --- link / unlink fields ---
         targetType: {
           type: 'string',
           enum: LINKABLE_TYPES,
-          description: 'Type of artifact to link/unlink (required for link, unlink)',
+          description: 'Required for link, unlink',
         },
         targetId: {
           type: 'string',
-          description: 'ID of the artifact to link/unlink (required for link, unlink)',
+          description: 'Required for link, unlink',
         },
         // --- create-time link fields ---
         linkToType: {
           type: 'string',
           enum: LINKABLE_TYPES,
-          description: 'Optionally link the new design to this artifact type on creation (create)',
+          description: 'Create: link the new design to this type',
         },
         linkToId: {
           type: 'string',
-          description: 'ID of the artifact to link the new design to on creation ' +
-            '(create; requires linkToType)',
+          description: 'Create, with linkToType',
         },
         links: LINKS_ARRAY_SCHEMA,
         // --- paths fields (E-328) ---
         paths: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Repo-relative files or folders the theme owns (required for paths), e.g. ' +
-            '["web/src/components/marketing/", "mobile/"]. Normalized like feature paths. Two active ' +
-            'themes in one project cannot own the same path: the call is refused naming the theme ' +
-            'that has it.',
+          description: 'paths: repo-relative files or folders, e.g. ["mobile/"]. Two active themes in ' +
+            'a project cannot share one (refused, naming the owner).',
         },
         pathsMode: {
           type: 'string',
           enum: ['add', 'remove', 'replace'],
-          description: 'How "paths" applies (default "add"). "replace" makes the list the theme\'s ' +
-            'entire path set; an empty list clears it, making it a default.',
+          description: 'Default "add". "replace" sets the whole list; [] clears it (a default theme).',
         },
       },
       required: ['action'],

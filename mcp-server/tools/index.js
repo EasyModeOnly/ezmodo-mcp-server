@@ -46,6 +46,8 @@ import { TESTING_TOOLS } from './testing.js';
 import { CONTEXT_MANIFEST_TOOLS } from './context-manifest.js';
 import { ACTIVITY_TOOLS } from './activity.js';
 import { FACT_TOOLS } from './facts.js';
+import { KNOWLEDGE_TOOLS } from './knowledge.js';
+import { KNOWLEDGE_LINT_TOOLS } from './knowledge-lint.js';
 import { AGENT_TOOLS } from './agents.js';
 import { RECURRING_TASK_TOOLS } from './recurring-tasks.js';
 import { WORK_TEMPLATE_TOOLS } from './work-templates.js';
@@ -96,6 +98,8 @@ export const TOOLS = [
   ...CONTEXT_MANIFEST_TOOLS,
   ...ACTIVITY_TOOLS,
   ...FACT_TOOLS,
+  ...KNOWLEDGE_TOOLS,
+  ...KNOWLEDGE_LINT_TOOLS,
   ...AGENT_TOOLS,
   // Local only (E-356): see lib/remote-tools.js and tools/code-ops.js.
   ...CODE_OPS_TOOLS,

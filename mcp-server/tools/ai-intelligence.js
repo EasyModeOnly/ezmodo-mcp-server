@@ -78,7 +78,10 @@ export const AI_INTELLIGENCE_TOOLS = [
     name: 'estimate_task',
     description: 'Get a Bayesian AI estimate for how long a task will take, based on similar completed tasks. ' +
       'Returns median and P80 (80% confidence) hour estimates, confidence level, and the similar tasks used as reference. ' +
-      'Automatically adjusts for the assignee\'s historical accuracy if calibration data exists.',
+      'Automatically adjusts for the assignee\'s historical accuracy if calibration data exists. ' +
+      '`tokenCost` (only when at least 3 comparable completed tasks have recorded model usage) gives their median ' +
+      'and p75 tokens and dollars, the basis (similar_tasks or same_type) and the tasks behind it. ' +
+      'Deterministic, no model call.',
     inputSchema: {
       type: 'object',
       properties: {

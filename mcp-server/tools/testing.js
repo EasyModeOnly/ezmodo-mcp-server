@@ -196,34 +196,27 @@ export const TESTING_TOOLS = [
   },
   {
     name: 'manage_test_suite',
-    description: 'Create, update, delete test suites, or add/remove cases from a suite. ' +
-      'Suites are project-level groupings of test cases (e.g., regression, smoke, acceptance). ' +
-      'Start a run with start_run: suiteId for one suite, suiteIds for a plan run over several (a case in two ' +
-      'suites runs once), or caseIds / filter for an ad-hoc run with no suite; plus environment and ' +
-      'releaseCandidateId? (ties the run to the build under test so release gates can read it) and assignments ' +
-      'to split the cases between people. Then record_result (runId, caseId, overallStatus: pass|fail|skip|blocked) ' +
-      'for each case, and complete_run (runId; skipRemaining:true if some cases were not run). suiteId is not ' +
-      'needed on record_result or complete_run. List runs with list_test_suites runs:true. ' +
+    description: 'Manage test suites (project-level groupings of cases: regression, smoke…) and their runs. ' +
+      'create/update/delete; add_cases/remove_cases (suiteId, cases); reorder_cases (suiteId, ' +
+      'cases:[{caseId, position, section?}]; unlisted cases keep their place). update also takes milestoneId + ' +
+      'milestonePriority to gate the suite on a milestone ("" clears). ' +
+      'Dynamic suites: membershipRule (create/update; conditions AND, values within one OR) keeps matching cases ' +
+      'as members; {} clears it, hand-added cases stay. preview_rule (rule, suiteId?) shows matches and what ' +
+      'saving would change. ' +
+      'Runs: start_run with suiteId, suiteIds (a plan run; a case in two suites runs once), caseIds or filter (ad ' +
+      'hoc, no suite), plus environment, releaseCandidateId? (lets release gates read the run) and assignments; ' +
+      'then record_result (runId, caseId, overallStatus) per case and complete_run (runId); neither needs ' +
+      'suiteId. List runs with list_test_suites runs:true. ' +
       'import_results records a CI results file (JUnit XML, xUnit v2 XML, or JSON ' +
-      '{results:[{key,name,status,durationMs,message}]}) as one completed run with trigger "ci": give filePath ' +
-      '(a local file) or content, plus suite (id or slug, optional), environment and commitSha. Each result ' +
-      'matches the case whose externalKey equals JUnit classname.name (set it with manage_test_case update ' +
-      'externalKey). Unmatched results are returned and kept 30 days. Repeating the same file for the same ' +
-      'suite, commit and environment returns the first import (duplicate:true). ' +
-      'map_unmatched (key, caseId) maps an unmatched key to a case: it sets the case\'s externalKey and records ' +
-      'the results still kept for that key on the case, each at the time it was uploaded. ' +
-      'create_case_from_unmatched (key, name?, caseTitle?, casePriority?, caseCategory?, suiteId?) creates a case ' +
-      'for an unmatched key instead (title from the test name when caseTitle is omitted; category regression, ' +
-      'persistent), adds it to suiteId (id or slug) if given, then maps the key and records its kept results. ' +
-      'import_results with runId records into that open (pending/in_progress) run\'s cases instead of a new ci ' +
-      'run: the run\'s environment/commit/candidate are used, matched cases not in the run come back in skipped. ' +
-      'unmatched:"failures" keeps only failing unmatched results for mapping (unmatchedSkipped counts the rest). ' +
-      'Dynamic suites: create/update with membershipRule ({search?, priorities?, categories?, lifecycleStatuses?, ' +
-      'retentions?, excludeCaseIds?}; conditions AND, values within one OR) keeps the matching cases as rule members ' +
-      'automatically; update with membershipRule:{} clears the rule (hand-added cases stay). preview_rule (rule, ' +
-      'suiteId?) shows the match count and sample, and with suiteId what saving would add and remove. ' +
-      'reorder_cases (suiteId, cases:[{caseId, position, section?}]) sets order and sections; unlisted cases keep ' +
-      'their place. update also takes milestoneId + milestonePriority to gate the suite on a milestone ("" clears).',
+      '{results:[{key,name,status,durationMs,message}]}) as one completed run with trigger "ci": filePath or ' +
+      'content, plus suite?, environment, commitSha. A result matches the case whose externalKey equals JUnit ' +
+      'classname.name (set with manage_test_case). Re-importing the same file for the same suite, commit and ' +
+      'environment returns the first import (duplicate:true). With runId it records into that open run instead ' +
+      '(its environment, commit and candidate; matched cases not in the run come back in skipped). Unmatched ' +
+      'results are returned and kept 30 days: map_unmatched (key, caseId) sets that case\'s externalKey and ' +
+      'records the kept results on it; create_case_from_unmatched (key, name?, caseTitle?, casePriority?, ' +
+      'caseCategory?, suiteId?) creates a persistent case for the key instead, adds it to suiteId (id or slug) and ' +
+      'maps it.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -239,35 +232,34 @@ export const TESTING_TOOLS = [
         // --- Identifiers ---
         projectId: {
           type: 'string',
-          description: 'Project ID (required for all actions)',
         },
         suiteId: {
           type: 'string',
-          description: 'Test suite ID (required for update, delete, add_cases, remove_cases; start_run for one suite)',
+          description: 'Test suite ID',
         },
         // --- Create/update fields ---
         title: {
           type: 'string',
-          description: 'Suite title (required for create, optional for update)',
+          description: 'Suite title (required for create)',
         },
         description: {
           type: 'string',
-          description: 'Suite description. Used by create and update (create_case_from_unmatched: the case\'s).',
+          description: 'Suite description (create_case_from_unmatched: the case\'s)',
         },
         category: {
           type: 'string',
           enum: ['regression', 'smoke', 'acceptance', 'integration', 'custom'],
-          description: 'Suite category (defaults to "custom"). Used by create and update.',
+          description: 'Default "custom"',
         },
         links: LINKS_ARRAY_SCHEMA,
         // --- Create-only fields ---
         organizationId: {
           type: 'string',
-          description: 'Organization ID — auto-resolved from API key if not provided (create only)',
+          description: 'create: resolved from the API key if omitted',
         },
         userName: {
           type: 'string',
-          description: 'Name of the user creating the suite (create only)',
+          description: 'create: the creator\'s name',
         },
         // --- Add/remove cases fields ---
         cases: {
@@ -277,24 +269,22 @@ export const TESTING_TOOLS = [
             properties: {
               caseId: {
                 type: 'string',
-                description: 'The test case ID',
               },
               taskId: {
                 type: 'string',
-                description: 'Optional: the task ID the test case is linked to',
+                description: 'Task the case is linked to',
               },
               position: {
                 type: 'number',
-                description: 'reorder_cases: 0-based position in the suite',
+                description: 'reorder_cases: 0-based',
               },
               section: {
                 type: 'string',
-                description: 'reorder_cases: section heading the case sits under ("" for none)',
+                description: 'reorder_cases: section heading ("" for none)',
               },
             },
             required: ['caseId'],
           },
-          description: 'Array of test case references (required for add_cases, remove_cases, reorder_cases)',
         },
         // --- Dynamic suites and gating (E-278 #3038, #3037; MCP #3060) ---
         membershipRule: {
@@ -311,45 +301,44 @@ export const TESTING_TOOLS = [
               type: 'array', items: { type: 'string' }, description: 'Keep these out even when they match',
             },
           },
-          description: 'create/update: the suite\'s membership rule; {} on update clears it',
+          description: 'Membership rule; {} on update clears it',
         },
         rule: {
           type: 'object',
-          description: 'preview_rule: the rule to preview (same shape as membershipRule)',
+          description: 'Same shape as membershipRule',
         },
         previewLimit: {
           type: 'number',
-          description: 'preview_rule: how many matching cases to return (default 10, max 50)',
+          description: 'Default 10, max 50',
         },
         milestoneId: {
           type: 'string',
-          description: 'update: gate the suite on this milestone ("" clears)',
+          description: 'update: gate on this milestone ("" clears)',
         },
         milestonePriority: {
           type: 'string',
           enum: ['critical', 'high', 'medium', 'low', ''],
-          description: 'update: how much the suite gates the milestone ("" clears)',
+          description: 'How much it gates ("" clears)',
         },
         // --- Suite run fields (start_run, record_result, complete_run) ---
         suiteIds: {
           type: 'array',
           items: { type: 'string' },
-          description: 'start_run: several suites make one plan run (max 20). ' +
-            'Give suiteId, suiteIds, caseIds or filter — one of them.',
+          description: 'Max 20. start_run takes one of suiteId, suiteIds, caseIds, filter',
         },
         caseIds: {
           type: 'array',
           items: { type: 'string' },
-          description: 'start_run: run exactly these cases, with no suite (max 500)',
+          description: 'Max 500',
         },
         filter: {
           type: 'object',
-          description: 'start_run: run every case matching this Cases-list filter (search, statuses, priorities, ' +
-            'categories, lifecycleStatuses, retentions, suiteIds, notInSuiteId). Refused if more than 500 match.',
+          description: 'Cases-list filter (search, statuses, priorities, categories, lifecycleStatuses, ' +
+            'retentions, suiteIds, notInSuiteId); refused over 500 matches',
         },
         runTitle: {
           type: 'string',
-          description: 'start_run: a name for a plan or ad-hoc run, e.g. "v0.22 regression"',
+          description: 'Name for a plan or ad-hoc run',
         },
         assignments: {
           type: 'array',
@@ -357,121 +346,115 @@ export const TESTING_TOOLS = [
             type: 'object',
             properties: {
               assigneeId: { type: 'string', description: 'User id, or an AI agent id such as "claude"' },
-              suiteId: { type: 'string', description: 'Every case the run took from this suite' },
+              suiteId: { type: 'string', description: 'Its cases in the run' },
               caseIds: { type: 'array', items: { type: 'string' }, description: 'These cases' },
             },
             required: ['assigneeId'],
           },
-          description: 'start_run: who runs which cases. Give suiteId or caseIds per entry; case-level entries win. ' +
-            'Unassigned cases stay open to anyone on the run.',
+          description: 'suiteId or caseIds per entry; case-level wins; unassigned cases are open to anyone',
         },
         assigneeId: {
           type: 'string',
-          description: 'start_run: who owns the run (defaults to you)',
+          description: 'Run owner (default you)',
         },
         runId: {
           type: 'string',
-          description: 'Suite run ID (record_result, complete_run; import_results: record into this open run)',
         },
         environment: {
           type: 'string',
-          description: 'Environment the run is in, e.g. "staging" (start_run)',
+          description: 'e.g. "staging"',
         },
         environmentId: {
           type: 'string',
-          description: 'Environment registry id, instead of environment (start_run)',
+          description: 'Instead of environment',
         },
         releaseCandidateId: {
           type: 'string',
-          description: 'Release candidate under test (start_run). Its commit SHA is recorded too.',
+          description: 'Its commit is recorded too',
         },
         commitSha: {
           type: 'string',
-          description: 'Commit under test, when there is no candidate (start_run, import_results)',
+          description: 'When there is no candidate',
         },
         deliverable: {
           type: 'string',
-          description: 'import_results: key of the deliverable whose build was tested (api, web). When several ' +
-            'deliverables are built from one commit, the run counts for this one\'s candidate instead of whichever ' +
-            'reported last',
+          description: 'import_results: the tested deliverable\'s key, so a commit shared by several counts for ' +
+            'this one\'s candidate',
         },
         notes: {
           type: 'string',
-          description: 'Notes (start_run, record_result)',
+          description: 'start_run, record_result',
         },
         caseId: {
           type: 'string',
-          description: 'Test case ID (record_result, map_unmatched)',
         },
         key: {
           type: 'string',
-          description: 'map_unmatched, create_case_from_unmatched: the unmatched result key (JUnit classname.name)',
+          description: 'Unmatched result key (classname.name)',
         },
         // --- create_case_from_unmatched (E-278 #3062) ---
         name: {
           type: 'string',
-          description: 'create_case_from_unmatched: the test name from the results, used for the title',
+          description: 'Test name from the results',
         },
         caseTitle: {
           type: 'string',
-          description: 'create_case_from_unmatched: case title (defaults to one made from the test name or key)',
+          description: 'Default: from name or key',
         },
         casePriority: {
           type: 'string',
           enum: ['critical', 'high', 'medium', 'low'],
-          description: 'create_case_from_unmatched: case priority (default medium)',
+          description: 'Default medium',
         },
         caseCategory: {
           type: 'string',
           enum: ['functional', 'regression', 'edge_case', 'error_handling', 'performance', 'security', 'accessibility'],
-          description: 'create_case_from_unmatched: case category (default regression)',
+          description: 'Default regression',
         },
         overallStatus: {
           type: 'string',
           enum: ['pass', 'fail', 'skip', 'blocked'],
-          description: 'Result (record_result)',
+          description: 'record_result',
         },
         duration: {
           type: 'number',
-          description: 'Milliseconds (record_result)',
+          description: 'ms',
         },
         status: {
           type: 'string',
           enum: ['completed', 'cancelled', 'in_progress'],
-          description: 'complete_run: the run\'s final status (default completed)',
+          description: 'complete_run: default completed',
         },
         skipRemaining: {
           type: 'boolean',
-          description: 'complete_run: mark every case without a result as skipped. Completing a run that still ' +
-            'has unrun cases is refused without it — record the missing results, or pass this to skip them.',
+          description: 'complete_run: skip cases with no result; without it, unrun cases refuse completion',
         },
         // --- import_results (E-278 #3043) ---
         filePath: {
           type: 'string',
-          description: 'import_results: path to the results file on this machine (max 10 MB)',
+          description: 'Local results file (max 10 MB)',
         },
         content: {
           type: 'string',
-          description: 'import_results: the results file content, instead of filePath',
+          description: 'File content, instead of filePath',
         },
         format: {
           type: 'string',
           enum: ['junit', 'xunit', 'json'],
-          description: 'import_results: file format; detected from the content when omitted',
+          description: 'Detected if omitted',
         },
         suite: {
           type: 'string',
-          description: 'import_results: suite id or slug (e.g. "smoke-core-navigation"); omit for a run with no suite',
+          description: 'import_results: suite id or slug',
         },
         fileName: {
           type: 'string',
-          description: 'import_results: name shown for the upload (defaults to the file\'s name)',
+          description: 'Upload name (default the file\'s)',
         },
         unmatched: {
           type: 'string',
           enum: ['all', 'failures'],
-          description: 'import_results: which unmatched results to keep for mapping (default all; failures = ' +
-            'fail/blocked only). Matched results are recorded either way.',
+          description: 'Unmatched results to keep (default all; failures = fail/blocked)',
         },
       },
       required: ['action', 'projectId'],

@@ -55,6 +55,15 @@ describe('Recurring Task Schedule Operations', () => {
     expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpUpdateRecurringTask', params);
   });
 
+  it('should pass clearUntil and clearCount through on update (T:4373)', async () => {
+    mockCallEzmodoAPI.mockResolvedValueOnce({ schedule: { id: 'sch-1' } });
+
+    const params = { scheduleId: 'sch-1', clearUntil: true, clearCount: true };
+    await manageRecurringTask({ action: 'update', ...params });
+
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpUpdateRecurringTask', params);
+  });
+
   it('should pause a schedule (only scheduleId sent)', async () => {
     mockCallEzmodoAPI.mockResolvedValueOnce({ schedule: { id: 'sch-1', active: false } });
 

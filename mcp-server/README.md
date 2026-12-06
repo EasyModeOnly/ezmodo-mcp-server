@@ -123,6 +123,22 @@ Resolved per call, in this order:
   (`https://ezmodo.com/api`).
 - `EZMODO_OAUTH_SCOPES` (optional): space-separated scopes to request at
   sign-in.
+- `EZMODO_TOOLS` (optional): `core` or `all`. Listed in full, the tools
+  come to about 281,000 characters, which a client that loads every tool up
+  front pays on every request. `core` (about 90,000) lists about 30 everyday tools in full
+  and the rest as one-line stubs; a stub is still callable, and the agent
+  calls `describe_tools` for its parameters first. `all` lists everything in
+  full. Unset, Claude Code (which loads tool schemas only when it needs them)
+  gets `all` and other clients get `core`. The remote connector serves `all`;
+  add `?tools=core` to its URL for a client that loads tools up front.
+  `node scripts/tool-schema-report.mjs --save before.json`, then `--compare
+  before.json` after editing descriptions, prints the size per surface and
+  profile and fails if any schema changed beyond its prose. The test suite
+  makes the same check against a committed baseline,
+  `__tests__/fixtures/tool-shapes.json` (`tool-shapes.test.js`), so CI fails
+  on a parameter change nobody meant. When you mean one, regenerate it with
+  `node scripts/tool-schema-report.mjs --baseline` and commit it with the
+  change.
 
 ## What the server provides besides tools
 

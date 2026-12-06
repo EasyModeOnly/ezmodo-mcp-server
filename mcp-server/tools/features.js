@@ -25,11 +25,9 @@ import { LINKABLE_TYPES } from './linkable-types.js';
 export const FEATURE_TOOLS = [
   {
     name: 'manage_feature',
-    description: 'Create, update, or delete a Feature (a durable product capability), or link/unlink it ' +
-      'to existing work artifacts. Features are org-level and live on a separate axis from work — they ' +
-      'LINK to epics/tasks/milestones/etc., they do not contain them. A create may return ' +
-      '`possibleDuplicates: [{ref, title, probability}]`: existing features the judge thinks this one ' +
-      'duplicates. Advisory; the feature is already created. Search with search_features BEFORE creating.',
+    description: 'Features: durable product capabilities, org-level, that LINK to epics/tasks/milestones rather ' +
+      'than contain them. Search with search_features BEFORE creating. `possibleDuplicates` on ' +
+      'create is advisory (the feature already exists).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -39,91 +37,72 @@ export const FEATURE_TOOLS = [
             'create', 'update', 'delete', 'link', 'unlink', 'paths',
             'promote_epic', 'generate_how_it_works', 'apply_how_it_works', 'how_it_works_context', 'apply_init',
           ],
-          description: 'Action to perform. "paths" adds, removes or replaces the code paths the ' +
-            'feature OWNS (featureId + paths + pathsMode) — work touching a file under an owned path ' +
-            'auto-links to the feature. "promote_epic" creates a feature from an existing epic ' +
-            '(inheriting its title/description/scope) and links the epic to it. ' +
-            '"generate_how_it_works" (re)generates the feature\'s grounded, source-attributed ' +
-            '"how it works" living description from its linked work + code (requires featureId; ' +
-            'AI-quota gated). "how_it_works_context" returns the intent and the exact source refs you may cite ' +
-            '(no model call). Prefer writing the summary yourself: read how_it_works_context, then ' +
-            '"apply_how_it_works" (BYO-AI) persists a summary YOU authored ' +
-            '(markdown + sources); the server validates your cited sources against the real ' +
-            'grounded context before saving — no server model call. Read the result back via ' +
-            'get_feature with includeDetail. ' +
-            '"apply_init" commits a human-approved init/backfill proposal (E-167): pass ' +
-            'organizationId + nodes (a candidate-feature tree) to create features parents→children, ' +
-            'backfill links, and persist any agent-authored "how it works". Inference itself runs ' +
-            'locally with the user\'s AI — this only applies the approved result.',
+          description: '"paths" (featureId, paths, pathsMode) sets the code paths the feature OWNS; work ' +
+            'touching them auto-links. "promote_epic" (epicId) creates a feature from an epic and ' +
+            'links it. "how_it_works_context" then "apply_how_it_works" saves YOUR summary; prefer ' +
+            'it to "generate_how_it_works" (server AI quota). "apply_init" (organizationId, nodes) ' +
+            'commits a human-approved init proposal.',
         },
         // --- Identifiers ---
         organizationId: {
           type: 'string',
-          description: 'Organization ID (required for create)',
+          description: 'Required for create',
         },
         featureId: {
           type: 'string',
-          description: 'Feature ID (required for update, delete, link, unlink, generate_how_it_works, apply_how_it_works, how_it_works_context)',
+          description: 'Required except for create, promote_epic and apply_init',
         },
         // --- apply_how_it_works (BYO-AI) ---
         markdown: {
           type: 'string',
-          description: 'Rendered markdown body for apply_how_it_works (the how-it-works YOU authored).',
+          description: 'apply_how_it_works: the body you wrote',
         },
         sources: {
           type: 'object',
-          description: 'Structured backing for apply_how_it_works: { claims: [{ text, sources: [ref...], ' +
-            'confidence: "grounded"|"unverified" }], divergences: [{ intent, reality, severity }] }. Cite ' +
-            'real source refs from the feature\'s grounded context; the server drops fabricated ones.',
+          description: 'apply_how_it_works: {claims:[{text, sources, confidence:"grounded"|"unverified"}], ' +
+            'divergences:[{intent, reality, severity}]}; fabricated sources are dropped',
         },
         epicId: {
           type: 'string',
-          description: 'Epic ID to promote into a feature (required for promote_epic)',
+          description: 'promote_epic',
         },
         // --- Create / update fields ---
         title: {
           type: 'string',
-          description: 'Feature title (required for create), e.g. "Push Notifications"',
+          description: 'Required for create, e.g. "Push Notifications"',
         },
         description: {
           type: 'string',
-          description: 'Feature description, supports markdown (create, update). ' +
-            'Writing this stays plain text; it does not create a backing document.',
+          description: 'Markdown',
         },
         status: {
           type: 'string',
           enum: ['proposed', 'active', 'deprecated', 'removed'],
-          description: 'Capability lifecycle status (default: "active") (create, update)',
+          description: 'Default "active"',
         },
         projectId: {
           type: 'string',
-          description: 'DEPRECATED single-project form — prefer projectIds. Treated as a ' +
-            'one-element projectIds. Omit/empty = cross-project / org-wide; on update an empty ' +
-            'string clears the scope back to org-wide.',
+          description: 'DEPRECATED: use projectIds',
         },
         projectIds: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Every project this capability spans (create, update). The FIRST id is ' +
-            'the primary/owner. On UPDATE this REPLACES the whole set — pass the full list, not ' +
-            'just additions — and an empty array makes the feature org-wide. Omitting it on an ' +
-            'update leaves the existing projects alone. Wins over projectId.',
+          description: 'Projects it spans, the first the owner. On update REPLACES the set; [] makes it ' +
+            'org-wide; omit to leave alone.',
         },
         parentFeatureId: {
           type: 'string',
-          description: 'Parent feature ID for the sub-feature tree. Omit/empty = root feature. ' +
-            'On update, an empty string makes it a root.',
+          description: 'Omit for a root; "" on update makes it one',
         },
         // --- link / unlink fields ---
         targetType: {
           type: 'string',
           enum: LINKABLE_TYPES,
-          description: 'Type of artifact to link/unlink (required for link, unlink). ' +
-            'test_suite surfaces read-only pass/fail coverage on the feature (E-173).',
+          description: 'link, unlink',
         },
         targetId: {
           type: 'string',
-          description: 'ID of the artifact to link/unlink (required for link, unlink)',
+          description: 'link, unlink',
         },
         // --- paths fields (E-258) ---
         paths: {
@@ -133,35 +112,29 @@ export const FEATURE_TOOLS = [
             properties: {
               projectId: {
                 type: 'string',
-                description: 'Project the path lives in. Must be one the feature spans ' +
-                  '(any project in the org for an org-wide feature).',
+                description: 'One the feature spans',
               },
               sourcePath: {
                 type: 'string',
-                description: 'Repo-relative file or folder, e.g. "api/internal/core/features" or ' +
-                  '"web/src/app/checkout/page.tsx". Matched by exact prefix, NOT glob.',
+                description: 'Repo-relative file or folder; exact prefix, not glob',
               },
             },
             required: ['projectId', 'sourcePath'],
           },
-          description: 'Code paths for the "paths" action. A file resolves to the feature owning its ' +
-            'LONGEST matching folder or the exact file. Own what is characteristic of the capability; ' +
-            'leave shared plumbing (e.g. web/src/components/ui, api/internal/api/router.go) owned by no ' +
-            'feature — a path owned by several features only ever produces suggestions.',
+          description: 'A file resolves to the feature owning its LONGEST matching path. Own what is ' +
+            'characteristic of the capability; leave shared plumbing unowned (a path several ' +
+            'features own only yields suggestions).',
         },
         pathsMode: {
           type: 'string',
           enum: ['add', 'remove', 'replace'],
-          description: 'How "paths" applies (default "add"). "replace" makes the list the feature\'s ' +
-            'entire path set; an empty list clears it.',
+          description: 'Default "add"; "replace" sets the whole list ([] clears)',
         },
         // --- apply_init fields (E-167) ---
         nodes: {
           type: 'array',
-          description: 'Approved candidate-feature tree to commit (required for apply_init). Each node: ' +
-            '{ tempId, title, description?, status?, parentTempId?|parentFeatureId?, mergeIntoFeatureId?, ' +
-            'projectId?, links?:[{targetType,targetId}], howItWorks?:{markdown, sources, validSources?} }. ' +
-            'tempId lets nodes reference each other before creation; mergeIntoFeatureId picks the dedup path.',
+          description: 'apply_init: nodes {tempId, title, description?, status?, ' +
+            'parentTempId?|parentFeatureId?, mergeIntoFeatureId?, projectId?, links?, howItWorks?}',
           items: { type: 'object' },
         },
       },
@@ -262,21 +235,18 @@ export const FEATURE_TOOLS = [
   },
   {
     name: 'search_features',
-    description: 'Semantic search over an organization\'s Features. Returns existing features ' +
-      'ranked by meaning-similarity to a query — use this BEFORE creating a new feature to find ' +
-      'an existing capability the work belongs to, so the compendium stays small and free of ' +
-      'duplicates (capture-at-build, E-164). Each result is {feature, similarity}.',
+    description: 'Find existing features by meaning, BEFORE creating one, so capabilities are not duplicated. ' +
+      'Results are {feature, similarity}.',
     inputSchema: {
       type: 'object',
       properties: {
         organizationId: {
           type: 'string',
-          description: 'Organization ID to search within (required)',
+          description: 'Required',
         },
         query: {
           type: 'string',
-          description: 'Natural-language description of the capability to find ' +
-            '(e.g. "let users get notified about activity"). Required.',
+          description: 'The capability in plain words, e.g. "let users get notified about activity"',
         },
         limit: {
           type: 'number',

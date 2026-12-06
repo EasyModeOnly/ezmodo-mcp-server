@@ -49,7 +49,11 @@ const INLINE_TASK_SCHEMA = {
     steps: { type: 'array', items: { type: 'string' } },
     priority: { type: 'string', enum: ['low', 'medium', 'high', 'urgent'] },
     taskType: TASK_TYPE_PROPERTY,
-    epicId: { type: 'string' },
+    epicId: {
+      type: 'string',
+      description: 'Epic each task is filed under. Must be an epic of the schedule\'s project, ' +
+        'or the write is refused.',
+    },
     tagIds: { type: 'array', items: { type: 'string' } },
     assigneeId: { type: 'string' },
     assigneeName: { type: 'string' },
@@ -101,6 +105,16 @@ export const RECURRING_TASK_TOOLS = [
         count: {
           type: 'number',
           description: 'Max number of occurrences (optional end bound). The schedule stops after this many tasks.',
+        },
+        clearUntil: {
+          type: 'boolean',
+          description: 'Update only: true removes the schedule\'s end date (an omitted or null until ' +
+            'means "unchanged", so this is the only way to remove one). Not with until.',
+        },
+        clearCount: {
+          type: 'boolean',
+          description: 'Update only: true removes the occurrence limit, so with no end date either ' +
+            'the schedule runs until paused or deleted. Not with count.',
         },
         templateId: {
           type: 'string',

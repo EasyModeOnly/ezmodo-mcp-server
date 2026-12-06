@@ -44,6 +44,28 @@ describe('manage_question', () => {
     expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpUpdateQuestion', { questionId: 'q1', followUpTaskId: '' });
   });
 
+  it('passes an approval\'s choices on create and update (T:4380)', async () => {
+    mockCallEzmodoAPI.mockResolvedValue({});
+    const choices = [{
+      id: 'A', label: 'Note on Request changes', suggested: 'required',
+      options: [{ id: 'required', label: 'Required' }, { id: 'optional', label: 'Optional' }],
+    }];
+    await manageQuestion({ action: 'create', taskId: 't1', kind: 'approval', title: 'Approve D:162?', choices });
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpCreateQuestion', {
+      taskId: 't1', kind: 'approval', title: 'Approve D:162?', choices,
+    });
+    await manageQuestion({ action: 'update', questionId: 'q1', choices: [] });
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpUpdateQuestion', { questionId: 'q1', choices: [] });
+  });
+
+  it('documents choices on approvals and no longer says nobody approves from the card', () => {
+    const tool = TOOLS.find((t) => t.name === 'manage_question');
+    expect(tool.inputSchema.properties.choices.items.required).toEqual(['id', 'label', 'options', 'suggested']);
+    expect(tool.description).toMatch(/Request changes/);
+    expect(tool.description).toMatch(/choices/);
+    expect(tool.description).not.toMatch(/nobody approves from the card/i);
+  });
+
   it('refuses a create with neither task nor epic before calling the API', async () => {
     await expect(manageQuestion({ action: 'create', kind: 'question', title: 'x' })).rejects.toThrow(/taskId or epicId/);
     expect(mockCallEzmodoAPI).not.toHaveBeenCalled();

@@ -28,27 +28,18 @@ export const GIT_CONTEXT_TOOLS = [
   },
   {
     name: 'get_current_project_context',
-    description: 'Detect and read existing .ezmodo/config.json ' +
-      'from current directory or parent directories. ' +
-      'Returns project context if found, ' +
-      'or null if not configured. Use this BEFORE other MCP tools to ' +
-      'auto-detect which project you\'re working on. Project-First: ' +
-      'Returns projectId and tags that can be used ' +
-      'directly with task/epic creation tools. Caches tags ' +
-      'locally with 1-day TTL for fast access. ' +
-      'Also returns `projectType` and `terminology` — the words this project ' +
-      'uses for epics and tasks and for their statuses (E-107). ' +
-      'Write anything a person reads in those words: a marketing project calls ' +
-      'an epic a "Campaign". Keep the API field ' +
-      'names (epicId, taskId) as they are. A null `terminology` means plain ' +
-      'English, not an error. `projectRef` is the project\'s reference ' +
-      '(e.g. P:2601) for citing it in text; null until the cache is next refreshed.',
+    description: 'Read .ezmodo/config.json from this directory or a parent: the project context, or null if not ' +
+      'configured. Call it BEFORE other tools. Returns projectId, tags (cached a day), `projectRef` ' +
+      '(e.g. P:2601, for citing), `projectType` and `terminology`: the words this project uses for ' +
+      'epics, tasks and statuses. Write what a person reads in those words (a marketing project\'s ' +
+      'epic is a "Campaign") but keep field names like epicId and taskId. Null `terminology` means ' +
+      'plain English.',
     inputSchema: {
       type: 'object',
       properties: {
         workingDirectory: {
           type: 'string',
-          description: 'Starting directory to search from (defaults to current directory)',
+          description: 'Default: the current directory',
         },
       },
     },

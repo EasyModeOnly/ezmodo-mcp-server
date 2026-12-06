@@ -162,29 +162,19 @@ export const AGENT_TOOLS = [
 
   {
     name: 'resolve_link_suggestions',
-    description:
-      'Accept and/or reject several pending suggestions in ONE call.\n\n' +
-      'This exists because clearing a queue item-by-item costs a call each, and ' +
-      'anything that expensive gets skipped — leaving suggestions to pile up until ' +
-      'someone bulk-dismisses them unread. Pass the ids you agree with in `accept` ' +
-      'and the ones you do not in `reject`.\n\n' +
-      'Rejecting is a real answer, not a failure: a rejection with a reason is how ' +
-      'the linker learns. Leaving items pending is the only wrong outcome.\n\n' +
-      'WHERE THE IDS COME FROM: the `suggestionId` on each entry of a manage_task / ' +
-      'manage_epic response\'s `linkSuggestions`, or — authoritatively — ' +
-      'list_agent_suggestions with action:"link" plus entityType/entityId. Prefer ' +
-      'list_agent_suggestions when a response says its list may be partial: the ' +
-      'engine\'s semantic rules finish a beat after the deterministic ones, so an ' +
-      'inline list can legitimately show fewer than are actually queued.\n\n' +
-      'Partial failure is reported per id rather than aborting — one bad id must not ' +
-      'cost the rest of the batch.',
+    description: 'Accept and/or reject several pending suggestions in ONE call: ids you agree with in `accept`, ' +
+      'the rest in `reject`. Rejecting with a reason is a real answer and teaches the linker; ' +
+      'leaving items pending is the only wrong outcome. Ids: `suggestionId` in a manage_task / ' +
+      'manage_epic response\'s `linkSuggestions`, or list_agent_suggestions action:"link" ' +
+      '(authoritative; prefer it when a response says its list may be partial). Failures are ' +
+      'reported per id.',
     inputSchema: {
       type: 'object',
       properties: {
         accept: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Suggestion ids to accept (the side effect runs for each).',
+          description: 'Ids to accept (each one\'s side effect runs)',
         },
         reject: {
           type: 'array',
@@ -192,15 +182,15 @@ export const AGENT_TOOLS = [
             type: 'object',
             properties: {
               id: { type: 'string' },
-              reason: { type: 'string', description: 'Why — recorded to teach future judgement.' },
+              reason: { type: 'string', description: 'Recorded to teach future judgement' },
             },
             required: ['id'],
           },
-          description: 'Suggestions to reject, each with an optional reason.',
+          description: 'Each with an optional reason',
         },
         reviewNote: {
           type: 'string',
-          description: 'Note applied to every acceptance in this batch.',
+          description: 'Applied to every acceptance',
         },
       },
     },

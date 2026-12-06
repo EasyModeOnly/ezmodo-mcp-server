@@ -71,6 +71,8 @@ describe('tools/list', () => {
     expect(byName.manage_task.annotations?.readOnlyHint).toBeUndefined();
 
     const marked = tools.filter((tool) => tool.annotations?.readOnlyHint).map((tool) => tool.name);
-    expect(marked.every((name) => READ_ONLY_TOOLS.has(name))).toBe(true);
+    // describe_tools (T:4208) is served by create-server under the core profile
+    // and declares its own hint; it is not in tools/index.js.
+    expect(marked.every((name) => READ_ONLY_TOOLS.has(name) || name === 'describe_tools')).toBe(true);
   });
 });

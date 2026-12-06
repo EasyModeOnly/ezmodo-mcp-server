@@ -1,0 +1,10769 @@
+{
+ "surfaces": {
+  "localCodeOps": [
+   "accept_agent_suggestion",
+   "add_epic_comment",
+   "authenticate",
+   "catch_up",
+   "configure_agent",
+   "create_tasks",
+   "decide",
+   "delete_attachment",
+   "detect_git_repository",
+   "estimate_task",
+   "evaluate_feature_flag",
+   "export_knowledge",
+   "find_references",
+   "get_access",
+   "get_ai_insights",
+   "get_attachment_url",
+   "get_catalog",
+   "get_catalog_diff",
+   "get_changelog_entry",
+   "get_context",
+   "get_current_project_context",
+   "get_decision",
+   "get_design",
+   "get_design_system",
+   "get_document",
+   "get_document_template",
+   "get_epic",
+   "get_epic_activity",
+   "get_epic_plan",
+   "get_feature",
+   "get_feature_flag",
+   "get_goal",
+   "get_graph",
+   "get_issue",
+   "get_manifest_schema",
+   "get_milestone",
+   "get_note",
+   "get_org_areas",
+   "get_organization",
+   "get_project",
+   "get_project_changes",
+   "get_public_tracker",
+   "get_release_readiness",
+   "get_task",
+   "get_testing_summary",
+   "go_to_definition",
+   "infer_dependencies",
+   "initialize_project_context",
+   "lint_knowledge",
+   "list_agent_suggestions",
+   "list_attachments",
+   "list_catalog_items",
+   "list_catalogs",
+   "list_changelog",
+   "list_designs",
+   "list_epic_comments",
+   "list_epics",
+   "list_facts",
+   "list_feature_flags",
+   "list_folders",
+   "list_issues",
+   "list_links",
+   "list_notes",
+   "list_notifications",
+   "list_org_documents",
+   "list_project_worktrees",
+   "list_questions",
+   "list_repositories",
+   "list_review_queue",
+   "list_tags",
+   "list_test_cases",
+   "list_test_suites",
+   "list_todos",
+   "list_unmapped_paths",
+   "list_watched",
+   "manage_access",
+   "manage_catalog",
+   "manage_changelog",
+   "manage_decision",
+   "manage_deliverable",
+   "manage_design",
+   "manage_document",
+   "manage_document_template",
+   "manage_environment",
+   "manage_epic",
+   "manage_fact",
+   "manage_feature",
+   "manage_feature_flag",
+   "manage_folder",
+   "manage_goal",
+   "manage_issue",
+   "manage_link",
+   "manage_milestone",
+   "manage_note",
+   "manage_note_folder",
+   "manage_plan_proposal",
+   "manage_project",
+   "manage_public_tracker",
+   "manage_pull_request",
+   "manage_question",
+   "manage_recurring_task",
+   "manage_release",
+   "manage_roadmap",
+   "manage_tag",
+   "manage_task",
+   "manage_team",
+   "manage_test_case",
+   "manage_test_suite",
+   "manage_todo",
+   "manage_watch",
+   "manage_work_template",
+   "manage_worktree",
+   "move_file",
+   "organize_imports",
+   "preview_links",
+   "rebuild_manifest",
+   "reject_agent_suggestion",
+   "rename_symbol",
+   "report_untracked_work",
+   "resolve_concepts",
+   "resolve_link_suggestions",
+   "resolve_links",
+   "resolve_refs",
+   "resolve_unmapped",
+   "run_agent_now",
+   "search_epics",
+   "search_features",
+   "search_tasks",
+   "update_epic_plan",
+   "update_manifest_entries",
+   "validate_manifest"
+  ],
+  "local": [
+   "accept_agent_suggestion",
+   "add_epic_comment",
+   "authenticate",
+   "catch_up",
+   "configure_agent",
+   "create_tasks",
+   "decide",
+   "delete_attachment",
+   "detect_git_repository",
+   "estimate_task",
+   "evaluate_feature_flag",
+   "export_knowledge",
+   "get_access",
+   "get_ai_insights",
+   "get_attachment_url",
+   "get_catalog",
+   "get_catalog_diff",
+   "get_changelog_entry",
+   "get_context",
+   "get_current_project_context",
+   "get_decision",
+   "get_design",
+   "get_design_system",
+   "get_document",
+   "get_document_template",
+   "get_epic",
+   "get_epic_activity",
+   "get_epic_plan",
+   "get_feature",
+   "get_feature_flag",
+   "get_goal",
+   "get_graph",
+   "get_issue",
+   "get_manifest_schema",
+   "get_milestone",
+   "get_note",
+   "get_org_areas",
+   "get_organization",
+   "get_project",
+   "get_project_changes",
+   "get_public_tracker",
+   "get_release_readiness",
+   "get_task",
+   "get_testing_summary",
+   "infer_dependencies",
+   "initialize_project_context",
+   "lint_knowledge",
+   "list_agent_suggestions",
+   "list_attachments",
+   "list_catalog_items",
+   "list_catalogs",
+   "list_changelog",
+   "list_designs",
+   "list_epic_comments",
+   "list_epics",
+   "list_facts",
+   "list_feature_flags",
+   "list_folders",
+   "list_issues",
+   "list_links",
+   "list_notes",
+   "list_notifications",
+   "list_org_documents",
+   "list_project_worktrees",
+   "list_questions",
+   "list_repositories",
+   "list_review_queue",
+   "list_tags",
+   "list_test_cases",
+   "list_test_suites",
+   "list_todos",
+   "list_unmapped_paths",
+   "list_watched",
+   "manage_access",
+   "manage_catalog",
+   "manage_changelog",
+   "manage_decision",
+   "manage_deliverable",
+   "manage_design",
+   "manage_document",
+   "manage_document_template",
+   "manage_environment",
+   "manage_epic",
+   "manage_fact",
+   "manage_feature",
+   "manage_feature_flag",
+   "manage_folder",
+   "manage_goal",
+   "manage_issue",
+   "manage_link",
+   "manage_milestone",
+   "manage_note",
+   "manage_note_folder",
+   "manage_plan_proposal",
+   "manage_project",
+   "manage_public_tracker",
+   "manage_pull_request",
+   "manage_question",
+   "manage_recurring_task",
+   "manage_release",
+   "manage_roadmap",
+   "manage_tag",
+   "manage_task",
+   "manage_team",
+   "manage_test_case",
+   "manage_test_suite",
+   "manage_todo",
+   "manage_watch",
+   "manage_work_template",
+   "manage_worktree",
+   "preview_links",
+   "rebuild_manifest",
+   "reject_agent_suggestion",
+   "report_untracked_work",
+   "resolve_concepts",
+   "resolve_link_suggestions",
+   "resolve_links",
+   "resolve_refs",
+   "resolve_unmapped",
+   "run_agent_now",
+   "search_epics",
+   "search_features",
+   "search_tasks",
+   "update_epic_plan",
+   "update_manifest_entries",
+   "validate_manifest"
+  ],
+  "remote": [
+   "accept_agent_suggestion",
+   "add_epic_comment",
+   "catch_up",
+   "configure_agent",
+   "create_tasks",
+   "decide",
+   "delete_attachment",
+   "estimate_task",
+   "evaluate_feature_flag",
+   "export_knowledge",
+   "get_access",
+   "get_ai_insights",
+   "get_attachment_url",
+   "get_catalog",
+   "get_catalog_diff",
+   "get_changelog_entry",
+   "get_context",
+   "get_decision",
+   "get_design",
+   "get_design_system",
+   "get_document",
+   "get_document_template",
+   "get_epic",
+   "get_epic_activity",
+   "get_epic_plan",
+   "get_feature",
+   "get_feature_flag",
+   "get_goal",
+   "get_graph",
+   "get_issue",
+   "get_manifest_schema",
+   "get_milestone",
+   "get_note",
+   "get_org_areas",
+   "get_organization",
+   "get_project",
+   "get_project_changes",
+   "get_public_tracker",
+   "get_release_readiness",
+   "get_task",
+   "get_testing_summary",
+   "infer_dependencies",
+   "lint_knowledge",
+   "list_agent_suggestions",
+   "list_attachments",
+   "list_catalog_items",
+   "list_catalogs",
+   "list_changelog",
+   "list_designs",
+   "list_epic_comments",
+   "list_epics",
+   "list_facts",
+   "list_feature_flags",
+   "list_folders",
+   "list_issues",
+   "list_links",
+   "list_notes",
+   "list_notifications",
+   "list_org_documents",
+   "list_questions",
+   "list_repositories",
+   "list_review_queue",
+   "list_tags",
+   "list_test_cases",
+   "list_test_suites",
+   "list_todos",
+   "list_unmapped_paths",
+   "list_watched",
+   "manage_access",
+   "manage_catalog",
+   "manage_changelog",
+   "manage_decision",
+   "manage_deliverable",
+   "manage_design",
+   "manage_document",
+   "manage_document_template",
+   "manage_environment",
+   "manage_epic",
+   "manage_fact",
+   "manage_feature",
+   "manage_feature_flag",
+   "manage_folder",
+   "manage_goal",
+   "manage_issue",
+   "manage_link",
+   "manage_milestone",
+   "manage_note",
+   "manage_note_folder",
+   "manage_plan_proposal",
+   "manage_project",
+   "manage_public_tracker",
+   "manage_pull_request",
+   "manage_question",
+   "manage_recurring_task",
+   "manage_release",
+   "manage_roadmap",
+   "manage_tag",
+   "manage_task",
+   "manage_team",
+   "manage_test_case",
+   "manage_test_suite",
+   "manage_todo",
+   "manage_watch",
+   "manage_work_template",
+   "preview_links",
+   "reject_agent_suggestion",
+   "report_untracked_work",
+   "resolve_concepts",
+   "resolve_link_suggestions",
+   "resolve_links",
+   "resolve_refs",
+   "resolve_unmapped",
+   "run_agent_now",
+   "search_epics",
+   "search_features",
+   "search_tasks",
+   "update_epic_plan",
+   "update_manifest_entries",
+   "validate_manifest"
+  ]
+ },
+ "shapes": {
+  "authenticate": {
+   "name": "authenticate",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "login",
+       "status",
+       "sign_out"
+      ]
+     }
+    }
+   }
+  },
+  "get_organization": {
+   "name": "get_organization",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "default",
+       "list"
+      ]
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_project": {
+   "name": "manage_project",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "generate_how_it_works",
+       "apply_how_it_works",
+       "how_it_works_context"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "markdown": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "object"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "slug": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "software",
+       "marketing",
+       "sales",
+       "operations",
+       "design",
+       "infrastructure",
+       "creative",
+       "research",
+       "implementation",
+       "custom"
+      ],
+      "default": "software"
+     },
+     "customType": {
+      "type": "string"
+     },
+     "gitUrl": {
+      "type": "string"
+     },
+     "gitProvider": {
+      "type": "string",
+      "enum": [
+       "github",
+       "gitlab",
+       "bitbucket"
+      ]
+     },
+     "ownerId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "get_project": {
+   "name": "get_project",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "query": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "software",
+       "marketing",
+       "sales",
+       "operations",
+       "design",
+       "infrastructure",
+       "creative",
+       "research",
+       "implementation",
+       "custom"
+      ]
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number",
+      "default": 50
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_epic": {
+   "name": "manage_epic",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "generate_how_it_works",
+       "apply_how_it_works",
+       "how_it_works_context",
+       "add_editor",
+       "remove_editor",
+       "release",
+       "move_out_deferred"
+      ]
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "version": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "parentMilestoneId": {
+      "type": "string"
+     },
+     "newCandidate": {
+      "type": "boolean"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "alpha",
+       "beta",
+       "rc",
+       "ga"
+      ]
+     },
+     "editorUserId": {
+      "type": "string"
+     },
+     "markdown": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "object"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "backlog",
+       "ready",
+       "active",
+       "completed",
+       "cancelled",
+       "archived"
+      ]
+     },
+     "milestoneId": {
+      "type": "string"
+     },
+     "featureId": {
+      "type": "string"
+     },
+     "startDate": {
+      "type": "string"
+     },
+     "endDate": {
+      "type": "string"
+     },
+     "estimatedHours": {
+      "type": "number"
+     },
+     "owner": {
+      "type": "object",
+      "properties": {
+       "userId": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       }
+      }
+     },
+     "tagIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "color": {
+      "type": "string"
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "taskIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "all": {
+      "type": "boolean"
+     },
+     "target": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "follow_up",
+         "epic",
+         "backlog",
+         "cancel"
+        ]
+       },
+       "milestoneId": {
+        "type": "string"
+       },
+       "epicId": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "tasks": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string"
+        },
+        "steps": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "priority": {
+         "type": "string",
+         "enum": [
+          "low",
+          "medium",
+          "high",
+          "urgent"
+         ]
+        },
+        "status": {
+         "type": "string",
+         "enum": [
+          "backlog",
+          "todo",
+          "in_progress",
+          "in_review",
+          "blocked",
+          "completed"
+         ]
+        },
+        "taskType": {
+         "type": "string",
+         "enum": [
+          "feature",
+          "bug",
+          "testing",
+          "chore"
+         ]
+        },
+        "parentTaskId": {
+         "type": "string"
+        },
+        "estimatedHours": {
+         "type": "number"
+        },
+        "assigneeType": {
+         "type": "string",
+         "enum": [
+          "human",
+          "ai"
+         ]
+        },
+        "assigneeId": {
+         "type": "string"
+        },
+        "assigneeName": {
+         "type": "string"
+        },
+        "tagIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "origin": {
+         "type": "string",
+         "enum": [
+          "planned",
+          "discovered",
+          "scope-creep",
+          "rework",
+          "untracked"
+         ]
+        },
+        "aiWork": {
+         "type": "boolean"
+        },
+        "changedFiles": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "title"
+       ]
+      }
+     },
+     "addLinks": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "removeLinks": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "addRelatedItem": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "task",
+         "epic",
+         "project",
+         "document",
+         "feature",
+         "decision",
+         "design",
+         "test_suite",
+         "feature_flag",
+         "catalog",
+         "catalog_item",
+         "milestone",
+         "goal",
+         "pull_request",
+         "test_case"
+        ]
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type",
+       "id"
+      ]
+     },
+     "removeRelatedItem": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "task",
+         "epic",
+         "project",
+         "document",
+         "feature",
+         "decision",
+         "design",
+         "test_suite",
+         "feature_flag",
+         "catalog",
+         "catalog_item",
+         "milestone",
+         "goal",
+         "pull_request",
+         "test_case"
+        ]
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type",
+       "id"
+      ]
+     },
+     "addDependency": {
+      "type": "string"
+     },
+     "removeDependency": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "search_epics": {
+   "name": "search_epics",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "milestoneId": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "backlog",
+       "ready",
+       "active",
+       "completed",
+       "cancelled",
+       "archived"
+      ]
+     },
+     "searchText": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number",
+      "default": 50
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_epics": {
+   "name": "list_epics",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_epic": {
+   "name": "get_epic",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "epicId": {
+      "type": "string"
+     },
+     "epicNumber": {
+      "type": "number"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "ref": {
+      "type": "string"
+     },
+     "includeTasks": {
+      "type": "boolean"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_epic_plan": {
+   "name": "get_epic_plan",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "epicId": {
+      "type": "string"
+     },
+     "revision": {
+      "type": "number"
+     },
+     "includeHistory": {
+      "type": "boolean"
+     },
+     "historyLimit": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "epicId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "update_epic_plan": {
+   "name": "update_epic_plan",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "epicId": {
+      "type": "string"
+     },
+     "baseRevision": {
+      "type": "number"
+     },
+     "plan": {
+      "type": "object",
+      "properties": {
+       "notes": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "draft",
+         "approved"
+        ]
+       },
+       "proposedTasks": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "workType": {
+           "type": "string"
+          },
+          "description": {
+           "type": "string"
+          },
+          "steps": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "rationale": {
+           "type": "string"
+          },
+          "dependsOnIndices": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           }
+          },
+          "needsHumanGate": {
+           "type": "boolean"
+          },
+          "links": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "targetType": {
+              "type": "string"
+             },
+             "targetId": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "deterministic",
+               "suggested",
+               "manual"
+              ]
+             },
+             "accepted": {
+              "type": "boolean"
+             },
+             "rule": {
+              "type": "string"
+             },
+             "confidence": {
+              "type": "number"
+             },
+             "suggestionId": {
+              "type": "string"
+             },
+             "matchedPaths": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             }
+            },
+            "required": [
+             "targetType",
+             "targetId"
+            ]
+           }
+          }
+         },
+         "required": [
+          "title"
+         ]
+        }
+       },
+       "links": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "targetType": {
+           "type": "string"
+          },
+          "targetId": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "source": {
+           "type": "string",
+           "enum": [
+            "deterministic",
+            "suggested",
+            "manual"
+           ]
+          },
+          "accepted": {
+           "type": "boolean"
+          },
+          "rule": {
+           "type": "string"
+          },
+          "confidence": {
+           "type": "number"
+          },
+          "suggestionId": {
+           "type": "string"
+          },
+          "matchedPaths": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         },
+         "required": [
+          "targetType",
+          "targetId"
+         ]
+        }
+       },
+       "questions": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "question": {
+           "type": "string"
+          },
+          "header": {
+           "type": "string"
+          },
+          "options": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "label": {
+              "type": "string"
+             },
+             "description": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "label"
+            ]
+           }
+          },
+          "multiSelect": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "question"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "epicId",
+     "baseRevision",
+     "plan"
+    ]
+   }
+  },
+  "get_epic_activity": {
+   "name": "get_epic_activity",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "epicId": {
+      "type": "string"
+     },
+     "since": {
+      "type": "string"
+     },
+     "markSeen": {
+      "type": "boolean"
+     },
+     "waitSeconds": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "epicId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_epic_comments": {
+   "name": "list_epic_comments",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "epicId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     },
+     "open": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "epicId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "add_epic_comment": {
+   "name": "add_epic_comment",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "epicId": {
+      "type": "string"
+     },
+     "content": {
+      "type": "string"
+     },
+     "parentId": {
+      "type": "string"
+     },
+     "mentions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "comment",
+       "question",
+       "objection",
+       "alternative"
+      ]
+     },
+     "resolvesParent": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "epicId",
+     "content"
+    ]
+   }
+  },
+  "manage_plan_proposal": {
+   "name": "manage_plan_proposal",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "propose",
+       "list",
+       "get",
+       "review",
+       "withdraw"
+      ]
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "proposalId": {
+      "type": "string"
+     },
+     "plan": {
+      "type": "object"
+     },
+     "title": {
+      "type": "string"
+     },
+     "rationale": {
+      "type": "string"
+     },
+     "accept": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "reject": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "note": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "manage_milestone": {
+   "name": "manage_milestone",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "link_epic",
+       "unlink_epic",
+       "generate_changelog",
+       "draft_whats_new",
+       "reorder_epics",
+       "link_suite",
+       "unlink_suite",
+       "release",
+       "freeze",
+       "unfreeze",
+       "move_out_deferred"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "milestoneId": {
+      "type": "string"
+     },
+     "milestoneSlug": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "version",
+       "initiative"
+      ]
+     },
+     "description": {
+      "type": "string"
+     },
+     "version": {
+      "type": "string"
+     },
+     "targetDate": {
+      "type": "string"
+     },
+     "startDate": {
+      "type": "string"
+     },
+     "clearStartDate": {
+      "type": "boolean"
+     },
+     "parentMilestoneId": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "planned",
+       "in_progress",
+       "released",
+       "archived"
+      ]
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "entityId": {
+         "type": "string"
+        },
+        "entityType": {
+         "type": "string",
+         "enum": [
+          "epic"
+         ],
+         "default": "epic"
+        },
+        "priority": {
+         "type": "string",
+         "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low"
+         ]
+        },
+        "order": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "entityId"
+       ]
+      }
+     },
+     "changelog": {
+      "type": "string"
+     },
+     "whatsNew": {
+      "type": "string"
+     },
+     "releasedDate": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "epicIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 100
+     },
+     "move": {
+      "type": "boolean"
+     },
+     "confirmReleased": {
+      "type": "boolean"
+     },
+     "entityType": {
+      "type": "string",
+      "enum": [
+       "epic"
+      ],
+      "default": "epic"
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "critical",
+       "high",
+       "medium",
+       "low"
+      ]
+     },
+     "itemIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "suiteId": {
+      "type": "string"
+     },
+     "environment": {
+      "type": "string"
+     },
+     "candidateId": {
+      "type": "string"
+     },
+     "notes": {
+      "type": "string"
+     },
+     "freezeType": {
+      "type": "string",
+      "enum": [
+       "milestone-freeze",
+       "testing-only",
+       "stabilization",
+       "full-freeze"
+      ]
+     },
+     "reason": {
+      "type": "string"
+     },
+     "taskIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "all": {
+      "type": "boolean"
+     },
+     "target": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "follow_up",
+         "epic",
+         "backlog",
+         "cancel"
+        ]
+       },
+       "milestoneId": {
+        "type": "string"
+       },
+       "epicId": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     }
+    },
+    "required": [
+     "action",
+     "projectId"
+    ]
+   }
+  },
+  "get_milestone": {
+   "name": "get_milestone",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "milestoneId": {
+      "type": "string"
+     },
+     "milestoneSlug": {
+      "type": "string"
+     },
+     "includeProgress": {
+      "type": "boolean"
+     },
+     "includeNestedReleases": {
+      "type": "boolean"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "version",
+       "initiative"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "planned",
+       "in_progress",
+       "released",
+       "archived"
+      ]
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_release_readiness": {
+   "name": "get_release_readiness",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "candidateId": {
+      "type": "string"
+     },
+     "environment": {
+      "type": "string"
+     },
+     "deliverable": {
+      "type": "string"
+     },
+     "version": {
+      "type": "string"
+     },
+     "candidate": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "releaseId": {
+      "type": "string"
+     },
+     "milestoneId": {
+      "type": "string"
+     },
+     "view": {
+      "type": "string",
+      "enum": [
+       "overview",
+       "status"
+      ]
+     },
+     "listGateTypes": {
+      "type": "boolean"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_release": {
+   "name": "manage_release",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create_candidate",
+       "update_candidate",
+       "promote",
+       "sign_off",
+       "approve",
+       "cancel_approval",
+       "release_to_dev",
+       "list_dev_releases",
+       "preview_run",
+       "start",
+       "run_status",
+       "stop_run",
+       "problems",
+       "report_problem",
+       "hold_all",
+       "waive_problem",
+       "drop",
+       "retry_deploy",
+       "hotfix",
+       "rollback",
+       "waive",
+       "revoke_waiver",
+       "apply_checklist",
+       "add_checklist_item",
+       "assign_steps",
+       "set_item_state",
+       "update_checklist_item",
+       "delete_checklist_item",
+       "item_to_task",
+       "add_gate",
+       "update_gate",
+       "delete_gate",
+       "add_recommended_gates",
+       "list_gates",
+       "list_templates",
+       "save_template",
+       "get_settings",
+       "save_settings",
+       "report_check",
+       "report_deployment",
+       "list_releases",
+       "live_now",
+       "stale",
+       "abandon_stale",
+       "create_release",
+       "get_release",
+       "update_release",
+       "get_contents",
+       "derive_contents",
+       "add_content",
+       "remove_content",
+       "release_changelog",
+       "task_shipping"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "milestoneId": {
+      "type": "string"
+     },
+     "sync": {
+      "type": "boolean"
+     },
+     "candidateId": {
+      "type": "string"
+     },
+     "candidate": {
+      "type": "string"
+     },
+     "environment": {
+      "type": "string"
+     },
+     "versionLabel": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "alpha",
+       "beta",
+       "rc",
+       "ga"
+      ]
+     },
+     "commitSha": {
+      "type": "string"
+     },
+     "notes": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "rejectionReason": {
+      "type": "string"
+     },
+     "targetType": {
+      "type": "string",
+      "enum": [
+       "gate",
+       "checklist_item",
+       "epic"
+      ]
+     },
+     "targetId": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "evidenceType": {
+      "type": "string",
+      "enum": [
+       "none",
+       "link",
+       "note",
+       "feature_flag"
+      ]
+     },
+     "evidence": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "flagKey": {
+        "type": "string"
+       },
+       "flagId": {
+        "type": "string"
+       }
+      }
+     },
+     "waiverId": {
+      "type": "string"
+     },
+     "templateId": {
+      "type": "string"
+     },
+     "itemId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "phase": {
+      "type": "string",
+      "enum": [
+       "planning",
+       "freeze",
+       "per-candidate",
+       "pre-prod",
+       "post-release"
+      ]
+     },
+     "ownerId": {
+      "type": "string"
+     },
+     "ownerName": {
+      "type": "string"
+     },
+     "assigneeId": {
+      "type": "string"
+     },
+     "runbookUrl": {
+      "type": "string"
+     },
+     "autoCheck": {
+      "type": "object"
+     },
+     "clearAutoCheck": {
+      "type": "boolean"
+     },
+     "position": {
+      "type": "number"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "open",
+       "done",
+       "failed",
+       "waived",
+       "n_a"
+      ]
+     },
+     "gateId": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "params": {
+      "type": "object"
+     },
+     "enforcement": {
+      "type": "string",
+      "enum": [
+       "required",
+       "advisory",
+       "reject"
+      ]
+     },
+     "enabled": {
+      "type": "boolean"
+     },
+     "completeTasksOn": {
+      "type": "string",
+      "enum": [
+       "last_environment",
+       "milestone_released",
+       "any_environment"
+      ]
+     },
+     "holdDeploys": {
+      "type": "boolean"
+     },
+     "inheritHoldDeploys": {
+      "type": "boolean"
+     },
+     "devDeploys": {
+      "type": "string",
+      "enum": [
+       "on_merge",
+       "on_release"
+      ]
+     },
+     "inheritDevDeploys": {
+      "type": "boolean"
+     },
+     "autoReleaseDev": {
+      "type": "boolean"
+     },
+     "inheritAutoReleaseDev": {
+      "type": "boolean"
+     },
+     "deployWorkflow": {
+      "type": "object",
+      "properties": {
+       "provider": {
+        "type": "string",
+        "enum": [
+         "github",
+         "forgejo"
+        ]
+       },
+       "repo": {
+        "type": "string"
+       },
+       "workflow": {
+        "type": "string"
+       },
+       "ref": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "provider",
+       "repo",
+       "workflow"
+      ]
+     },
+     "clearDeployWorkflow": {
+      "type": "boolean"
+     },
+     "rollbackWorkflow": {
+      "type": "object",
+      "properties": {
+       "provider": {
+        "type": "string",
+        "enum": [
+         "github",
+         "forgejo"
+        ]
+       },
+       "repo": {
+        "type": "string"
+       },
+       "workflow": {
+        "type": "string"
+       },
+       "ref": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "provider",
+       "repo",
+       "workflow"
+      ]
+     },
+     "clearRollbackWorkflow": {
+      "type": "boolean"
+     },
+     "blockerId": {
+      "type": "string"
+     },
+     "holdAll": {
+      "type": "boolean"
+     },
+     "next": {
+      "type": "boolean"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "isDefault": {
+      "type": "boolean"
+     },
+     "orgWide": {
+      "type": "boolean"
+     },
+     "description": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "awaiting": {
+      "type": "string",
+      "enum": [
+       "approval",
+       "npm",
+       "store"
+      ]
+     },
+     "source": {
+      "type": "string"
+     },
+     "externalId": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     },
+     "deliverable": {
+      "type": "string"
+     },
+     "version": {
+      "type": "string"
+     },
+     "releaseId": {
+      "type": "string"
+     },
+     "releaseIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "deployedAt": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "runId": {
+      "type": "string"
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "urgent"
+      ]
+     },
+     "target": {
+      "type": "string",
+      "enum": [
+       "first_stop",
+       "staging",
+       "all"
+      ]
+     },
+     "freeze": {
+      "type": "boolean"
+     },
+     "deliverables": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "deliverable": {
+           "type": "string"
+          },
+          "version": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "deliverable"
+         ]
+        }
+       ]
+      }
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
+     },
+     "section": {
+      "type": "string",
+      "enum": [
+       "tasks",
+       "epics",
+       "excluded"
+      ]
+     },
+     "entityType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic"
+      ]
+     },
+     "entityId": {
+      "type": "string"
+     },
+     "taskId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "manage_deliverable": {
+   "name": "manage_deliverable",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "list",
+       "create",
+       "update",
+       "paths",
+       "route",
+       "delete",
+       "versions",
+       "version_on_main",
+       "next_version",
+       "bump",
+       "report_bump"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "deliverable": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "position": {
+      "type": "number"
+     },
+     "makeDefault": {
+      "type": "boolean"
+     },
+     "route": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "paths": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "add",
+       "remove",
+       "replace"
+      ]
+     },
+     "versioning": {
+      "type": "object",
+      "properties": {
+       "scheme": {
+        "type": "string",
+        "enum": [
+         "semver",
+         "date",
+         "number",
+         "custom"
+        ]
+       },
+       "pattern": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string",
+        "enum": [
+         "files",
+         "tags",
+         "ezmodo",
+         "unknown"
+        ]
+       },
+       "files": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "path": {
+           "type": "string"
+          },
+          "format": {
+           "type": "string"
+          },
+          "key": {
+           "type": "string"
+          },
+          "pattern": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "path"
+         ]
+        }
+       },
+       "tagPattern": {
+        "type": "string"
+       },
+       "buildLabel": {
+        "type": "string",
+        "enum": [
+         "build",
+         "rc",
+         "store"
+        ]
+       },
+       "repo": {
+        "type": "object",
+        "properties": {
+         "provider": {
+          "type": "string"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "branch": {
+          "type": "string"
+         }
+        }
+       },
+       "bumpWorkflow": {
+        "type": "object",
+        "properties": {
+         "provider": {
+          "type": "string"
+         },
+         "repo": {
+          "type": "string"
+         },
+         "workflow": {
+          "type": "string"
+         },
+         "ref": {
+          "type": "string"
+         }
+        }
+       },
+       "bumpGroup": {
+        "type": "string"
+       }
+      }
+     },
+     "check": {
+      "type": "string"
+     },
+     "bump": {
+      "type": "string",
+      "enum": [
+       "patch",
+       "minor",
+       "major"
+      ]
+     },
+     "releaseId": {
+      "type": "string"
+     },
+     "milestoneId": {
+      "type": "string"
+     },
+     "version": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "deliverable": {
+         "type": "string"
+        },
+        "version": {
+         "type": "string"
+        },
+        "commit": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "deliverable",
+        "version"
+       ]
+      }
+     },
+     "release": {
+      "type": "string"
+     },
+     "number": {
+      "type": "number"
+     },
+     "url": {
+      "type": "string"
+     },
+     "branch": {
+      "type": "string"
+     },
+     "repo": {
+      "type": "string"
+     },
+     "commitSha": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "opened",
+       "merged"
+      ]
+     },
+     "source": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "manage_feature": {
+   "name": "manage_feature",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "link",
+       "unlink",
+       "paths",
+       "promote_epic",
+       "generate_how_it_works",
+       "apply_how_it_works",
+       "how_it_works_context",
+       "apply_init"
+      ]
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "featureId": {
+      "type": "string"
+     },
+     "markdown": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "object"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "proposed",
+       "active",
+       "deprecated",
+       "removed"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "projectIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "parentFeatureId": {
+      "type": "string"
+     },
+     "targetType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "targetId": {
+      "type": "string"
+     },
+     "paths": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "projectId": {
+         "type": "string"
+        },
+        "sourcePath": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "projectId",
+        "sourcePath"
+       ]
+      }
+     },
+     "pathsMode": {
+      "type": "string",
+      "enum": [
+       "add",
+       "remove",
+       "replace"
+      ]
+     },
+     "nodes": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "get_feature": {
+   "name": "get_feature",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "organizationId": {
+      "type": "string"
+     },
+     "featureId": {
+      "type": "string"
+     },
+     "featureSlug": {
+      "type": "string"
+     },
+     "tree": {
+      "type": "boolean"
+     },
+     "includeLinks": {
+      "type": "boolean"
+     },
+     "includePaths": {
+      "type": "boolean"
+     },
+     "includeDetail": {
+      "type": "boolean"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "projectIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "proposed",
+       "active",
+       "deprecated",
+       "removed"
+      ]
+     },
+     "search": {
+      "type": "string"
+     },
+     "sortBy": {
+      "type": "string",
+      "enum": [
+       "title",
+       "status",
+       "createdAt",
+       "updatedAt",
+       "howItWorksGeneratedAt"
+      ]
+     },
+     "sortDir": {
+      "type": "string",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "search_features": {
+   "name": "search_features",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "organizationId": {
+      "type": "string"
+     },
+     "query": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "organizationId",
+     "query"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_decision": {
+   "name": "manage_decision",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "link",
+       "unlink",
+       "supersede",
+       "promote_from_knowledge",
+       "add_input",
+       "decide",
+       "hold_task",
+       "release_task"
+      ]
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "question": {
+      "type": "string"
+     },
+     "recommendation": {
+      "type": "string"
+     },
+     "choices": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "label": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "label"
+         ]
+        }
+       ]
+      }
+     },
+     "requestedFrom": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "choiceId": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "rejectedReasons": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "decisionId": {
+      "type": "string"
+     },
+     "supersededById": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "context": {
+      "type": "string"
+     },
+     "options": {
+      "type": "string"
+     },
+     "decision": {
+      "type": "string"
+     },
+     "consequences": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "proposed",
+       "accepted",
+       "rejected",
+       "superseded",
+       "deprecated"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "targetType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "targetId": {
+      "type": "string"
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "blocking": {
+      "type": "boolean"
+     },
+     "knowledgeId": {
+      "type": "string"
+     },
+     "linkToType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "linkToId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "get_decision": {
+   "name": "get_decision",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "decisionId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "linkedType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "linkedId": {
+      "type": "string"
+     },
+     "includeLinks": {
+      "type": "boolean"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "proposed",
+       "accepted",
+       "rejected",
+       "superseded",
+       "deprecated"
+      ]
+     },
+     "limit": {
+      "type": "number"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_question": {
+   "name": "manage_question",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "withdraw",
+       "wait"
+      ]
+     },
+     "questionId": {
+      "type": "string"
+     },
+     "questionIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "timeoutSeconds": {
+      "type": "number"
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "todo",
+       "question",
+       "approval"
+      ]
+     },
+     "title": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     },
+     "link": {
+      "type": "string"
+     },
+     "blocking": {
+      "type": "boolean"
+     },
+     "ownerId": {
+      "type": "string"
+     },
+     "sessionId": {
+      "type": "string"
+     },
+     "followUpTaskId": {
+      "type": "string"
+     },
+     "choices": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "options": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 6,
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "label": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "id",
+           "label"
+          ]
+         }
+        },
+        "suggested": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "label",
+        "options",
+        "suggested"
+       ]
+      }
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "list_questions": {
+   "name": "list_questions",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "taskId": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "answeredSince": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open"
+      ]
+     },
+     "unseen": {
+      "type": "boolean"
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_design": {
+   "name": "manage_design",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "link",
+       "unlink",
+       "restore",
+       "paths"
+      ]
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "designId": {
+      "type": "string"
+     },
+     "historyEntryId": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "theme",
+       "component",
+       "page"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "slug": {
+      "type": "string"
+     },
+     "html": {
+      "type": "string"
+     },
+     "css": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "parentDesignId": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "active",
+       "deprecated"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "fromFiles": {
+      "type": "boolean"
+     },
+     "edits": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+       "type": "object",
+       "properties": {
+        "field": {
+         "type": "string",
+         "enum": [
+          "html",
+          "css",
+          "description"
+         ]
+        },
+        "oldString": {
+         "type": "string"
+        },
+        "newString": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "field",
+        "oldString",
+        "newString"
+       ]
+      }
+     },
+     "expectedUpdatedAt": {
+      "type": "string"
+     },
+     "targetType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "targetId": {
+      "type": "string"
+     },
+     "linkToType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "linkToId": {
+      "type": "string"
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "paths": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "pathsMode": {
+      "type": "string",
+      "enum": [
+       "add",
+       "remove",
+       "replace"
+      ]
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "get_design": {
+   "name": "get_design",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "designId": {
+      "type": "string"
+     },
+     "designIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 10
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "linkedType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "linkedId": {
+      "type": "string"
+     },
+     "includeLinks": {
+      "type": "boolean"
+     },
+     "inline": {
+      "type": "boolean"
+     },
+     "overwriteLocal": {
+      "type": "boolean"
+     },
+     "includeHistory": {
+      "type": "boolean"
+     },
+     "historyLimit": {
+      "type": "number"
+     },
+     "historyBefore": {
+      "type": "string"
+     },
+     "historyEntryId": {
+      "type": "string"
+     },
+     "diffFrom": {
+      "type": "string"
+     },
+     "diffTo": {
+      "type": "string"
+     },
+     "includeContent": {
+      "type": "boolean"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "theme",
+       "component",
+       "page"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "active",
+       "deprecated"
+      ]
+     },
+     "limit": {
+      "type": "number"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_designs": {
+   "name": "list_designs",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "organizationId": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "theme",
+       "component",
+       "page"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "active",
+       "deprecated"
+      ]
+     },
+     "includeOrgWide": {
+      "type": "boolean"
+     },
+     "includeContent": {
+      "type": "boolean"
+     },
+     "statuses": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "draft",
+        "active",
+        "deprecated"
+       ]
+      }
+     },
+     "search": {
+      "type": "string"
+     },
+     "theme": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "project",
+       "library"
+      ]
+     },
+     "sortBy": {
+      "type": "string",
+      "enum": [
+       "name",
+       "kind",
+       "status",
+       "createdAt",
+       "updatedAt"
+      ]
+     },
+     "sortDir": {
+      "type": "string",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "organizationId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_design_system": {
+   "name": "get_design_system",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "organizationId": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "organizationId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_catalog": {
+   "name": "manage_catalog",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "link",
+       "unlink",
+       "snapshot",
+       "discover_screens",
+       "import_screens",
+       "sync_screens"
+      ]
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "catalogId": {
+      "type": "string"
+     },
+     "screens": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "sourcePath": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string",
+         "enum": [
+          "screen",
+          "page"
+         ]
+        },
+        "route": {
+         "type": "string"
+        },
+        "framework": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "name",
+        "sourcePath"
+       ]
+      }
+     },
+     "featureId": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "db_schema",
+       "notifications",
+       "analytics_events",
+       "screens",
+       "custom"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "slug": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "parentCatalogId": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "active",
+       "deprecated"
+      ]
+     },
+     "targetType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "targetId": {
+      "type": "string"
+     },
+     "itemKey": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "replace",
+       "patch"
+      ]
+     },
+     "snapshot": {
+      "type": "object",
+      "properties": {
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "key": {
+           "type": "string"
+          },
+          "label": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "key"
+         ]
+        }
+       },
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "key": {
+           "type": "string"
+          },
+          "group": {
+           "type": "string"
+          },
+          "label": {
+           "type": "string"
+          },
+          "attributes": {
+           "type": "object",
+           "additionalProperties": true
+          },
+          "sources": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         },
+         "required": [
+          "key"
+         ]
+        }
+       }
+      },
+      "required": [
+       "items"
+      ]
+     },
+     "upsertItems": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "key": {
+         "type": "string"
+        },
+        "group": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "attributes": {
+         "type": "object",
+         "additionalProperties": true
+        },
+        "sources": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "key"
+       ]
+      }
+     },
+     "removeKeys": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "source": {
+      "type": "object",
+      "properties": {
+       "sourcePaths": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "commitSha": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "get_catalog": {
+   "name": "get_catalog",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "catalogId": {
+      "type": "string"
+     },
+     "version": {
+      "type": "number"
+     },
+     "includeVersions": {
+      "type": "boolean"
+     },
+     "versionsLimit": {
+      "type": "number"
+     },
+     "metadataOnly": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "catalogId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_catalogs": {
+   "name": "list_catalogs",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "organizationId": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "db_schema",
+       "notifications",
+       "analytics_events",
+       "screens",
+       "custom"
+      ]
+     },
+     "linkedType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "linkedId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "organizationId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_catalog_diff": {
+   "name": "get_catalog_diff",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "catalogId": {
+      "type": "string"
+     },
+     "from": {
+      "type": "number"
+     },
+     "to": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "catalogId",
+     "from",
+     "to"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_catalog_items": {
+   "name": "list_catalog_items",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "catalogId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "catalogId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_unmapped_paths": {
+   "name": "list_unmapped_paths",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "pending",
+       "assigned",
+       "dismissed",
+       "all"
+      ]
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "resolve_unmapped": {
+   "name": "resolve_unmapped",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "reconcile",
+       "assign",
+       "dismiss"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "pathId": {
+      "type": "string"
+     },
+     "featureId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "projectId"
+    ]
+   }
+  },
+  "manage_feature_flag": {
+   "name": "manage_feature_flag",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "transition",
+       "link",
+       "unlink",
+       "set_environment_config"
+      ]
+     },
+     "environmentId": {
+      "type": "string"
+     },
+     "enabled": {
+      "type": "boolean"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "flagId": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "boolean",
+       "multivariate",
+       "config"
+      ]
+     },
+     "rolloutPercentage": {
+      "type": "number"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "parentFeatureFlagId": {
+      "type": "string"
+     },
+     "defaultVariantId": {
+      "type": "string"
+     },
+     "properties": {
+      "type": "object"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "in_development",
+       "rolling_out",
+       "enabled",
+       "disabled",
+       "sunset",
+       "archived",
+       "cancelled"
+      ]
+     },
+     "reason": {
+      "type": "string"
+     },
+     "targetType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "targetId": {
+      "type": "string"
+     },
+     "linkToType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "linkToId": {
+      "type": "string"
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "get_feature_flag": {
+   "name": "get_feature_flag",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "flagId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string"
+     },
+     "includeLinks": {
+      "type": "boolean"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_feature_flags": {
+   "name": "list_feature_flags",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "organizationId": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "in_development",
+       "rolling_out",
+       "enabled",
+       "disabled",
+       "sunset",
+       "archived",
+       "cancelled"
+      ]
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "boolean",
+       "multivariate",
+       "config"
+      ]
+     },
+     "includeOrgWide": {
+      "type": "boolean"
+     },
+     "linkedType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "linkedId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "organizationId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "evaluate_feature_flag": {
+   "name": "evaluate_feature_flag",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "organizationId": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string"
+     },
+     "subjectId": {
+      "type": "string"
+     },
+     "environment": {
+      "type": "string"
+     },
+     "attributes": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "organizationId",
+     "key"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_environment": {
+   "name": "manage_environment",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "list",
+       "create",
+       "update",
+       "delete",
+       "set_default",
+       "resolve"
+      ]
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "environmentId": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "order": {
+      "type": "number"
+     },
+     "isDefault": {
+      "type": "boolean"
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "effective": {
+      "type": "boolean"
+     },
+     "reportedName": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "manage_task": {
+   "name": "manage_task",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "complete",
+       "defer",
+       "link_commit",
+       "unlink_commit",
+       "get_commits",
+       "generate_how_it_works",
+       "apply_how_it_works",
+       "how_it_works_context",
+       "claim",
+       "release",
+       "list_suggested_edits",
+       "answer_suggested_edit",
+       "reminders"
+      ]
+     },
+     "editId": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string",
+      "enum": [
+       "accept",
+       "reject",
+       "withdraw"
+      ]
+     },
+     "note": {
+      "type": "string"
+     },
+     "reminders": {
+      "type": "object",
+      "properties": {
+       "add": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "remindAt": {
+           "type": "string"
+          },
+          "relativeToDue": {
+           "type": "string"
+          },
+          "timezone": {
+           "type": "string"
+          },
+          "note": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "remove": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "claimNote": {
+      "type": "string"
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "markdown": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "object"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "urgent"
+      ]
+     },
+     "taskType": {
+      "type": "string",
+      "enum": [
+       "feature",
+       "bug",
+       "testing",
+       "chore"
+      ]
+     },
+     "parentTaskId": {
+      "type": "string"
+     },
+     "estimatedHours": {
+      "type": "number"
+     },
+     "tagIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "assigneeType": {
+      "type": "string",
+      "enum": [
+       "human",
+       "ai"
+      ]
+     },
+     "assigneeId": {
+      "type": "string"
+     },
+     "assigneeName": {
+      "type": "string"
+     },
+     "reviewers": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "enum": [
+          "code",
+          "test"
+         ]
+        },
+        "id": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "type",
+        "id",
+        "name"
+       ]
+      }
+     },
+     "knowledge": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "enum": [
+          "fact",
+          "decision",
+          "context",
+          "reference"
+         ]
+        },
+        "content": {
+         "oneOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "object"
+          }
+         ]
+        },
+        "tags": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "type",
+        "content"
+       ]
+      }
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "aiWork": {
+      "type": "boolean"
+     },
+     "origin": {
+      "type": "string",
+      "enum": [
+       "planned",
+       "discovered",
+       "scope-creep",
+       "rework",
+       "untracked"
+      ]
+     },
+     "discoveredDuringTaskId": {
+      "type": "string"
+     },
+     "linkedFiles": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "type": "string"
+        },
+        "source": {
+         "type": "string",
+         "enum": [
+          "manual",
+          "commit",
+          "mcp"
+         ]
+        }
+       },
+       "required": [
+        "path"
+       ]
+      }
+     },
+     "changedFiles": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "autolink": {
+      "type": "boolean"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "backlog",
+       "todo",
+       "in_progress",
+       "in_review",
+       "blocked",
+       "completed",
+       "cancelled",
+       "deferred"
+      ]
+     },
+     "deferReason": {
+      "type": "string"
+     },
+     "addReviewer": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "code",
+         "test"
+        ]
+       },
+       "id": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type",
+       "id",
+       "name"
+      ]
+     },
+     "removeReviewer": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "code",
+         "test"
+        ]
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type",
+       "id"
+      ]
+     },
+     "addKnowledge": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "enum": [
+          "fact",
+          "decision",
+          "context",
+          "reference"
+         ]
+        },
+        "content": {
+         "oneOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "object"
+          }
+         ]
+        },
+        "tags": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "type",
+        "content"
+       ]
+      }
+     },
+     "addStep": {
+      "type": "string"
+     },
+     "toggleSteps": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "stepId": {
+         "type": "string"
+        },
+        "completed": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "stepId",
+        "completed"
+       ]
+      }
+     },
+     "toggleStep": {
+      "type": "object",
+      "properties": {
+       "stepId": {
+        "type": "string"
+       },
+       "completed": {
+        "type": "boolean"
+       }
+      }
+     },
+     "updateStepContent": {
+      "type": "object",
+      "properties": {
+       "stepId": {
+        "type": "string"
+       },
+       "content": {
+        "type": "string"
+       }
+      }
+     },
+     "deleteStep": {
+      "type": "string"
+     },
+     "sprintStartDate": {
+      "type": "string"
+     },
+     "aiAgentName": {
+      "type": "string"
+     },
+     "addDependency": {
+      "type": "string"
+     },
+     "removeDependency": {
+      "type": "string"
+     },
+     "addRelatedTask": {
+      "type": "string"
+     },
+     "removeRelatedTask": {
+      "type": "string"
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "addLinks": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "removeLinks": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "addRelatedItem": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "task",
+         "epic",
+         "project",
+         "document",
+         "feature",
+         "decision",
+         "design",
+         "test_suite",
+         "feature_flag",
+         "catalog",
+         "catalog_item",
+         "milestone",
+         "goal",
+         "pull_request",
+         "test_case"
+        ]
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type",
+       "id"
+      ]
+     },
+     "removeRelatedItem": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "task",
+         "epic",
+         "project",
+         "document",
+         "feature",
+         "decision",
+         "design",
+         "test_suite",
+         "feature_flag",
+         "catalog",
+         "catalog_item",
+         "milestone",
+         "goal",
+         "pull_request",
+         "test_case"
+        ]
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type",
+       "id"
+      ]
+     },
+     "addLinkedFile": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string",
+        "enum": [
+         "manual",
+         "commit",
+         "mcp"
+        ]
+       }
+      },
+      "required": [
+       "path"
+      ]
+     },
+     "removeLinkedFile": {
+      "type": "string"
+     },
+     "isBacklogged": {
+      "type": "boolean"
+     },
+     "backlogPriority": {
+      "type": "number"
+     },
+     "completionNotes": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "stepId": {
+      "type": "string"
+     },
+     "unblockedBy": {
+      "type": "string"
+     },
+     "sha": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     },
+     "author": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     },
+     "timestamp": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "branch": {
+      "type": "string"
+     },
+     "authorType": {
+      "type": "string",
+      "enum": [
+       "human",
+       "ai_agent"
+      ]
+     },
+     "files": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "updateManifest": {
+      "type": "boolean"
+     },
+     "commitId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "create_tasks": {
+   "name": "create_tasks",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "tasks": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string"
+        },
+        "steps": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "priority": {
+         "type": "string",
+         "enum": [
+          "low",
+          "medium",
+          "high",
+          "urgent"
+         ]
+        },
+        "status": {
+         "type": "string",
+         "enum": [
+          "backlog",
+          "todo",
+          "in_progress",
+          "in_review",
+          "blocked",
+          "completed"
+         ]
+        },
+        "taskType": {
+         "type": "string",
+         "enum": [
+          "feature",
+          "bug",
+          "testing",
+          "chore"
+         ]
+        },
+        "parentTaskId": {
+         "type": "string"
+        },
+        "estimatedHours": {
+         "type": "number"
+        },
+        "assigneeType": {
+         "type": "string",
+         "enum": [
+          "human",
+          "ai"
+         ]
+        },
+        "assigneeId": {
+         "type": "string"
+        },
+        "assigneeName": {
+         "type": "string"
+        },
+        "tagIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "origin": {
+         "type": "string",
+         "enum": [
+          "planned",
+          "discovered",
+          "scope-creep",
+          "rework",
+          "untracked"
+         ]
+        },
+        "aiWork": {
+         "type": "boolean"
+        },
+        "changedFiles": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "projectId": {
+         "type": "string"
+        },
+        "epicId": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "title"
+       ]
+      }
+     }
+    },
+    "required": [
+     "projectId",
+     "tasks"
+    ]
+   }
+  },
+  "search_tasks": {
+   "name": "search_tasks",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "backlog",
+       "todo",
+       "in_progress",
+       "in_review",
+       "blocked",
+       "completed",
+       "cancelled",
+       "deferred"
+      ]
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "urgent"
+      ]
+     },
+     "assignedToAI": {
+      "type": "boolean"
+     },
+     "isBacklogged": {
+      "type": "boolean"
+     },
+     "searchText": {
+      "type": "string"
+     },
+     "minSimilarity": {
+      "type": "number"
+     },
+     "limit": {
+      "type": "number",
+      "default": 50
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "report_untracked_work": {
+   "name": "report_untracked_work",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string",
+      "enum": [
+       "discovered",
+       "scope-creep",
+       "rework",
+       "untracked"
+      ]
+     },
+     "discoveredDuringTaskId": {
+      "type": "string"
+     },
+     "branch": {
+      "type": "string"
+     },
+     "changedFiles": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "featureId": {
+      "type": "string"
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     }
+    },
+    "required": [
+     "projectId",
+     "title"
+    ]
+   }
+  },
+  "get_task": {
+   "name": "get_task",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "taskId": {
+      "type": "string"
+     },
+     "taskNumber": {
+      "type": "number"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "ref": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_review_queue": {
+   "name": "list_review_queue",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "projectIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 100
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "task",
+       "document"
+      ]
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
+     },
+     "assignee": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 50
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_recurring_task": {
+   "name": "manage_recurring_task",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "pause",
+       "resume",
+       "delete",
+       "list",
+       "get"
+      ]
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "scheduleId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "recurrence": {
+      "type": "object",
+      "properties": {
+       "frequency": {
+        "type": "string",
+        "enum": [
+         "daily",
+         "weekly",
+         "monthly"
+        ]
+       },
+       "interval": {
+        "type": "number"
+       },
+       "byWeekdays": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       },
+       "byMonthDay": {
+        "type": "number"
+       },
+       "atHour": {
+        "type": "number"
+       },
+       "atMinute": {
+        "type": "number"
+       },
+       "timezone": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "frequency"
+      ]
+     },
+     "startsAt": {
+      "type": "string"
+     },
+     "until": {
+      "type": "string"
+     },
+     "count": {
+      "type": "number"
+     },
+     "clearUntil": {
+      "type": "boolean"
+     },
+     "clearCount": {
+      "type": "boolean"
+     },
+     "templateId": {
+      "type": "string"
+     },
+     "inlineTask": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "steps": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "priority": {
+        "type": "string",
+        "enum": [
+         "low",
+         "medium",
+         "high",
+         "urgent"
+        ]
+       },
+       "taskType": {
+        "type": "string",
+        "enum": [
+         "feature",
+         "bug",
+         "testing",
+         "chore"
+        ]
+       },
+       "epicId": {
+        "type": "string"
+       },
+       "tagIds": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "assigneeId": {
+        "type": "string"
+       },
+       "assigneeName": {
+        "type": "string"
+       },
+       "assigneeType": {
+        "type": "string",
+        "enum": [
+         "human",
+         "ai"
+        ]
+       }
+      }
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "manage_work_template": {
+   "name": "manage_work_template",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "list",
+       "get",
+       "instantiate"
+      ]
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "templateId": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string"
+     },
+     "taskBlueprint": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "steps": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "taskType": {
+        "type": "string",
+        "enum": [
+         "feature",
+         "bug",
+         "testing",
+         "chore"
+        ]
+       },
+       "priority": {
+        "type": "string",
+        "enum": [
+         "low",
+         "medium",
+         "high",
+         "urgent"
+        ]
+       },
+       "tagIds": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "title"
+      ]
+     },
+     "epicBlueprint": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "color": {
+        "type": "string"
+       },
+       "tasks": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "title": {
+           "type": "string"
+          },
+          "description": {
+           "type": "string"
+          },
+          "steps": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "taskType": {
+           "type": "string",
+           "enum": [
+            "feature",
+            "bug",
+            "testing",
+            "chore"
+           ]
+          },
+          "priority": {
+           "type": "string",
+           "enum": [
+            "low",
+            "medium",
+            "high",
+            "urgent"
+           ]
+          },
+          "tagIds": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         },
+         "required": [
+          "title"
+         ]
+        }
+       }
+      },
+      "required": [
+       "title"
+      ]
+     },
+     "title": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "milestoneId": {
+      "type": "string"
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "urgent"
+      ]
+     },
+     "assigneeId": {
+      "type": "string"
+     },
+     "assigneeName": {
+      "type": "string"
+     },
+     "assigneeType": {
+      "type": "string",
+      "enum": [
+       "human",
+       "ai"
+      ]
+     },
+     "tagIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "manage_document": {
+   "name": "manage_document",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "create_version",
+       "restore",
+       "submit_for_review",
+       "withdraw_review",
+       "discard_edits",
+       "add_image",
+       "import",
+       "export"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "documentId": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "historyEntryId": {
+      "type": "string"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "md",
+       "pdf"
+      ]
+     },
+     "includeSubfolders": {
+      "type": "boolean"
+     },
+     "version": {
+      "type": "string",
+      "enum": [
+       "current",
+       "published"
+      ]
+     },
+     "filePath": {
+      "type": "string"
+     },
+     "base64": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "dryRun": {
+      "type": "boolean"
+     },
+     "mimeType": {
+      "type": "string",
+      "enum": [
+       "image/png",
+       "image/jpeg",
+       "image/gif",
+       "image/webp"
+      ]
+     },
+     "alt": {
+      "type": "string"
+     },
+     "caption": {
+      "type": "string"
+     },
+     "afterHeading": {
+      "type": "string"
+     },
+     "afterText": {
+      "type": "string"
+     },
+     "append": {
+      "type": "boolean"
+     },
+     "title": {
+      "type": "string"
+     },
+     "content": {
+      "type": "string"
+     },
+     "edits": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "oldString": {
+         "type": "string"
+        },
+        "newString": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "oldString",
+        "newString"
+       ]
+      }
+     },
+     "expectedUpdatedAt": {
+      "type": "string"
+     },
+     "fromFile": {
+      "type": "boolean"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "setup",
+       "api",
+       "architecture",
+       "troubleshooting",
+       "guide",
+       "diagram",
+       "description",
+       "adr",
+       "how-it-works",
+       "other"
+      ],
+      "default": "guide"
+     },
+     "publicAccess": {
+      "type": "boolean",
+      "default": true
+     },
+     "folderId": {
+      "type": "string"
+     },
+     "isIndex": {
+      "type": "boolean"
+     },
+     "order": {
+      "type": "number"
+     },
+     "tagIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "relatedTaskIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "summary": {
+      "type": "string"
+     },
+     "keyPoints": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "aiContext": {
+      "type": "object",
+      "properties": {
+       "summary": {
+        "type": "string"
+       },
+       "keyPoints": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "relatedTasks": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "relatedDocs": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "addRelatedItem": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "task",
+         "epic",
+         "project",
+         "document",
+         "feature",
+         "decision",
+         "design",
+         "test_suite",
+         "feature_flag",
+         "catalog",
+         "catalog_item",
+         "milestone",
+         "goal",
+         "pull_request",
+         "test_case"
+        ]
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type",
+       "id"
+      ]
+     },
+     "removeRelatedItem": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "task",
+         "epic",
+         "project",
+         "document",
+         "feature",
+         "decision",
+         "design",
+         "test_suite",
+         "feature_flag",
+         "catalog",
+         "catalog_item",
+         "milestone",
+         "goal",
+         "pull_request",
+         "test_case"
+        ]
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "type",
+       "id"
+      ]
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "list_org_documents": {
+   "name": "list_org_documents",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "organizationId": {
+      "type": "string"
+     },
+     "q": {
+      "type": "string"
+     },
+     "statuses": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "draft",
+        "in_review",
+        "published",
+        "archived"
+       ]
+      }
+     },
+     "types": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "ownerIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "tagIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sort": {
+      "type": "string",
+      "enum": [
+       "manual",
+       "updated",
+       "name",
+       "created"
+      ]
+     },
+     "dir": {
+      "type": "string",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "cursor": {
+      "type": "string"
+     },
+     "includeIndex": {
+      "type": "boolean"
+     },
+     "folderId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "organizationId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_document_template": {
+   "name": "manage_document_template",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "delete"
+      ]
+     },
+     "templateId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "content": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "api",
+       "architecture",
+       "guide",
+       "troubleshooting",
+       "setup",
+       "other"
+      ],
+      "default": "other"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "get_document": {
+   "name": "get_document",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "documentId": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "slug": {
+      "type": "string"
+     },
+     "overwriteLocal": {
+      "type": "boolean"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "markdown",
+       "body"
+      ],
+      "default": "markdown"
+     },
+     "folderId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     },
+     "q": {
+      "type": "string"
+     },
+     "statuses": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "draft",
+        "in_review",
+        "published",
+        "archived"
+       ]
+      }
+     },
+     "types": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "ownerIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "tagIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sort": {
+      "type": "string",
+      "enum": [
+       "manual",
+       "updated",
+       "name",
+       "created"
+      ]
+     },
+     "dir": {
+      "type": "string",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "cursor": {
+      "type": "string"
+     },
+     "includeIndex": {
+      "type": "boolean"
+     },
+     "docType": {
+      "type": "string",
+      "enum": [
+       "setup",
+       "api",
+       "architecture",
+       "troubleshooting",
+       "guide",
+       "diagram",
+       "process",
+       "context",
+       "other"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "in_review",
+       "published",
+       "archived"
+      ]
+     },
+     "includeHistory": {
+      "type": "boolean"
+     },
+     "includeVersions": {
+      "type": "boolean"
+     },
+     "historyEntryId": {
+      "type": "string"
+     },
+     "diffFrom": {
+      "type": "string"
+     },
+     "diffTo": {
+      "type": "string"
+     },
+     "versionNumber": {
+      "type": "number"
+     },
+     "historyLimit": {
+      "type": "number"
+     },
+     "versionLimit": {
+      "type": "number"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_document_template": {
+   "name": "get_document_template",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "templateId": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "api",
+       "architecture",
+       "guide",
+       "troubleshooting",
+       "setup",
+       "other"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "system",
+       "custom"
+      ]
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_folder": {
+   "name": "manage_folder",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "folderId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     },
+     "icon": {
+      "type": "string"
+     },
+     "parentFolderId": {
+      "type": "string"
+     },
+     "cascade": {
+      "type": "boolean",
+      "default": false
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "list_folders": {
+   "name": "list_folders",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "flat",
+       "tree"
+      ],
+      "default": "flat"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_org_areas": {
+   "name": "get_org_areas",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "organizationId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "organizationId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_attachments": {
+   "name": "list_attachments",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "entityType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "goal",
+       "project"
+      ]
+     },
+     "entityId": {
+      "type": "string"
+     }
+    },
+    "required": []
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_attachment_url": {
+   "name": "get_attachment_url",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "attachmentId": {
+      "type": "string"
+     },
+     "disposition": {
+      "type": "string",
+      "enum": [
+       "attachment",
+       "inline"
+      ]
+     }
+    },
+    "required": [
+     "attachmentId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "delete_attachment": {
+   "name": "delete_attachment",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "attachmentId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "attachmentId"
+    ]
+   }
+  },
+  "manage_goal": {
+   "name": "manage_goal",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "generate_how_it_works",
+       "apply_how_it_works",
+       "how_it_works_context"
+      ]
+     },
+     "goalId": {
+      "type": "string"
+     },
+     "markdown": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "object"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "targetDate": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "active",
+       "completed",
+       "archived"
+      ]
+     },
+     "parentGoalId": {
+      "type": "string"
+     },
+     "metrics": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "target": {
+         "type": "number"
+        },
+        "unit": {
+         "type": "string"
+        },
+        "current": {
+         "type": "number"
+        },
+        "description": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "name",
+        "target",
+        "unit"
+       ]
+      }
+     },
+     "linkedMilestones": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "projectId": {
+         "type": "string"
+        },
+        "milestoneId": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "projectId",
+        "milestoneId"
+       ]
+      }
+     },
+     "epicIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "labels": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "teamIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "manage_team": {
+   "name": "manage_team",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create"
+      ]
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "memberIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "slug": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     },
+     "leaderId": {
+      "type": "string"
+     },
+     "sprintOverride": {
+      "type": "object",
+      "properties": {
+       "enabled": {
+        "type": "boolean"
+       },
+       "duration": {
+        "type": "number",
+        "enum": [
+         7,
+         10,
+         14,
+         21
+        ]
+       },
+       "startDate": {
+        "type": "string"
+       },
+       "offset": {
+        "type": "number"
+       }
+      }
+     },
+     "capacityOverrides": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "memberId": {
+         "type": "string"
+        },
+        "pointsPerSprint": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "get_goal": {
+   "name": "get_goal",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "goalId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "goalNumber": {
+      "type": "number"
+     },
+     "includeEpics": {
+      "type": "boolean"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "active",
+       "completed",
+       "archived"
+      ]
+     },
+     "teamId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_link": {
+   "name": "manage_link",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "add",
+       "remove",
+       "verify"
+      ]
+     },
+     "sourceType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "sourceId": {
+      "type": "string"
+     },
+     "targetType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "targetId": {
+      "type": "string"
+     },
+     "linkType": {
+      "type": "string",
+      "enum": [
+       "blocked_by",
+       "relates_to"
+      ]
+     },
+     "commitSha": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "sourceType",
+     "sourceId",
+     "targetType",
+     "targetId",
+     "linkType"
+    ]
+   }
+  },
+  "list_links": {
+   "name": "list_links",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "sourceType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "sourceId": {
+      "type": "string"
+     },
+     "linkType": {
+      "type": "string",
+      "enum": [
+       "blocked_by",
+       "relates_to"
+      ]
+     },
+     "targetType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "outgoing",
+       "incoming",
+       "both"
+      ],
+      "default": "outgoing"
+     },
+     "includeSuggested": {
+      "type": "boolean"
+     },
+     "hydrate": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "sourceType",
+     "sourceId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "resolve_links": {
+   "name": "resolve_links",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "paths": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "projectId",
+     "paths"
+    ]
+   }
+  },
+  "resolve_refs": {
+   "name": "resolve_refs",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "refs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "preview_links": {
+   "name": "preview_links",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "subjectType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "subjectId": {
+      "type": "string"
+     },
+     "paths": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "trigger": {
+      "type": "string",
+      "enum": [
+       "files_linked",
+       "commit_linked",
+       "work_created",
+       "work_reparented",
+       "plan_approved",
+       "surface_imported"
+      ]
+     }
+    },
+    "required": [
+     "subjectType",
+     "subjectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "decide": {
+   "name": "decide",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "state": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object"
+       }
+      ]
+     },
+     "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+       "type": "object",
+       "properties": {
+        "key": {
+         "type": "string",
+         "enum": [
+          "task_type",
+          "feature_owner",
+          "duplicate"
+         ]
+        },
+        "type": {
+         "type": "string",
+         "enum": [
+          "choice",
+          "yes_no",
+          "score"
+         ]
+        },
+        "options": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "candidates": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "key"
+       ]
+      }
+     },
+     "projectId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "state",
+     "questions"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_access": {
+   "name": "get_access",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "entityType": {
+      "type": "string",
+      "enum": [
+       "goal",
+       "project",
+       "epic",
+       "task",
+       "document",
+       "folder"
+      ]
+     },
+     "entityId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "entityType",
+     "entityId",
+     "organizationId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_access": {
+   "name": "manage_access",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "update_settings",
+       "add_entry",
+       "remove_entry",
+       "check"
+      ]
+     },
+     "entityType": {
+      "type": "string",
+      "enum": [
+       "goal",
+       "project",
+       "epic",
+       "task",
+       "document",
+       "folder"
+      ]
+     },
+     "entityId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "inheritFromParent": {
+      "type": "boolean"
+     },
+     "accessList": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "userId": {
+         "type": "string"
+        },
+        "teamId": {
+         "type": "string"
+        },
+        "role": {
+         "type": "string",
+         "enum": [
+          "owner",
+          "admin",
+          "member",
+          "viewer"
+         ]
+        }
+       },
+       "required": [
+        "role"
+       ]
+      }
+     },
+     "publicAccess": {
+      "type": "boolean"
+     },
+     "userId": {
+      "type": "string"
+     },
+     "teamId": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "owner",
+       "admin",
+       "member",
+       "viewer"
+      ]
+     },
+     "entryId": {
+      "type": "string"
+     },
+     "requiredRole": {
+      "type": "string",
+      "enum": [
+       "owner",
+       "admin",
+       "member",
+       "viewer"
+      ]
+     }
+    },
+    "required": [
+     "action",
+     "entityType",
+     "entityId",
+     "organizationId"
+    ]
+   }
+  },
+  "get_graph": {
+   "name": "get_graph",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "rootType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "project",
+       "document",
+       "feature",
+       "decision",
+       "design",
+       "test_suite",
+       "feature_flag",
+       "catalog",
+       "catalog_item",
+       "milestone",
+       "goal",
+       "pull_request",
+       "test_case"
+      ]
+     },
+     "rootId": {
+      "type": "string"
+     },
+     "scope": {
+      "type": "string",
+      "enum": [
+       "org",
+       "project"
+      ]
+     },
+     "depth": {
+      "type": "number"
+     },
+     "maxNodes": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "projectId",
+     "rootType",
+     "rootId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_tag": {
+   "name": "manage_tag",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "merge",
+       "bulk_tag"
+      ]
+     },
+     "tagId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "priority",
+       "status",
+       "type",
+       "team",
+       "customer",
+       "custom"
+      ]
+     },
+     "description": {
+      "type": "string"
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "pinned": {
+      "type": "boolean"
+     },
+     "hidden": {
+      "type": "boolean"
+     },
+     "sourceTagIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "targetTagId": {
+      "type": "string"
+     },
+     "createAlias": {
+      "type": "boolean"
+     },
+     "tagIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "entities": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "entityType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "document",
+          "goal"
+         ]
+        },
+        "entityId": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "entityType",
+        "entityId"
+       ]
+      }
+     },
+     "operation": {
+      "type": "string",
+      "enum": [
+       "add",
+       "remove",
+       "set"
+      ]
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "list_tags": {
+   "name": "list_tags",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "tagId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "priority",
+       "status",
+       "type",
+       "team",
+       "customer",
+       "custom"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "searchQuery": {
+      "type": "string"
+     },
+     "pinnedOnly": {
+      "type": "boolean"
+     },
+     "includeHidden": {
+      "type": "boolean"
+     },
+     "name": {
+      "type": "string"
+     },
+     "findEntities": {
+      "type": "boolean"
+     },
+     "tagIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "operator": {
+      "type": "string",
+      "enum": [
+       "AND",
+       "OR"
+      ]
+     },
+     "entityTypes": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "task",
+        "epic",
+        "document",
+        "goal"
+       ]
+      }
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     },
+     "suggest": {
+      "type": "boolean"
+     },
+     "queryText": {
+      "type": "string"
+     },
+     "entityType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "document",
+       "goal"
+      ]
+     },
+     "entityId": {
+      "type": "string"
+     },
+     "minSimilarity": {
+      "type": "number"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_watch": {
+   "name": "manage_watch",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "watch",
+       "unwatch"
+      ]
+     },
+     "taskId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "taskId"
+    ]
+   }
+  },
+  "list_watched": {
+   "name": "list_watched",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "organizationId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "organizationId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_notifications": {
+   "name": "list_notifications",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "unreadOnly": {
+      "type": "boolean",
+      "default": true
+     },
+     "limit": {
+      "type": "number"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_issues": {
+   "name": "list_issues",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "queue": {
+      "type": "boolean"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "published",
+       "hidden"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "planned",
+       "in_progress",
+       "done",
+       "closed"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "bug",
+       "feature",
+       "question"
+      ]
+     },
+     "q": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_issue": {
+   "name": "get_issue",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "number": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "projectId",
+     "number"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_issue": {
+   "name": "manage_issue",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "publish_intake",
+       "reject_intake",
+       "convert_intake",
+       "create",
+       "update",
+       "publish",
+       "hide",
+       "merge",
+       "resume_auto_status",
+       "link_task"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "number": {
+      "type": "number"
+     },
+     "feedbackId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "bug",
+       "feature",
+       "question"
+      ]
+     },
+     "labels": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "published"
+      ]
+     },
+     "publicStatus": {
+      "type": "string",
+      "enum": [
+       "open",
+       "planned",
+       "in_progress",
+       "done",
+       "closed"
+      ]
+     },
+     "closeReason": {
+      "type": "string",
+      "enum": [
+       "duplicate",
+       "wont_fix",
+       "not_reproducible",
+       "by_design",
+       ""
+      ]
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "intoNumber": {
+      "type": "number"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "projectId"
+    ]
+   }
+  },
+  "list_changelog": {
+   "name": "list_changelog",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_changelog_entry": {
+   "name": "get_changelog_entry",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "entryId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "projectId",
+     "entryId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_changelog": {
+   "name": "manage_changelog",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "update",
+       "publish",
+       "unpublish"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "milestoneId": {
+      "type": "string"
+     },
+     "entryId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "version": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "projectId"
+    ]
+   }
+  },
+  "manage_roadmap": {
+   "name": "manage_roadmap",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "reorder",
+       "ship",
+       "link_issue",
+       "unlink_issue"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "itemId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "summary": {
+      "type": "string"
+     },
+     "column": {
+      "type": "string",
+      "enum": [
+       "now",
+       "next",
+       "later",
+       "shipped"
+      ]
+     },
+     "entityType": {
+      "type": "string",
+      "enum": [
+       "feature",
+       "epic",
+       "milestone",
+       ""
+      ]
+     },
+     "entityId": {
+      "type": "string"
+     },
+     "showTargetDate": {
+      "type": "boolean"
+     },
+     "ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "number": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "action",
+     "projectId"
+    ]
+   }
+  },
+  "get_public_tracker": {
+   "name": "get_public_tracker",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "view": {
+      "type": "string",
+      "enum": [
+       "settings",
+       "roadmap",
+       "comments",
+       "participants",
+       "security_reports",
+       "github_syncs",
+       "github_sync_health",
+       "github_import_status"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "number": {
+      "type": "number"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "pending",
+       "visible",
+       "hidden"
+      ]
+     },
+     "trust": {
+      "type": "string",
+      "enum": [
+       "participant",
+       "trusted",
+       "blocked"
+      ]
+     },
+     "status": {
+      "type": "string"
+     },
+     "syncId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "view",
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_public_tracker": {
+   "name": "manage_public_tracker",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "update_settings",
+       "reply",
+       "approve_comment",
+       "hide_comment",
+       "block_author",
+       "lock_issue",
+       "unlock_issue",
+       "set_trust",
+       "set_security_report_status",
+       "resolve_sync_conflict"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "off",
+       "intake",
+       "issues",
+       "open"
+      ]
+     },
+     "submissionsEnabled": {
+      "type": "boolean"
+     },
+     "contributorsEnabled": {
+      "type": "boolean"
+     },
+     "indexingEnabled": {
+      "type": "boolean"
+     },
+     "roadmapEnabled": {
+      "type": "boolean"
+     },
+     "changelogEnabled": {
+      "type": "boolean"
+     },
+     "securityEnabled": {
+      "type": "boolean"
+     },
+     "securityPolicy": {
+      "type": "string"
+     },
+     "securityContact": {
+      "type": "string"
+     },
+     "number": {
+      "type": "number"
+     },
+     "body": {
+      "type": "string"
+     },
+     "commentId": {
+      "type": "string"
+     },
+     "userId": {
+      "type": "string"
+     },
+     "trust": {
+      "type": "string",
+      "enum": [
+       "participant",
+       "trusted",
+       "blocked"
+      ]
+     },
+     "feedbackId": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "triaging",
+       "converted",
+       "rejected"
+      ]
+     },
+     "reason": {
+      "type": "string"
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "syncId": {
+      "type": "string"
+     },
+     "conflictId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "projectId"
+    ]
+   }
+  },
+  "get_ai_insights": {
+   "name": "get_ai_insights",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "project_insights",
+       "suggest_next",
+       "dependency_graph",
+       "build_failure",
+       "deployment_risk"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "userId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     },
+     "headSha": {
+      "type": "string"
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "check_run",
+       "workflow_run"
+      ]
+     },
+     "environment": {
+      "type": "string"
+     },
+     "sha": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "estimate_task": {
+   "name": "estimate_task",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "taskId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "taskId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "infer_dependencies": {
+   "name": "infer_dependencies",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "detect_git_repository": {
+   "name": "detect_git_repository",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "workingDirectory": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_current_project_context": {
+   "name": "get_current_project_context",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "workingDirectory": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "initialize_project_context": {
+   "name": "initialize_project_context",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "workingDirectory": {
+      "type": "string"
+     },
+     "addToGitignore": {
+      "type": "boolean",
+      "default": true
+     },
+     "addClaudeMd": {
+      "type": "boolean",
+      "default": true
+     },
+     "monorepoProjects": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "projectId": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "path": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "projectId",
+        "name",
+        "path"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "manage_worktree": {
+   "name": "manage_worktree",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create_epic",
+       "create_task",
+       "sync_status",
+       "link_branch_commits",
+       "cleanup"
+      ]
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "repositoryPath": {
+      "type": "string"
+     },
+     "worktreePath": {
+      "type": "string"
+     },
+     "baseBranch": {
+      "type": "string"
+     },
+     "branchName": {
+      "type": "string"
+     },
+     "updateTasks": {
+      "type": "boolean",
+      "default": true
+     },
+     "autoLinkCommits": {
+      "type": "boolean",
+      "default": true
+     },
+     "repoPath": {
+      "type": "string"
+     },
+     "branch": {
+      "type": "string"
+     },
+     "sinceCommit": {
+      "type": "string"
+     },
+     "maxCommits": {
+      "type": "number",
+      "default": 100
+     },
+     "taskIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "dryRun": {
+      "type": "boolean",
+      "default": false
+     },
+     "deleteBranches": {
+      "type": "boolean",
+      "default": false
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "list_project_worktrees": {
+   "name": "list_project_worktrees",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "repositoryPath": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_repositories": {
+   "name": "list_repositories",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_pull_request": {
+   "name": "manage_pull_request",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "merge",
+       "close",
+       "request_review",
+       "suggest_reviewers"
+      ]
+     },
+     "repoId": {
+      "type": "string"
+     },
+     "number": {
+      "type": "number"
+     },
+     "title": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     },
+     "headBranch": {
+      "type": "string"
+     },
+     "baseBranch": {
+      "type": "string"
+     },
+     "draft": {
+      "type": "boolean"
+     },
+     "maintainerCanModify": {
+      "type": "boolean"
+     },
+     "assignees": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "reviewers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "teamReviewers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "labels": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "milestoneNumber": {
+      "type": "number"
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "open",
+       "closed"
+      ]
+     },
+     "mergeMethod": {
+      "type": "string",
+      "enum": [
+       "merge",
+       "squash",
+       "rebase"
+      ]
+     },
+     "commitTitle": {
+      "type": "string"
+     },
+     "commitMessage": {
+      "type": "string"
+     },
+     "sha": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "changedPaths": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "excludeLogins": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "limit": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "action",
+     "repoId",
+     "projectId"
+    ]
+   }
+  },
+  "manage_todo": {
+   "name": "manage_todo",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "complete",
+       "move_to_project"
+      ]
+     },
+     "todoId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "urgent"
+      ]
+     },
+     "dueDate": {
+      "type": "string"
+     },
+     "remindAt": {
+      "type": "string"
+     },
+     "remindBeforeDue": {
+      "type": "string"
+     },
+     "timezone": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "list_todos": {
+   "name": "list_todos",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "active",
+       "completed",
+       "all"
+      ]
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_notes": {
+   "name": "list_notes",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "folderId": {
+      "type": "string"
+     },
+     "query": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_note": {
+   "name": "get_note",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "noteId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "noteId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_note": {
+   "name": "manage_note",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "move",
+       "pin",
+       "promote"
+      ]
+     },
+     "noteId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "content": {
+      "type": "string"
+     },
+     "append": {
+      "type": "string"
+     },
+     "folderId": {
+      "type": "string"
+     },
+     "isPinned": {
+      "type": "boolean"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "task",
+       "bug",
+       "epic"
+      ]
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "urgent"
+      ]
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "featureId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "manage_note_folder": {
+   "name": "manage_note_folder",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "list",
+       "create",
+       "rename",
+       "move",
+       "delete"
+      ]
+     },
+     "folderId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "parentId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "manage_test_case": {
+   "name": "manage_test_case",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "record_run",
+       "bulk"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "caseId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "preconditions": {
+      "type": "string"
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "instruction": {
+         "type": "string"
+        },
+        "expectedResult": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "critical",
+       "high",
+       "medium",
+       "low"
+      ]
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "functional",
+       "regression",
+       "edge_case",
+       "error_handling",
+       "performance",
+       "security",
+       "accessibility"
+      ]
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "environments": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "lifecycleStatus": {
+      "type": "string",
+      "enum": [
+       "active",
+       "needs_review",
+       "stale",
+       "deprecated"
+      ]
+     },
+     "retention": {
+      "type": "string",
+      "enum": [
+       "transient",
+       "persistent"
+      ]
+     },
+     "externalKey": {
+      "type": "string"
+     },
+     "originTaskId": {
+      "type": "string"
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "linkedTaskIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "userName": {
+      "type": "string"
+     },
+     "overallStatus": {
+      "type": "string",
+      "enum": [
+       "pass",
+       "fail",
+       "skip",
+       "blocked"
+      ]
+     },
+     "stepResults": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "stepId": {
+         "type": "string"
+        },
+        "status": {
+         "type": "string"
+        },
+        "actualResult": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "notes": {
+      "type": "string"
+     },
+     "environment": {
+      "type": "string"
+     },
+     "duration": {
+      "type": "number"
+     },
+     "releaseCandidateId": {
+      "type": "string"
+     },
+     "commitSha": {
+      "type": "string"
+     },
+     "bulkAction": {
+      "type": "string",
+      "enum": [
+       "set_priority",
+       "set_category",
+       "set_lifecycle",
+       "add_to_suite",
+       "delete"
+      ]
+     },
+     "caseIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "filter": {
+      "type": "object"
+     },
+     "dryRun": {
+      "type": "boolean"
+     },
+     "suiteId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "projectId"
+    ]
+   }
+  },
+  "manage_test_suite": {
+   "name": "manage_test_suite",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "add_cases",
+       "remove_cases",
+       "start_run",
+       "record_result",
+       "complete_run",
+       "import_results",
+       "map_unmatched",
+       "create_case_from_unmatched",
+       "preview_rule",
+       "reorder_cases"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "suiteId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "regression",
+       "smoke",
+       "acceptance",
+       "integration",
+       "custom"
+      ]
+     },
+     "links": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "targetType": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "targetId": {
+         "type": "string"
+        },
+        "linkType": {
+         "type": "string",
+         "enum": [
+          "relates_to",
+          "blocked_by"
+         ],
+         "default": "relates_to"
+        }
+       },
+       "required": [
+        "targetType",
+        "targetId"
+       ]
+      }
+     },
+     "organizationId": {
+      "type": "string"
+     },
+     "userName": {
+      "type": "string"
+     },
+     "cases": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "caseId": {
+         "type": "string"
+        },
+        "taskId": {
+         "type": "string"
+        },
+        "position": {
+         "type": "number"
+        },
+        "section": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "caseId"
+       ]
+      }
+     },
+     "membershipRule": {
+      "type": "object",
+      "properties": {
+       "search": {
+        "type": "string"
+       },
+       "priorities": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "enum": [
+          "critical",
+          "high",
+          "medium",
+          "low"
+         ]
+        }
+       },
+       "categories": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "lifecycleStatuses": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "enum": [
+          "active",
+          "needs_review",
+          "stale",
+          "deprecated"
+         ]
+        }
+       },
+       "retentions": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "enum": [
+          "transient",
+          "persistent"
+         ]
+        }
+       },
+       "excludeCaseIds": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "rule": {
+      "type": "object"
+     },
+     "previewLimit": {
+      "type": "number"
+     },
+     "milestoneId": {
+      "type": "string"
+     },
+     "milestonePriority": {
+      "type": "string",
+      "enum": [
+       "critical",
+       "high",
+       "medium",
+       "low",
+       ""
+      ]
+     },
+     "suiteIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "caseIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "filter": {
+      "type": "object"
+     },
+     "runTitle": {
+      "type": "string"
+     },
+     "assignments": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "assigneeId": {
+         "type": "string"
+        },
+        "suiteId": {
+         "type": "string"
+        },
+        "caseIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "assigneeId"
+       ]
+      }
+     },
+     "assigneeId": {
+      "type": "string"
+     },
+     "runId": {
+      "type": "string"
+     },
+     "environment": {
+      "type": "string"
+     },
+     "environmentId": {
+      "type": "string"
+     },
+     "releaseCandidateId": {
+      "type": "string"
+     },
+     "commitSha": {
+      "type": "string"
+     },
+     "deliverable": {
+      "type": "string"
+     },
+     "notes": {
+      "type": "string"
+     },
+     "caseId": {
+      "type": "string"
+     },
+     "key": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "caseTitle": {
+      "type": "string"
+     },
+     "casePriority": {
+      "type": "string",
+      "enum": [
+       "critical",
+       "high",
+       "medium",
+       "low"
+      ]
+     },
+     "caseCategory": {
+      "type": "string",
+      "enum": [
+       "functional",
+       "regression",
+       "edge_case",
+       "error_handling",
+       "performance",
+       "security",
+       "accessibility"
+      ]
+     },
+     "overallStatus": {
+      "type": "string",
+      "enum": [
+       "pass",
+       "fail",
+       "skip",
+       "blocked"
+      ]
+     },
+     "duration": {
+      "type": "number"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "completed",
+       "cancelled",
+       "in_progress"
+      ]
+     },
+     "skipRemaining": {
+      "type": "boolean"
+     },
+     "filePath": {
+      "type": "string"
+     },
+     "content": {
+      "type": "string"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "junit",
+       "xunit",
+       "json"
+      ]
+     },
+     "suite": {
+      "type": "string"
+     },
+     "fileName": {
+      "type": "string"
+     },
+     "unmatched": {
+      "type": "string",
+      "enum": [
+       "all",
+       "failures"
+      ]
+     }
+    },
+    "required": [
+     "action",
+     "projectId"
+    ]
+   }
+  },
+  "list_test_cases": {
+   "name": "list_test_cases",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "testCaseId": {
+      "type": "string"
+     },
+     "runHistory": {
+      "type": "boolean"
+     },
+     "before": {
+      "type": "string"
+     },
+     "fixPrompt": {
+      "type": "boolean"
+     },
+     "runId": {
+      "type": "string"
+     },
+     "testRunId": {
+      "type": "string"
+     },
+     "environment": {
+      "type": "string"
+     },
+     "originTaskId": {
+      "type": "string"
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string"
+     },
+     "priority": {
+      "type": "string",
+      "enum": [
+       "critical",
+       "high",
+       "medium",
+       "low"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "not_run",
+       "pass",
+       "fail",
+       "skip",
+       "blocked"
+      ]
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "lifecycleStatus": {
+      "type": "string",
+      "enum": [
+       "active",
+       "needs_review",
+       "stale",
+       "deprecated"
+      ]
+     },
+     "retention": {
+      "type": "string",
+      "enum": [
+       "transient",
+       "persistent"
+      ]
+     },
+     "suiteId": {
+      "type": "string"
+     },
+     "notInSuiteId": {
+      "type": "string"
+     },
+     "countBy": {
+      "type": "string",
+      "enum": [
+       "suite",
+       "category",
+       "priority",
+       "status"
+      ]
+     },
+     "search": {
+      "type": "string"
+     },
+     "sortBy": {
+      "type": "string",
+      "enum": [
+       "createdAt",
+       "title",
+       "priority",
+       "lastRun"
+      ]
+     },
+     "sortDir": {
+      "type": "string",
+      "enum": [
+       "asc",
+       "desc"
+      ]
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
+     },
+     "cursor": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_test_suites": {
+   "name": "list_test_suites",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "testSuiteId": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "regression",
+       "smoke",
+       "acceptance",
+       "integration",
+       "custom"
+      ]
+     },
+     "limit": {
+      "type": "number"
+     },
+     "cursor": {
+      "type": "string"
+     },
+     "caseOrder": {
+      "type": "boolean"
+     },
+     "matrix": {
+      "type": "boolean"
+     },
+     "matrixRuns": {
+      "type": "number"
+     },
+     "runs": {
+      "type": "boolean"
+     },
+     "runId": {
+      "type": "string"
+     },
+     "runStatus": {
+      "type": "string"
+     },
+     "suiteId": {
+      "type": "string"
+     },
+     "environment": {
+      "type": "string"
+     },
+     "releaseCandidateId": {
+      "type": "string"
+     },
+     "assigneeId": {
+      "type": "string"
+     },
+     "trigger": {
+      "type": "string",
+      "enum": [
+       "manual",
+       "release",
+       "ci"
+      ]
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_testing_summary": {
+   "name": "get_testing_summary",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "view": {
+      "type": "string",
+      "enum": [
+       "summary",
+       "confidence",
+       "trend"
+      ]
+     },
+     "candidateId": {
+      "type": "string"
+     },
+     "days": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_context": {
+   "name": "get_context",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "entityType": {
+      "type": "string",
+      "enum": [
+       "project",
+       "task",
+       "epic",
+       "file",
+       "tag"
+      ]
+     },
+     "entityId": {
+      "type": "string"
+     },
+     "query": {
+      "type": "string"
+     },
+     "include": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "graph",
+        "files",
+        "dependencies",
+        "impact",
+        "overview",
+        "critical_files",
+        "graph_stats",
+        "organization"
+       ]
+      }
+     },
+     "queryType": {
+      "type": "string",
+      "enum": [
+       "context",
+       "impact",
+       "feature",
+       "task_context",
+       "connection"
+      ]
+     },
+     "depth": {
+      "type": "number"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "compact",
+       "detailed",
+       "structured"
+      ]
+     },
+     "limit": {
+      "type": "number"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "forward",
+       "reverse",
+       "both"
+      ]
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "rebuild_manifest": {
+   "name": "rebuild_manifest",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "incremental",
+       "full"
+      ],
+      "default": "incremental"
+     },
+     "target_paths": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "update_manifest_entries": {
+   "name": "update_manifest_entries",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "project_id": {
+      "type": "string"
+     },
+     "updates": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "type": "string"
+        },
+        "summary": {
+         "type": "string"
+        },
+        "criticality_score": {
+         "type": "number"
+        },
+        "criticality_signals": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "path",
+        "summary"
+       ]
+      }
+     },
+     "deletes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "get_manifest_schema": {
+   "name": "get_manifest_schema",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "includeExamples": {
+      "type": "boolean",
+      "default": true
+     },
+     "language": {
+      "type": "string"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "resolve_concepts": {
+   "name": "resolve_concepts",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "terms": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "projectId",
+     "terms"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "validate_manifest": {
+   "name": "validate_manifest",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "manifest": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "manifest"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "get_project_changes": {
+   "name": "get_project_changes",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "since": {
+      "type": "string"
+     },
+     "entityTypes": {
+      "type": "string"
+     },
+     "eventTypes": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number",
+      "default": 20
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "catch_up": {
+   "name": "catch_up",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "scope": {
+      "type": "string",
+      "enum": [
+       "project",
+       "epic"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "since": {
+      "type": "string"
+     },
+     "entityTypes": {
+      "type": "string"
+     },
+     "cursor": {
+      "type": "string"
+     },
+     "markSeen": {
+      "type": "boolean"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "manage_fact": {
+   "name": "manage_fact",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "create",
+       "update",
+       "delete",
+       "confirm",
+       "contradict"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "factId": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "content": {
+      "type": "string"
+     },
+     "pinned": {
+      "type": "boolean"
+     },
+     "tagIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "staleAfter": {
+      "type": "string"
+     },
+     "clearStaleAfter": {
+      "type": "boolean"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ]
+   }
+  },
+  "list_facts": {
+   "name": "list_facts",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "factId": {
+      "type": "string"
+     },
+     "excludeStale": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "projectId"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "export_knowledge": {
+   "name": "export_knowledge",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "overwrite": {
+      "type": "boolean"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "lint_knowledge": {
+   "name": "lint_knowledge",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "projectId": {
+      "type": "string"
+     },
+     "kinds": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "unresolved_ref",
+        "unlinked_document",
+        "stale_fact",
+        "contested_fact",
+        "stale_how_it_works",
+        "feature_without_paths",
+        "feature_without_work",
+        "superseded_decision_linked"
+       ]
+      }
+     },
+     "limit": {
+      "type": "number"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "list_agent_suggestions": {
+   "name": "list_agent_suggestions",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+     },
+     "entityType": {
+      "type": "string"
+     },
+     "entityId": {
+      "type": "string"
+     },
+     "action": {
+      "type": "string",
+      "enum": [
+       "link",
+       "archive",
+       "unblock_check",
+       "enrich",
+       "status_change",
+       "verify_link",
+       "regenerate_how_it_works"
+      ]
+     },
+     "agentType": {
+      "type": "string"
+     },
+     "minConfidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "accept_agent_suggestion": {
+   "name": "accept_agent_suggestion",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "reviewNote": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "reject_agent_suggestion": {
+   "name": "reject_agent_suggestion",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "reviewNote": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "run_agent_now": {
+   "name": "run_agent_now",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "agentType"
+    ],
+    "properties": {
+     "agentType": {
+      "type": "string",
+      "enum": [
+       "stale_sentinel",
+       "dependency_mapper",
+       "related_linker"
+      ]
+     },
+     "scope": {
+      "type": "object",
+      "properties": {
+       "entity_type": {
+        "type": "string",
+        "enum": [
+         "task",
+         "epic",
+         "goal",
+         "doc"
+        ]
+       },
+       "entity_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "entity_type",
+       "entity_id"
+      ]
+     }
+    }
+   }
+  },
+  "configure_agent": {
+   "name": "configure_agent",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "agentType"
+    ],
+    "properties": {
+     "agentType": {
+      "type": "string",
+      "enum": [
+       "stale_sentinel",
+       "dependency_mapper",
+       "related_linker"
+      ]
+     },
+     "enabled": {
+      "type": "boolean"
+     },
+     "cadenceSeconds": {
+      "type": "integer",
+      "minimum": 60
+     }
+    }
+   }
+  },
+  "resolve_link_suggestions": {
+   "name": "resolve_link_suggestions",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "accept": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "reject": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "reason": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "id"
+       ]
+      }
+     },
+     "reviewNote": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "find_references": {
+   "name": "find_references",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "occurrence": {
+      "type": "number"
+     },
+     "line": {
+      "type": "number"
+     },
+     "column": {
+      "type": "number"
+     },
+     "includeDeclaration": {
+      "type": "boolean"
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "go_to_definition": {
+   "name": "go_to_definition",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "occurrence": {
+      "type": "number"
+     },
+     "line": {
+      "type": "number"
+     },
+     "column": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true
+   }
+  },
+  "rename_symbol": {
+   "name": "rename_symbol",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "symbol": {
+      "type": "string"
+     },
+     "occurrence": {
+      "type": "number"
+     },
+     "line": {
+      "type": "number"
+     },
+     "column": {
+      "type": "number"
+     },
+     "newName": {
+      "type": "string"
+     },
+     "dryRun": {
+      "type": "boolean"
+     },
+     "planId": {
+      "type": "string"
+     },
+     "force": {
+      "type": "boolean"
+     },
+     "previewLines": {
+      "type": "number"
+     },
+     "taskId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "file",
+     "newName"
+    ]
+   }
+  },
+  "move_file": {
+   "name": "move_file",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     },
+     "dryRun": {
+      "type": "boolean"
+     },
+     "planId": {
+      "type": "string"
+     },
+     "force": {
+      "type": "boolean"
+     },
+     "previewLines": {
+      "type": "number"
+     },
+     "taskId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   }
+  },
+  "organize_imports": {
+   "name": "organize_imports",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "dryRun": {
+      "type": "boolean"
+     },
+     "planId": {
+      "type": "string"
+     },
+     "force": {
+      "type": "boolean"
+     },
+     "previewLines": {
+      "type": "number"
+     },
+     "taskId": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "file"
+    ]
+   }
+  }
+ },
+ "surfaceShapes": {
+  "remote": {
+   "manage_document": {
+    "name": "manage_document",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "action": {
+       "type": "string",
+       "enum": [
+        "create",
+        "update",
+        "create_version",
+        "restore",
+        "submit_for_review",
+        "withdraw_review",
+        "discard_edits",
+        "add_image",
+        "import",
+        "export"
+       ]
+      },
+      "projectId": {
+       "type": "string"
+      },
+      "organizationId": {
+       "type": "string"
+      },
+      "documentId": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "historyEntryId": {
+       "type": "string"
+      },
+      "format": {
+       "type": "string",
+       "enum": [
+        "md",
+        "pdf"
+       ]
+      },
+      "includeSubfolders": {
+       "type": "boolean"
+      },
+      "version": {
+       "type": "string",
+       "enum": [
+        "current",
+        "published"
+       ]
+      },
+      "base64": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "dryRun": {
+       "type": "boolean"
+      },
+      "mimeType": {
+       "type": "string",
+       "enum": [
+        "image/png",
+        "image/jpeg",
+        "image/gif",
+        "image/webp"
+       ]
+      },
+      "alt": {
+       "type": "string"
+      },
+      "caption": {
+       "type": "string"
+      },
+      "afterHeading": {
+       "type": "string"
+      },
+      "afterText": {
+       "type": "string"
+      },
+      "append": {
+       "type": "boolean"
+      },
+      "title": {
+       "type": "string"
+      },
+      "content": {
+       "type": "string"
+      },
+      "edits": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "oldString": {
+          "type": "string"
+         },
+         "newString": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "oldString",
+         "newString"
+        ]
+       }
+      },
+      "expectedUpdatedAt": {
+       "type": "string"
+      },
+      "fromFile": {
+       "type": "boolean"
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "setup",
+        "api",
+        "architecture",
+        "troubleshooting",
+        "guide",
+        "diagram",
+        "description",
+        "adr",
+        "how-it-works",
+        "other"
+       ],
+       "default": "guide"
+      },
+      "publicAccess": {
+       "type": "boolean",
+       "default": true
+      },
+      "folderId": {
+       "type": "string"
+      },
+      "isIndex": {
+       "type": "boolean"
+      },
+      "order": {
+       "type": "number"
+      },
+      "tagIds": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "relatedTaskIds": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "summary": {
+       "type": "string"
+      },
+      "keyPoints": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "aiContext": {
+       "type": "object",
+       "properties": {
+        "summary": {
+         "type": "string"
+        },
+        "keyPoints": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "relatedTasks": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "relatedDocs": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "links": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "targetType": {
+          "type": "string",
+          "enum": [
+           "task",
+           "epic",
+           "project",
+           "document",
+           "feature",
+           "decision",
+           "design",
+           "test_suite",
+           "feature_flag",
+           "catalog",
+           "catalog_item",
+           "milestone",
+           "goal",
+           "pull_request",
+           "test_case"
+          ]
+         },
+         "targetId": {
+          "type": "string"
+         },
+         "linkType": {
+          "type": "string",
+          "enum": [
+           "relates_to",
+           "blocked_by"
+          ],
+          "default": "relates_to"
+         }
+        },
+        "required": [
+         "targetType",
+         "targetId"
+        ]
+       }
+      },
+      "addRelatedItem": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "id": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "type",
+        "id"
+       ]
+      },
+      "removeRelatedItem": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "enum": [
+          "task",
+          "epic",
+          "project",
+          "document",
+          "feature",
+          "decision",
+          "design",
+          "test_suite",
+          "feature_flag",
+          "catalog",
+          "catalog_item",
+          "milestone",
+          "goal",
+          "pull_request",
+          "test_case"
+         ]
+        },
+        "id": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "type",
+        "id"
+       ]
+      }
+     },
+     "required": [
+      "action"
+     ]
+    }
+   },
+   "manage_test_suite": {
+    "name": "manage_test_suite",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "action": {
+       "type": "string",
+       "enum": [
+        "create",
+        "update",
+        "delete",
+        "add_cases",
+        "remove_cases",
+        "start_run",
+        "record_result",
+        "complete_run",
+        "import_results",
+        "map_unmatched",
+        "create_case_from_unmatched",
+        "preview_rule",
+        "reorder_cases"
+       ]
+      },
+      "projectId": {
+       "type": "string"
+      },
+      "suiteId": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "category": {
+       "type": "string",
+       "enum": [
+        "regression",
+        "smoke",
+        "acceptance",
+        "integration",
+        "custom"
+       ]
+      },
+      "links": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "targetType": {
+          "type": "string",
+          "enum": [
+           "task",
+           "epic",
+           "project",
+           "document",
+           "feature",
+           "decision",
+           "design",
+           "test_suite",
+           "feature_flag",
+           "catalog",
+           "catalog_item",
+           "milestone",
+           "goal",
+           "pull_request",
+           "test_case"
+          ]
+         },
+         "targetId": {
+          "type": "string"
+         },
+         "linkType": {
+          "type": "string",
+          "enum": [
+           "relates_to",
+           "blocked_by"
+          ],
+          "default": "relates_to"
+         }
+        },
+        "required": [
+         "targetType",
+         "targetId"
+        ]
+       }
+      },
+      "organizationId": {
+       "type": "string"
+      },
+      "userName": {
+       "type": "string"
+      },
+      "cases": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "caseId": {
+          "type": "string"
+         },
+         "taskId": {
+          "type": "string"
+         },
+         "position": {
+          "type": "number"
+         },
+         "section": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "caseId"
+        ]
+       }
+      },
+      "membershipRule": {
+       "type": "object",
+       "properties": {
+        "search": {
+         "type": "string"
+        },
+        "priorities": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "critical",
+           "high",
+           "medium",
+           "low"
+          ]
+         }
+        },
+        "categories": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "lifecycleStatuses": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "active",
+           "needs_review",
+           "stale",
+           "deprecated"
+          ]
+         }
+        },
+        "retentions": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "enum": [
+           "transient",
+           "persistent"
+          ]
+         }
+        },
+        "excludeCaseIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "rule": {
+       "type": "object"
+      },
+      "previewLimit": {
+       "type": "number"
+      },
+      "milestoneId": {
+       "type": "string"
+      },
+      "milestonePriority": {
+       "type": "string",
+       "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        ""
+       ]
+      },
+      "suiteIds": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "caseIds": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "filter": {
+       "type": "object"
+      },
+      "runTitle": {
+       "type": "string"
+      },
+      "assignments": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "assigneeId": {
+          "type": "string"
+         },
+         "suiteId": {
+          "type": "string"
+         },
+         "caseIds": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "required": [
+         "assigneeId"
+        ]
+       }
+      },
+      "assigneeId": {
+       "type": "string"
+      },
+      "runId": {
+       "type": "string"
+      },
+      "environment": {
+       "type": "string"
+      },
+      "environmentId": {
+       "type": "string"
+      },
+      "releaseCandidateId": {
+       "type": "string"
+      },
+      "commitSha": {
+       "type": "string"
+      },
+      "deliverable": {
+       "type": "string"
+      },
+      "notes": {
+       "type": "string"
+      },
+      "caseId": {
+       "type": "string"
+      },
+      "key": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "caseTitle": {
+       "type": "string"
+      },
+      "casePriority": {
+       "type": "string",
+       "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+       ]
+      },
+      "caseCategory": {
+       "type": "string",
+       "enum": [
+        "functional",
+        "regression",
+        "edge_case",
+        "error_handling",
+        "performance",
+        "security",
+        "accessibility"
+       ]
+      },
+      "overallStatus": {
+       "type": "string",
+       "enum": [
+        "pass",
+        "fail",
+        "skip",
+        "blocked"
+       ]
+      },
+      "duration": {
+       "type": "number"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "completed",
+        "cancelled",
+        "in_progress"
+       ]
+      },
+      "skipRemaining": {
+       "type": "boolean"
+      },
+      "content": {
+       "type": "string"
+      },
+      "format": {
+       "type": "string",
+       "enum": [
+        "junit",
+        "xunit",
+        "json"
+       ]
+      },
+      "suite": {
+       "type": "string"
+      },
+      "fileName": {
+       "type": "string"
+      },
+      "unmatched": {
+       "type": "string",
+       "enum": [
+        "all",
+        "failures"
+       ]
+      }
+     },
+     "required": [
+      "action",
+      "projectId"
+     ]
+    }
+   }
+  }
+ }
+}

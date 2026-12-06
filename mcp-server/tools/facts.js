@@ -10,16 +10,11 @@
 export const FACT_TOOLS = [
   {
     name: 'manage_fact',
-    description: 'Create, update, or delete project facts (knowledge entries), or confirm or contradict one. ' +
-      'Facts are short, tagged knowledge items scoped to a project — useful for capturing decisions, ' +
-      'conventions, and reference info that humans and AI agents need. ' +
-      'A fact you create starts "unverified". When you rely on a fact and it holds, "confirm" it; when you find' +
-      ' it is wrong, "contradict" it with a note saying what you found. ' +
-      'Your session counts once whatever you send; three sessions confirming make it "machine_confirmed", and a' +
-      ' newer contradiction makes it "contested". ' +
-      'Only a person can make it "human_reviewed". Changing a fact\'s title or content clears ' +
-      'its confirmations, since they vouched for the old text. ' +
-      'Set staleAfter on anything that will stop being true (a version, a workaround, a temporary setup).',
+    description: 'Project facts: short tagged knowledge (conventions, decisions, reference). New facts start ' +
+      '"unverified". When you rely on one and it holds, "confirm" it; when it is wrong, "contradict" ' +
+      'it with a note. Three sessions confirming make it "machine_confirmed"; a newer contradiction ' +
+      'makes it "contested"; only a person makes it "human_reviewed". Editing title or content ' +
+      'clears confirmations. Set staleAfter on anything that will stop being true.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -30,19 +25,19 @@ export const FACT_TOOLS = [
         },
         projectId: {
           type: 'string',
-          description: 'Project ID (required for create, delete, confirm and contradict)',
+          description: 'Required for create, delete, confirm, contradict',
         },
         factId: {
           type: 'string',
-          description: 'Fact ID (required for update, delete, confirm and contradict)',
+          description: 'Required for update, delete, confirm, contradict',
         },
         title: {
           type: 'string',
-          description: 'Fact title (required for create)',
+          description: 'Required for create',
         },
         content: {
           type: 'string',
-          description: 'Fact content (supports markdown)',
+          description: 'Markdown',
         },
         pinned: {
           type: 'boolean',
@@ -55,7 +50,7 @@ export const FACT_TOOLS = [
         },
         staleAfter: {
           type: 'string',
-          description: 'ISO 8601 time after which the fact should no longer be trusted (create, update)',
+          description: 'ISO 8601: when to stop trusting it',
         },
         clearStaleAfter: {
           type: 'boolean',
@@ -63,7 +58,7 @@ export const FACT_TOOLS = [
         },
         note: {
           type: 'string',
-          description: 'What you found (required for contradict, optional for confirm)',
+          description: 'What you found (required for contradict)',
         },
       },
       required: ['action'],
@@ -71,11 +66,9 @@ export const FACT_TOOLS = [
   },
   {
     name: 'list_facts',
-    description: 'List all project facts (knowledge entries) for a project. Returns pinned facts first. ' +
-      'Each fact carries `trust` (unverified | machine_confirmed | human_reviewed | contested), `stale` (past ' +
-      'its staleAfter), ' +
-      'generatedBy (human | agent | unknown) and its confirmation and contradiction counts. Do not rely on a ' +
-      'stale or contested fact without checking it.',
+    description: 'A project\'s facts, pinned first, each with `trust` (unverified | machine_confirmed | ' +
+      'human_reviewed | contested), `stale`, generatedBy and confirmation counts. Check a stale or ' +
+      'contested fact before relying on it.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -85,7 +78,7 @@ export const FACT_TOOLS = [
         },
         factId: {
           type: 'string',
-          description: 'Optional: get a single fact by ID instead of listing all',
+          description: 'One fact instead of the list',
         },
         excludeStale: {
           type: 'boolean',

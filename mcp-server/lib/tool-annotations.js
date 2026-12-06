@@ -36,6 +36,8 @@ export const READ_ONLY_TOOLS = new Set([
   'find_references',
   'go_to_definition',
   'evaluate_feature_flag',
+  // One GET; the bundle under .ezmodo/knowledge is a local side effect (T:4207).
+  'export_knowledge',
   'get_access',
   'get_ai_insights',
   'get_attachment_url',
@@ -78,6 +80,8 @@ export const READ_ONLY_TOOLS = new Set([
   'list_epic_comments',
   'list_epics',
   'list_facts',
+  // One GET to knowledge-lint (E:363 T:4206).
+  'lint_knowledge',
   'list_feature_flags',
   'list_folders',
   'list_issues',

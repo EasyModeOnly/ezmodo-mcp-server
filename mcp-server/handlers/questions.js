@@ -23,7 +23,9 @@ export async function manageQuestion(args = {}) {
   }
 }
 
-async function createQuestion({ taskId, epicId, kind, title, body, link, blocking, ownerId, sessionId, followUpTaskId }) {
+async function createQuestion({
+  taskId, epicId, kind, title, body, link, blocking, ownerId, sessionId, followUpTaskId, choices,
+}) {
   if (!taskId && !epicId) {
     throw new Error('taskId or epicId is required: ask on the task (or epic) the answer unblocks');
   }
@@ -32,12 +34,16 @@ async function createQuestion({ taskId, epicId, kind, title, body, link, blockin
     // Default to this process's session, so reads from it can be matched (#3893).
     sessionId: sessionId ?? getAgentSessionId() ?? undefined,
     followUpTaskId,
+    // Approval only (T:4380): the structured choices the card renders.
+    choices,
   }));
 }
 
-async function updateQuestion({ questionId, title, body, link, blocking, ownerId, followUpTaskId }) {
+async function updateQuestion({ questionId, title, body, link, blocking, ownerId, followUpTaskId, choices }) {
   if (!questionId) throw new Error('questionId is required');
-  return callEzmodoAPI('mcpUpdateQuestion', compact({ questionId, title, body, link, blocking, ownerId, followUpTaskId }));
+  return callEzmodoAPI('mcpUpdateQuestion', compact({
+    questionId, title, body, link, blocking, ownerId, followUpTaskId, choices,
+  }));
 }
 
 async function withdrawQuestion({ questionId }) {

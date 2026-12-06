@@ -16,14 +16,12 @@ import { MOVE_OUT_DEFERRED_DESCRIPTION, MOVE_OUT_DEFERRED_PROPERTIES } from './m
 export const MILESTONE_TOOLS = [
   {
     name: 'manage_milestone',
-    description: 'Create, update, delete milestones, or manage epic/suite linking and changelog generation. ' +
-      '"draft_whats_new" returns short app-store "What\'s new" copy drafted from the milestone\'s epics ' +
-      '(within Google Play\'s 500 characters) WITHOUT saving it; save it with update whatsNew. ' +
-      'Milestones can be version releases or initiatives. ' +
-      '"release" releases the milestone to an environment: when that environment has release gates it needs a ' +
-      'release candidate (candidateId, else the newest active one) and is REFUSED while a required gate fails — ' +
-      'see get_release_readiness and manage_release. "freeze" / "unfreeze" set the milestone freeze ' +
-      '(freezeType: milestone-freeze | testing-only | stabilization | full-freeze). ' +
+    description: 'Create, update or delete milestones (version releases or initiatives); link epics and ' +
+      'test suites; generate the changelog. "draft_whats_new" drafts app-store "What\'s new" copy (within ' +
+      'Google Play\'s 500 characters) from the epics WITHOUT saving it: save with update whatsNew. ' +
+      '"release" releases to an environment; with release gates it needs a candidate (candidateId, else ' +
+      'the newest active) and is REFUSED while a required gate fails (get_release_readiness, ' +
+      'manage_release). "freeze"/"unfreeze" set what may still start in the milestone. ' +
       MOVE_OUT_DEFERRED_DESCRIPTION,
     inputSchema: {
       type: 'object',
@@ -37,168 +35,156 @@ export const MILESTONE_TOOLS = [
             'link_suite', 'unlink_suite',
             'release', 'freeze', 'unfreeze', 'move_out_deferred',
           ],
-          description: 'Action to perform',
         },
         // --- Identifiers (used by most actions) ---
         projectId: {
           type: 'string',
-          description: 'Project ID (required for all actions)',
         },
         milestoneId: {
           type: 'string',
-          description: 'Milestone ID (required for update, delete, link_epic, unlink_epic, generate_changelog, move_out_deferred, ' +
-            'draft_whats_new, reorder_epics, link_suite, unlink_suite)',
+          description: 'Required for every action but create (or milestoneSlug)',
         },
         milestoneSlug: {
           type: 'string',
-          description: 'URL-friendly slug of the milestone (alternative to milestoneId)',
+          description: 'Alternative to milestoneId',
         },
         // --- Create fields ---
         name: {
           type: 'string',
-          description: 'Milestone name (required for create, e.g., "v1.2.0", "Q1 2025 Launch")',
+          description: 'Required for create, e.g. "v1.2.0", "Q1 Launch"',
         },
         type: {
           type: 'string',
           enum: ['version', 'initiative'],
-          description: 'Milestone type (required for create; update changes it): "version" for releases, "initiative" for initiatives',
+          description: 'Required for create',
         },
         description: {
           type: 'string',
-          description: 'Milestone description, supports markdown (create, update). ' +
-            'Writing this stays plain text; it does not create a backing document.',
+          description: 'Markdown; stays plain text (no backing document)',
         },
         version: {
           type: 'string',
-          description: 'Semantic version string for version type milestones (e.g., "1.2.0", "2.0.0-beta") (create, update)',
+          description: 'Semver, for type "version", e.g. "2.0.0-beta"',
         },
         targetDate: {
           type: 'string',
-          description: 'Target completion/release date (RFC3339, e.g., 2026-03-31T00:00:00Z) (create, update)',
+          description: 'RFC3339, e.g. 2026-03-31T00:00:00Z',
         },
         startDate: {
           type: 'string',
-          description: 'When the milestone starts (RFC3339, e.g., 2026-01-05T00:00:00Z) (create, update). ' +
-            'Must not be after targetDate. On update, an empty string "" (or null) clears it. ' +
-            'Unset, reads report effectiveStartDate from the milestone\'s epics and nested milestones instead',
+          description: 'RFC3339, not after targetDate; "" or null clears it on update. Unset, reads derive ' +
+            'effectiveStartDate from its epics and nested milestones',
         },
         clearStartDate: {
           type: 'boolean',
-          description: 'Remove the start date (update only). Same as startDate: "" or null; ' +
-            'wins over a startDate sent with it',
+          description: 'Update: clear the start date; wins over startDate',
         },
         parentMilestoneId: {
           type: 'string',
-          description: 'Nest this milestone under an overarching parent milestone (tiered milestones, E-217). ' +
-            'On create: empty/omitted = top-level. On update: omit = leave unchanged, empty string "" = clear (promote to top-level), ' +
-            'a milestone ID = re-parent. Validated for existence, cycles, and max nesting depth (3); parent must be in the same project. (create, update)',
+          description: 'Parent milestone in the same project (max depth 3). Omitted = top-level on create, ' +
+            'unchanged on update; "" on update makes it top-level',
         },
         status: {
           type: 'string',
           enum: ['planned', 'in_progress', 'released', 'archived'],
-          description: 'Milestone status (default: "planned") (create, update)',
+          description: 'Default "planned"',
         },
         links: LINKS_ARRAY_SCHEMA,
         items: {
           type: 'array',
-          description: 'Linked items, e.g. epics. create: the initial list. update: REPLACES the whole list (omit it to leave the items alone; [] removes them all); the list order is the display order. An epic already in another open milestone is refused: unlink it there first. To add or remove one item, use link_epic / unlink_epic',
+          description: 'Epics, in display order. On update it REPLACES the list ([] empties it; omit to ' +
+            'leave it). An epic in another open milestone is refused. For one epic use link_epic/unlink_epic',
           items: {
             type: 'object',
             properties: {
-              entityId: { type: 'string', description: 'ID of the entity to link' },
-              entityType: { type: 'string', description: 'Type of entity', enum: ['epic'], default: 'epic' },
-              priority: { type: 'string', description: 'Priority level', enum: ['critical', 'high', 'medium', 'low'] },
-              order: { type: 'number', description: 'Display order' },
+              entityId: { type: 'string' },
+              entityType: { type: 'string', enum: ['epic'], default: 'epic' },
+              priority: { type: 'string', enum: ['critical', 'high', 'medium', 'low'] },
+              order: { type: 'number' },
             },
             required: ['entityId'],
           },
         },
         changelog: {
           type: 'string',
-          description: 'Markdown changelog for version type milestones (create, update)',
+          description: 'Markdown, for type "version"',
         },
         whatsNew: {
           type: 'string',
-          description: 'Short user-facing "What\'s new" text for app store listings, separate from the changelog. ' +
-            'Max 4000 characters (App Store); keep it within 500 for Google Play. Empty string clears it (update only)',
+          description: 'App-store "What\'s new" text, separate from the changelog. Max 4000 (App Store); ' +
+            'keep within 500 for Google Play. "" clears it',
         },
         // --- Update-only fields ---
         releasedDate: {
           type: 'string',
-          description: 'Actual release date (RFC3339, typically set when status changes to "released") (update only)',
+          description: 'Update: RFC3339, usually with status "released"',
         },
         // --- link_epic / unlink_epic fields ---
         epicId: {
           type: 'string',
-          description: 'Epic ID to link/unlink (required for unlink_epic; link_epic takes epicId OR epicIds)',
+          description: 'unlink_epic; link_epic takes epicId OR epicIds',
         },
         epicIds: {
           type: 'array',
           items: { type: 'string' },
           maxItems: 100,
-          description: 'link_epic only: link several epics in one transaction (max 100). ' +
-            'Returns one result per epic: linked | moved | already_here | ' +
-            'refused (names the milestone it is in) | not_found. ' +
-            'Partial success: refused ones do not stop the rest. Do not combine with epicId',
+          description: 'link_epic: several in one transaction. One result each: linked | moved | ' +
+            'already_here | refused (names its milestone) | not_found; a refusal does not stop the rest',
         },
         move: {
           type: 'boolean',
-          description: 'link_epic only: an epic already in another milestone is moved here ' +
-            '(unlinked there, linked here, one transaction) instead of refused. ' +
-            'The result names the milestone(s) it left in movedFrom. A moved epic keeps its status; ' +
-            'only an epic linked to its first milestone is promoted from backlog to ready',
+          description: 'link_epic: move an epic out of another milestone instead of refusing (movedFrom ' +
+            'names it). A moved epic keeps its status; only a first milestone promotes backlog to ready',
         },
         confirmReleased: {
           type: 'boolean',
-          description: 'link_epic with move only: allow moving an epic out of, or into, ' +
-            'a released/archived milestone. That rewrites what shipped, so it is refused without this. ' +
-            'Only pass it when the user confirmed',
+          description: 'link_epic with move: allow moving to or from a released/archived milestone, which ' +
+            'rewrites what shipped. Only when the user confirmed',
         },
         entityType: {
           type: 'string',
           enum: ['epic'],
-          description: 'Type of entity being linked (default: "epic") (link_epic only)',
           default: 'epic',
         },
         priority: {
           type: 'string',
           enum: ['critical', 'high', 'medium', 'low'],
-          description: 'Priority of epic/suite within milestone (default: "medium") (link_epic, link_suite)',
+          description: 'link_epic, link_suite; default "medium"',
         },
         // --- reorder_epics fields ---
         itemIds: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Ordered array of item IDs — must contain same set as currently linked (reorder_epics only)',
+          description: 'reorder_epics: the linked item IDs, all of them, in the new order',
         },
         // --- link_suite / unlink_suite fields ---
         suiteId: {
           type: 'string',
-          description: 'Test suite ID to link/unlink (required for link_suite, unlink_suite)',
+          description: 'link_suite, unlink_suite',
         },
         // --- release fields ---
         environment: {
           type: 'string',
-          description: 'Environment to release to: id, key or alias (release)',
+          description: 'release: id, key or alias',
         },
         candidateId: {
           type: 'string',
-          description: 'Release candidate id or version label going out (release). Defaults to the newest active candidate.',
+          description: 'release: candidate id or version label; default the newest active',
         },
         notes: {
           type: 'string',
-          description: 'Release notes (release)',
+          description: 'release',
         },
         // --- freeze fields ---
         freezeType: {
           type: 'string',
           enum: ['milestone-freeze', 'testing-only', 'stabilization', 'full-freeze'],
-          description: 'What may still start inside the milestone while frozen (freeze). ' +
-            'stabilization = bugs and testing only; testing-only = testing only; full-freeze = nothing.',
+          description: 'freeze: what may still start. stabilization = bugs and testing; testing-only; ' +
+            'full-freeze = nothing',
         },
         reason: {
           type: 'string',
-          description: 'Why the milestone is frozen (freeze)',
+          description: 'freeze',
         },
         // --- move_out_deferred fields ---
         ...MOVE_OUT_DEFERRED_PROPERTIES,

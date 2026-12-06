@@ -13,6 +13,7 @@
 import { callEzmodoAPI } from '../lib/http-client.js';
 import { invalidateCacheSection } from '../lib/local-cache.js';
 import { getAgentSessionId } from '../lib/agent-session.js';
+import { scheduleKnowledgeIndexRefresh } from '../lib/knowledge-index.js';
 
 /**
  * Dispatch manage_fact actions to the appropriate handler
@@ -38,11 +39,21 @@ export async function listFacts(args) {
 }
 
 /**
+ * A fact changed, so the SessionStart knowledge index is out of date (E:363
+ * T:4204). Rewritten now rather than at the next session's start, which only
+ * reads it. Not awaited; a no-op over HTTP.
+ */
+function refreshIndex(projectId) {
+  if (projectId) scheduleKnowledgeIndexRefresh({ projectId, force: true });
+}
+
+/**
  * Create a new fact
  */
 async function createFact(args) {
   const result = await callEzmodoAPI('mcpCreateFact', args);
   await invalidateCacheSection('facts');
+  refreshIndex(args.projectId);
   return result;
 }
 
@@ -52,6 +63,7 @@ async function createFact(args) {
 async function updateFact(args) {
   const result = await callEzmodoAPI('mcpUpdateFact', args);
   await invalidateCacheSection('facts');
+  refreshIndex(args.projectId);
   return result;
 }
 
@@ -61,6 +73,7 @@ async function updateFact(args) {
 async function deleteFact(args) {
   const result = await callEzmodoAPI('mcpDeleteFact', args);
   await invalidateCacheSection('facts');
+  refreshIndex(args.projectId);
   return result;
 }
 
@@ -82,5 +95,6 @@ async function signalFact(kind, args) {
   if (sessionId) body.sessionId = sessionId;
   const result = await callEzmodoAPI('mcpSignalFact', body);
   await invalidateCacheSection('facts');
+  refreshIndex(args.projectId);
   return result;
 }

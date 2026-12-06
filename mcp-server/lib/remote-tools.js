@@ -77,6 +77,9 @@ export const REMOTE_SAFE_TOOLS = Object.freeze([
   'delete_attachment',
   'estimate_task',
   'evaluate_feature_flag',
+  // Writes .ezmodo/knowledge/ only when a checkout exists; remotely it asks
+  // for counts only and returns the zip's download link (E:363 T:4207).
+  'export_knowledge',
   'get_access',
   'get_ai_insights',
   'get_attachment_url',
@@ -119,6 +122,7 @@ export const REMOTE_SAFE_TOOLS = Object.freeze([
   'list_epic_comments',
   'list_epics',
   'list_facts',
+  'lint_knowledge',
   'list_feature_flags',
   'list_folders',
   'list_issues',

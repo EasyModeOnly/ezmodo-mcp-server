@@ -334,7 +334,9 @@ describe('manage_document add_image: schema and routes', () => {
     expect(description).toMatch(/real customer data/);
     expect(description).toMatch(/secrets \(keys, tokens, passwords/);
     expect(description).toMatch(/do not blur/);
-    expect(description).toMatch(/Alt text says what the image shows/);
+    // The alt-text rule moved onto the alt parameter itself (T:4221).
+    const { alt } = DOCUMENT_TOOLS.find((t) => t.name === 'manage_document').inputSchema.properties;
+    expect(alt.description).toMatch(/what the image shows and why/);
   });
 
   it('maps to the API routes', () => {

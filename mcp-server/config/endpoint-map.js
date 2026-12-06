@@ -68,6 +68,8 @@ export const ENDPOINT_MAP = {
   'mcpGetTask': { route: 'mcp/v1/tasks/by-id', method: 'GET' },
   'mcpAddTaskContext': { route: 'mcp/v1/tasks/context', method: 'POST' },
   'mcpLinkCommitToTask': { route: 'mcp/v1/tasks/link-commit', method: 'POST' },
+  // Token usage from the agent's session logs (E:363 T:4209), uploaded from the hook's spool.
+  'mcpRecordTokenUsage': { route: 'mcp/v1/tasks/token-usage', method: 'POST' },
   'mcpUnlinkCommitFromTask': { route: 'mcp/v1/tasks/unlink-commit', method: 'POST' },
   'mcpGetTaskCommits': { route: 'mcp/v1/tasks/commits', method: 'GET' },
   // Review queue (E-302 #3444), read-only. Deciding is deliberately not here.
@@ -160,6 +162,8 @@ export const ENDPOINT_MAP = {
   // Documentation
   'mcpGetDocumentation': { route: 'mcp/v1/documents', method: 'GET' },
   'mcpGetDocument': { route: 'mcp/v1/documents/by-id', method: 'GET' },
+  // Pinned docs, summaries only: the knowledge index's key docs (E:363 T:4213)
+  'mcpListPinnedDocuments': { route: 'mcp/v1/documents/pinned', method: 'GET' },
   // A folder's contents: filters, sort, keyset paging (E-343 #3958)
   'mcpListDocumentContents': { route: 'mcp/v1/documents/contents', method: 'GET' },
   'mcpCreateDocument': { route: 'mcp/v1/documents', method: 'POST' },
@@ -286,6 +290,12 @@ export const ENDPOINT_MAP = {
   'mcpUpdateFact': { route: 'mcp/v1/facts', method: 'PUT' },
   'mcpDeleteFact': { route: 'mcp/v1/facts', method: 'DELETE' },
   'mcpSignalFact': { route: 'mcp/v1/facts/signal', method: 'POST' },
+  // Knowledge lint (E:363 T:4206): read-only, deterministic.
+  'mcpLintKnowledge': { route: 'mcp/v1/knowledge-lint', method: 'GET' },
+
+  // A project's knowledge as an OKF bundle (E:363 T:4207). summary=true
+  // leaves the files out (the remote connector).
+  'mcpExportKnowledge': { route: 'mcp/v1/export/okf', method: 'GET' },
 
   // Milestones (version releases and initiatives)
   'mcpCreateMilestone': { route: 'mcp/v1/milestones', method: 'POST' },

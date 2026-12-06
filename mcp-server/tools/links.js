@@ -141,25 +141,19 @@ export const LINK_TOOLS = [
   },
   {
     name: 'resolve_links',
-    description:
-      'Given files you have touched (or are about to), return the entities you should link to: ' +
-      'the features (product capabilities) whose owned code paths cover them, plus how confident ' +
-      'each match is. Read-only; nothing is written.\n\n' +
-      '`features.owned` are capabilities that solely own a path: link them. `features.shared` are ' +
-      'paths several features claim: pick the one your work actually advanced. `unmatchedPaths` ' +
-      'are owned by no feature — a gap in the feature map, fixed with manage_feature action:"paths".\n\n' +
-      'Call it BEFORE creating work to fill in the `links` param, or after a change set to check ' +
-      'you have not missed anything. If it returns a feature you did not expect, that is a signal ' +
-      'your change is broader than you thought — worth reading before you continue.\n\n' +
-      'Paths are repo-relative (e.g. "mobile/lib/features/auth/screens/login_screen.dart").',
+    description: 'Given files you touched (or will), the features whose owned code paths cover them. Read-only. ' +
+      '`features.owned`: link them. `features.shared`: several features claim the path; pick the one ' +
+      'your work advanced. `unmatchedPaths`: owned by no feature (fix with manage_feature ' +
+      'action:"paths"). Call it before creating work to fill `links`, or after a change set to ' +
+      'check. An unexpected feature means the change is broader than you thought.',
     inputSchema: {
       type: 'object',
       properties: {
-        projectId: { type: 'string', description: 'Project ID (required)' },
+        projectId: { type: 'string', description: 'Required' },
         paths: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Repo-relative file paths to resolve (required)',
+          description: 'Repo-relative',
         },
       },
       required: ['projectId', 'paths'],
@@ -167,18 +161,11 @@ export const LINK_TOOLS = [
   },
   {
     name: 'resolve_refs',
-    description:
-      'Resolve references such as T:42, E:335, web/T:12, D:3, F:7, FF:2, web/FF:2, M:4, I:9, PR:2609, ' +
-      'P:2601, DOC:release-runbook, G:5, S:48 (and the older #123 / E-45) to the entities they name: ' +
-      'id, title, status, project and canonical `ref`. Read-only.\n\n' +
-      'Pass `text` to find every reference in a description, comment or commit message (code spans, ' +
-      'fenced code and URLs are skipped), and/or `refs` to resolve specific ones. Bare task, epic, ' +
-      'design, milestone, issue, PR and document refs mean the current project (`projectId`, which ' +
-      'defaults to this checkout\'s project); prefix a project slug for another one (web/T:12). A bare ' +
-      'FF:n is always the workspace-wide flag; a project flag is always slug/FF:n. Features, goals, ' +
-      'sprints and projects are workspace-wide. A reference that does not resolve comes back with ' +
-      '`resolved:false` and a `reason` (not_found, unknown_project, no_project, unsupported), never ' +
-      'dropped. Write references in the canonical PREFIX:number form yourself.',
+    description: 'Resolve references (T:42, web/T:12, E:335, D:3, F:7, FF:2, DOC:slug, P:2601, and older #123 / ' +
+      'E-45) to id, title, status, project and canonical `ref`. Read-only. `text` finds every ref in ' +
+      'a description, comment or commit message (code and URLs skipped); `refs` resolves given ones. ' +
+      'Bare project-scoped refs mean projectId (default this checkout\'s); bare FF:n is the ' +
+      'workspace flag. Unresolved ones come back with resolved:false and a reason.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -186,11 +173,11 @@ export const LINK_TOOLS = [
         refs: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Individual references to resolve, e.g. ["T:42", "web/FF:2"] (max 200)',
+          description: 'e.g. ["T:42", "web/FF:2"], max 200',
         },
         projectId: {
           type: 'string',
-          description: 'The current project, for bare project-scoped refs. Defaults to the checkout\'s project.',
+          description: 'For bare project-scoped refs; default this checkout\'s',
         },
         organizationId: {
           type: 'string',

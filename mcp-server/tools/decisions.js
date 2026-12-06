@@ -24,25 +24,15 @@ import { LINKS_ARRAY_SCHEMA } from './link-params.js';
 export const DECISION_TOOLS = [
   {
     name: 'manage_decision',
-    description: 'Create, update, or delete a Decision (a durable ADR-style record: title, context, ' +
-      'options, decision, consequences, status), link/unlink it to existing artifacts, mark it ' +
-      'superseded by another decision, or promote a task\'s decision-type knowledge item into a ' +
-      'durable Decision. Decisions are org-level and LINK to features/epics/tasks/milestones/etc., ' +
-      'they do not contain them.\n\n' +
-      'DECISIONS TO MAKE (open choices on an epic that several people weigh in on): create with ' +
-      'epicId + question + choices + recommendation + requestedFrom (the people whose view is ' +
-      'wanted; they are notified). Write the question, options and recommendation in plain ' +
-      'language a non-developer can answer. Then "add_input" records a pick (choiceId + a ' +
-      'one-line reason; your pick counts for the person whose key you use, and replaces their ' +
-      'earlier one). "decide" is for the epic\'s owner or an editor only: pass choiceId, ' +
-      'optionally decision (the answer in plain words) and rejectedReasons {choiceId: why}. ' +
-      '"hold_task" makes a task wait until the decision is made (it is blocked, and released on ' +
-      'decide); "release_task" undoes that. Do not decide on someone\'s behalf unless they asked ' +
-      'you to — add a pick instead.\n\n' +
-      'A DECISION ON A TASK (E-333): when a choice holds up the task you are on, create with taskId ' +
-      'instead of epicId (plus question, choices, recommendation; blocking:true to hold the task ' +
-      'until it is decided). It goes to the Inbox of requestedFrom, which defaults to the person you ' +
-      'work for; answering it decides it. Read the outcome with list_questions or get_decision.',
+    description: 'Decisions: durable ADR-style records, org-level, that LINK to work rather than contain it. ' +
+      'Also link/unlink, supersede, and promote a task\'s decision knowledge.\n\nA DECISION TO MAKE ' +
+      'on an epic: create with epicId, question, choices, recommendation and requestedFrom ' +
+      '(notified), in plain words a non-developer can answer. "add_input" records a pick (choiceId + ' +
+      'one-line reason). Only the epic\'s owner or an editor may "decide"; never decide for someone ' +
+      'unless asked, add a pick instead. "hold_task" blocks a task until decided; "release_task" ' +
+      'undoes it.\n\nA DECISION ON A TASK: when a choice holds up your task, create with taskId ' +
+      'instead (blocking:true holds it). It goes to requestedFrom\'s Inbox (default the person you ' +
+      'work for); read the outcome with list_questions or get_decision.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -50,27 +40,22 @@ export const DECISION_TOOLS = [
           type: 'string',
           enum: ['create', 'update', 'delete', 'link', 'unlink', 'supersede', 'promote_from_knowledge',
             'add_input', 'decide', 'hold_task', 'release_task'],
-          description: 'Action to perform. "supersede" marks a decision as superseded by another ' +
-            '(pass decisionId + supersededById). "promote_from_knowledge" elevates a task\'s ' +
-            'decision-type knowledge item into a durable Decision (pass organizationId + taskId + ' +
-            'knowledgeId, optionally title + linkToType/linkToId to link it on creation). ' +
-            '"add_input" (decisionId + choiceId + reason), "decide" (decisionId + choiceId), ' +
-            '"hold_task" / "release_task" (decisionId + taskId) are for decisions to make on an epic.',
+          description: '"supersede" (decisionId, supersededById). "promote_from_knowledge" (organizationId, taskId, ' +
+            'knowledgeId; title and linkToType/linkToId optional). add_input, decide, hold_task and ' +
+            'release_task are for decisions to make.',
         },
         // --- Decisions to make (E-259) ---
         epicId: {
           type: 'string',
-          description: 'Ask this decision on an epic (create). Its owner or an editor decides it; the ' +
-            'decision is scoped to the epic\'s project and linked to it.',
+          description: 'create: ask it on this epic; its owner or an editor decides',
         },
         question: {
           type: 'string',
-          description: 'The plain question to answer, e.g. "Who should review changes to the plan?" ' +
-            '(create, update)',
+          description: 'The question in plain words (create, update)',
         },
         recommendation: {
           type: 'string',
-          description: 'The recommended answer and why, in a sentence or two (create, update)',
+          description: 'The recommended answer and why (create, update)',
         },
         choices: {
           type: 'array',
@@ -84,115 +69,105 @@ export const DECISION_TOOLS = [
               },
             ],
           },
-          description: 'The options to pick from. On create, a list of plain labels. On update, the ' +
-            'full list as {id, label}: keep an option\'s id to keep the picks made for it; leave id ' +
-            'off to add one; omit an option to remove it (create, update)',
+          description: 'Create: plain labels. Update: the full list as {id, label}; keep an id to keep its picks, ' +
+            'omit id to add, leave an option out to remove it',
         },
         requestedFrom: {
           type: 'array',
           items: { type: 'string' },
-          description: 'User ids of the people whose view is wanted. They are notified (on update, ' +
-            'only the newly added ones) (create, update)',
+          description: 'User ids whose view is wanted; notified (on update, only new ones)',
         },
         choiceId: {
           type: 'string',
-          description: 'An option id from the decision\'s choices, e.g. "c2" (add_input: your pick, ' +
-            'omit for "none of these" and say why in reason; decide: the chosen option)',
+          description: 'An option id, e.g. "c2". add_input: your pick (omit for "none of these" and say why); ' +
+            'decide: the chosen one',
         },
         reason: {
           type: 'string',
-          description: 'One line on why you picked it (add_input)',
+          description: 'add_input: why, in one line',
         },
         rejectedReasons: {
           type: 'object',
           additionalProperties: { type: 'string' },
-          description: 'Why each option was turned down, as {choiceId: reason} (decide)',
+          description: 'decide: {choiceId: why it was turned down}',
         },
         // --- Identifiers ---
         organizationId: {
           type: 'string',
-          description: 'Organization ID (required for create and promote_from_knowledge)',
+          description: 'Required for create and promote_from_knowledge',
         },
         decisionId: {
           type: 'string',
-          description: 'Decision ID (required for update, delete, link, unlink, supersede)',
+          description: 'Required except for create and promote_from_knowledge',
         },
         supersededById: {
           type: 'string',
-          description: 'ID of the decision that supersedes this one (required for supersede)',
+          description: 'supersede: the decision replacing this one',
         },
         // --- Create / update fields ---
         title: {
           type: 'string',
-          description: 'Decision title (required for create), e.g. "Use PostgreSQL over Firestore". ' +
-            'Optional for promote_from_knowledge (defaults from the knowledge item).',
+          description: 'Required for create, e.g. "Use PostgreSQL over Firestore"',
         },
         context: {
           type: 'string',
-          description: 'The situation / forces that motivated the decision, supports markdown ' +
-            '(create, update)',
+          description: 'Markdown: what forced the decision',
         },
         options: {
           type: 'string',
-          description: 'The options considered, supports markdown (create, update)',
+          description: 'Markdown',
         },
         decision: {
           type: 'string',
-          description: 'The decision that was made, supports markdown (create, update)',
+          description: 'Markdown',
         },
         consequences: {
           type: 'string',
-          description: 'The resulting consequences / trade-offs, supports markdown (create, update)',
+          description: 'Markdown: the trade-offs',
         },
         status: {
           type: 'string',
           enum: ['proposed', 'accepted', 'rejected', 'superseded', 'deprecated'],
-          description: 'Decision lifecycle status (default: "proposed") (create, update). For decide: ' +
-            '"accepted" (default) or "rejected" (none of the options). A decision to make on an epic ' +
-            'cannot change status through update; use decide.',
+          description: 'Default "proposed". decide: "accepted" (default) or "rejected" (none of the options). A ' +
+            'decision to make changes status only through decide.',
         },
         projectId: {
           type: 'string',
-          description: 'Scope the decision to a project. Omit/empty = cross-project / org-wide ' +
-            '(create, update)',
+          description: 'Omit for org-wide',
         },
         // --- link / unlink fields ---
         targetType: {
           type: 'string',
           enum: LINKABLE_TYPES,
-          description: 'Type of artifact to link/unlink (required for link, unlink)',
+          description: 'link, unlink',
         },
         targetId: {
           type: 'string',
-          description: 'ID of the artifact to link/unlink (required for link, unlink)',
+          description: 'link, unlink',
         },
         links: LINKS_ARRAY_SCHEMA,
         // --- promote_from_knowledge fields ---
         taskId: {
           type: 'string',
-          description: 'Task whose knowledge item to promote (required for promote_from_knowledge), ' +
-            'the task to hold back / release (hold_task, release_task), or the task to ask a ' +
-            'decision on (create; instead of epicId)',
+          description: 'promote_from_knowledge: the task holding it; hold_task/release_task: the task; create: ' +
+            'ask on this task instead of an epic',
         },
         blocking: {
           type: 'boolean',
-          description: 'With taskId on create: hold the task blocked until the decision is made',
+          description: 'With taskId on create: hold the task blocked until decided',
         },
         knowledgeId: {
           type: 'string',
-          description: 'ID of the decision-type knowledge item to promote ' +
-            '(required for promote_from_knowledge)',
+          description: 'promote_from_knowledge: the decision-type item',
         },
         linkToType: {
           type: 'string',
           enum: LINKABLE_TYPES,
-          description: 'Optionally link the new decision to this artifact type on creation ' +
-            '(create, promote_from_knowledge)',
+          description: 'Link the new decision to this type (create, promote_from_knowledge)',
         },
         linkToId: {
           type: 'string',
-          description: 'ID of the artifact to link the new decision to on creation ' +
-            '(create, promote_from_knowledge; requires linkToType)',
+          description: 'With linkToType',
         },
       },
       required: ['action'],
@@ -200,40 +175,35 @@ export const DECISION_TOOLS = [
   },
   {
     name: 'get_decision',
-    description: 'Retrieve a single Decision, list an organization\'s decisions, or list the decisions ' +
-      'linked to a given entity (e.g. all decisions on a feature). Provide decisionId for a single ' +
-      'lookup; provide linkedType + linkedId to list decisions linked to that entity; provide ' +
-      'epicId to list the decisions to make on an epic (open ones first, each with everyone\'s ' +
-      'picks and the tasks it holds back; add status "proposed" for only the open ones); ' +
-      'otherwise provide organizationId to list.',
+    description: 'One Decision (decisionId), or a list: linked to an entity (linkedType + linkedId), to make on an ' +
+      'epic (epicId; open first, with picks and held tasks), or the organization\'s (organizationId).',
     inputSchema: {
       type: 'object',
       properties: {
         decisionId: {
           type: 'string',
-          description: 'Decision ID for a single lookup',
+          description: 'Single lookup',
         },
         organizationId: {
           type: 'string',
-          description: 'Organization ID (required for list, unless using linkedType + linkedId or epicId)',
+          description: 'For the organization list',
         },
         epicId: {
           type: 'string',
-          description: 'List the decisions to make on this epic, with picks and held tasks',
+          description: 'The decisions to make on this epic',
         },
         linkedType: {
           type: 'string',
           enum: LINKABLE_TYPES,
-          description: 'List decisions linked to this entity type (requires linkedId), ' +
-            'e.g. all decisions on a feature',
+          description: 'With linkedId: decisions linked to this entity',
         },
         linkedId: {
           type: 'string',
-          description: 'ID of the entity to list linked decisions for (requires linkedType)',
+          description: 'With linkedType',
         },
         includeLinks: {
           type: 'boolean',
-          description: 'If true (single lookup), also return the decision\'s linked artifacts',
+          description: 'Single lookup: add linked artifacts',
         },
         // --- List filters ---
         projectId: {

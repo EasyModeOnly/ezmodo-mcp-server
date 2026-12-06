@@ -7,6 +7,5 @@
  * canonical form only, since descriptions are paid for on every call.
  */
 export const REF_HINT =
-  'Cite other work by ref, as plain text (a ref in backticks is not one): T:123 task, E:45 epic, ' +
-  'D:12 design, DEC:4 decision, web/T:42 in another project. Never write #123 or E-123. ' +
-  'Refs in descriptions become links.';
+  'Cite work by ref in plain text, not backticks: T:123 task, E:45 epic, D:12 design, DEC:4 decision, ' +
+  'web/T:42 other project; never #123 or E-123. Refs in text become links.';

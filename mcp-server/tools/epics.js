@@ -17,6 +17,24 @@ import { TASK_ITEM_PROPERTIES } from './task-item-schema.js';
 import { MOVE_OUT_DEFERRED_DESCRIPTION, MOVE_OUT_DEFERRED_PROPERTIES } from './move-out-deferred-params.js';
 import { REF_HINT } from './ref-hint.js';
 
+// addLinks/removeLinks and the deprecated related-item params repeat shapes
+// whose prose `links` already carries. These copies keep the structure (enums
+// by reference) and drop the duplicated descriptions: tools/list is paid for
+// by every client on every session (T:4208).
+const withoutPropertyDescriptions = (schema) => ({
+  ...schema,
+  properties: Object.fromEntries(Object.entries(schema.properties).map(([key, prop]) => {
+    const brief = { ...prop };
+    delete brief.description;
+    return [key, brief];
+  })),
+});
+const LINK_ITEM_BRIEF = withoutPropertyDescriptions(LINKS_ARRAY_SCHEMA.items);
+const RELATED_ITEM_BRIEF = withoutPropertyDescriptions(RELATED_ITEM_SCHEMA);
+// The nested `tasks` items take manage_task's create fields, and manage_task
+// (always listed) already explains them, so the copy here goes without prose.
+const TASK_ITEM_BRIEF = withoutPropertyDescriptions({ properties: TASK_ITEM_PROPERTIES }).properties;
+
 // A link staged on a plan or planned task before it exists (#2199, #2752).
 // Mirrors the desktop LinkDraft shape so a plan an AI saves back keeps the
 // links the desktop staged.
@@ -42,18 +60,9 @@ const PLAN_LINKS_SCHEMA = {
 export const EPIC_TOOLS = [
   {
     name: 'manage_epic',
-    description: 'Create or update an epic within a project. Epics belong to projects (required). ' +
-      'IMPORTANT when creating: Call get_context first for each area the epic covers to discover relevant ' +
-      'files and integration points. Include in the description which layers/services are affected and ' +
-      'reference specific file paths. Create child tasks that each reference specific files from context queries. ' +
-      'Tags: pass the tag IDs you want as tagIds; the response lists keyword-matched tags you did not pass as ' +
-      'suggestedTags, which are NOT applied — add any that fit with an update. ' +
-      'To align an epic to an organization goal, link it to a milestone that is linked to that goal ' +
-      '(set milestoneId) — epics have no direct goal field. ' +
-      'BREAKING DOWN A FEATURE: pass the child tasks in the `tasks` array on create and the epic and its ' +
-      'whole breakdown are created in ONE request — do not follow a create with a separate create_tasks call. ' +
-      'Besides the saved request, it removes the gap between the two: a failure part-way can no longer ' +
-      'leave an epic with no tasks that you then have to reconcile. ' + REF_HINT,
+    description: 'Create or update an epic. Creating: get_context for each area it covers; name layers and ' +
+      'file paths; send the breakdown in `tasks` (one request, not create then create_tasks). ' +
+      '`suggestedTags` are not applied. Goals align through a milestone (milestoneId). ' + REF_HINT,
     inputSchema: {
       type: 'object',
       properties: {
@@ -63,126 +72,91 @@ export const EPIC_TOOLS = [
             'create', 'update', 'generate_how_it_works', 'apply_how_it_works', 'how_it_works_context', 'add_editor', 'remove_editor', 'release',
             'move_out_deferred',
           ],
-          description: 'Action to perform. "release" (epicId, version) ships one epic on its own: it ' +
-            'creates a version milestone, adds the epic to it and, unless newCandidate is false, its first ' +
-            'candidate (<version>-rc.1) — in one call, instead of manage_milestone + link + manage_release. ' +
-            'Omit version to take the suggestion (the patch after the highest shipped version, else 0.1.0). ' +
-            'If the epic is already in a milestone that has not shipped, it is refused with that milestone ' +
-            '(existingMilestone): the next build is a new candidate there (manage_release), not a second ' +
-            'milestone. A regression after ship belongs in a new milestone. ' +
-            '"add_editor" / "remove_editor" (epicId + editorUserId) choose who ' +
-            'else may change the epic\'s plan, decide its questions and answer suggested changes (E-259). ' +
-            'Only the owner, the creator or an org admin may choose; an editor may remove themselves. ' +
-            'get_epic lists the current editors. ' +
-            '"generate_how_it_works" (re)generates the epic\'s grounded, ' +
-            'source-attributed "how it works" living description from its reality — its tasks\' status ' +
-            'rollup, their captured decisions and their linked commits (requires epicId; AI-quota gated). ' +
-            'An epic is where intent and reality drift furthest apart: intent is a charter written once, ' +
-            'reality is months of accumulated work. "how_it_works_context" returns the intent and the exact source refs you may cite ' +
-            '(no model call). Prefer writing the summary yourself: read how_it_works_context, then ' +
-            '"apply_how_it_works" (BYO-AI) persists a summary YOU ' +
-            'authored: pass markdown + sources; the server validates your cited sources against the real ' +
-            'grounded context (dropping fabricated ones) before saving — no server model call. ' +
+          description: '"release" (version?) ships this epic alone as a version milestone plus first ' +
+            'candidate; refused (existingMilestone) if it is in an unshipped milestone: use manage_release. ' +
+            '"add_editor"/"remove_editor": who else may change the plan and decide its questions. ' +
+            '"how_it_works_context" then "apply_how_it_works" saves YOUR summary; prefer it to ' +
+            '"generate_how_it_works" (server AI quota). ' +
             MOVE_OUT_DEFERRED_DESCRIPTION.replace('in scope', 'in the epic'),
         },
-        // --- Identifiers ---
         epicId: {
           type: 'string',
-          description: 'Epic ID (required for update, generate_how_it_works, apply_how_it_works, how_it_works_context, ' +
-            'add_editor, remove_editor, release, move_out_deferred)',
+          description: 'Required except for create',
         },
-        // --- release ---
         version: {
           type: 'string',
-          description: 'release: the milestone\'s version, e.g. "1.4.0". Omit to take the suggested next version.',
+          description: 'release: e.g. "1.4.0"',
         },
         name: {
           type: 'string',
-          description: 'release: the milestone\'s name (default: the version)',
+          description: 'release: milestone name (default the version)',
         },
         parentMilestoneId: {
           type: 'string',
-          description: 'release: nest the new milestone under this one (grouping only; depth and cycles are checked)',
+          description: 'release: nest the milestone under this one',
         },
         newCandidate: {
           type: 'boolean',
-          description: 'release: also create the first candidate (default true)',
+          description: 'release: default true',
         },
         kind: {
           type: 'string',
           enum: ['alpha', 'beta', 'rc', 'ga'],
-          description: 'release: the first candidate\'s kind (default rc → <version>-rc.1; ga → <version>)',
+          description: 'release: first candidate\'s kind (default rc)',
         },
         editorUserId: {
           type: 'string',
-          description: 'add_editor / remove_editor: the user to add or remove (must be in the organization)',
+          description: 'add_editor, remove_editor',
         },
         markdown: {
           type: 'string',
-          description: 'Rendered markdown body for apply_how_it_works (the how-it-works YOU authored).',
+          description: 'apply_how_it_works: the body you wrote',
         },
         sources: {
           type: 'object',
-          description: 'Structured backing for apply_how_it_works: { claims: [{ text, sources: [ref...], ' +
-            'confidence }], divergences: [{ intent, reality, severity }] }. Cite real source refs from the ' +
-            'epic\'s grounded context ("task:<id>", "commit:<sha>", "epic:<id>"); the server drops ' +
-            'fabricated ones.',
+          description: 'apply_how_it_works: {claims:[{text, sources, confidence}], divergences}; sources like ' +
+            '"task:<id>", "commit:<sha>"',
         },
         projectId: {
           type: 'string',
-          description: 'Project ID (required for create)',
+          description: 'Required for create',
         },
-        // --- Shared fields ---
         title: {
           type: 'string',
-          description: 'Epic title (required for create)',
+          description: 'Required for create',
         },
         description: {
           type: 'string',
-          description: 'Epic description (supports markdown). Use real newlines, not literal \\n. ' +
-            'Writing this stays plain text; it does not create a backing document.',
+          description: 'Markdown; real newlines, not literal \\n',
         },
         status: {
           type: 'string',
           enum: ['backlog', 'ready', 'active', 'completed', 'cancelled', 'archived'],
-          description: 'Epic status. CREATE accepts only "backlog" (default) or "ready": an epic starts ' +
-            'in planning and scope creep is counted from when it becomes active, so create it, add its ' +
-            'tasks, then set it "active" with action "update". The one exception is a create that passes ' +
-            '`tasks`: "active" is allowed there, and the epic is activated after its tasks exist. Any ' +
-            'other status on create is rejected (400). UPDATE accepts every status in the list.',
+          description: 'Create takes "backlog" (default), "ready", or "active" with `tasks`: creep counts ' +
+            'from activation, so create, add tasks, then activate.',
         },
         milestoneId: {
           type: 'string',
-          description: 'Link to project milestone (set to empty string to remove on update). ' +
-            'This is also how an epic aligns to an organization goal: link the epic to a ' +
-            'milestone that is linked to the goal — there is no direct goal field on an epic.',
+          description: '"" removes it on update',
         },
         featureId: {
           type: 'string',
-          description: 'Tie this epic to a durable Feature it advances (E-210). When the project ' +
-            'has feature-link governance enabled, this is REQUIRED on create (and on updating an ' +
-            'unlinked epic): the epic is linked to the feature via a relates_to edge. If a create/update ' +
-            'is rejected with "requires every epic to be linked to a Feature", find an existing ' +
-            'capability or propose a new one with search_features, then pass its id here.',
+          description: 'Required if the project enforces it (search_features)',
         },
         startDate: {
           type: 'string',
-          description: 'Start date (RFC3339 format, e.g., 2026-01-01T00:00:00Z)',
+          description: 'RFC3339',
         },
         endDate: {
           type: 'string',
-          description: 'End/deadline date (RFC3339 format). Enforced — incomplete tasks auto-move to backlog when passed.',
+          description: 'RFC3339; incomplete tasks move to backlog after it',
         },
         estimatedHours: {
           type: 'number',
-          description: 'Epic-level effort estimate in HOURS. Stored as given — the API does not ' +
-            'derive dates from it (the web rail does that client-side, at 8h per work day). Distinct ' +
-            'from the points shown on the epic detail, which are a read-only rollup of the child ' +
-            'tasks\' sprintPoints: this is the epic\'s own input, that is what the tasks add up to.',
+          description: 'The epic\'s own estimate, not its tasks\' rollup',
         },
         owner: {
           type: 'object',
-          description: 'Epic owner (userId and name)',
           properties: {
             userId: { type: 'string' },
             name: { type: 'string' },
@@ -191,63 +165,50 @@ export const EPIC_TOOLS = [
         tagIds: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Tag IDs for categorization (get them from get_current_project_context). ' +
-            'Used by create and update; on update this REPLACES the set.',
+          description: 'From get_current_project_context. On update REPLACES the set.',
         },
         color: {
           type: 'string',
-          description: 'Hex color for visual identification (e.g., "#3B82F6"). Set to empty string to remove on update.',
+          description: 'Hex, e.g. "#3B82F6"; "" removes it on update',
         },
         links: LINKS_ARRAY_SCHEMA,
-        // --- move_out_deferred ---
         ...MOVE_OUT_DEFERRED_PROPERTIES,
-        // --- Create-only: the epic's breakdown, created in the same request ---
         tasks: {
           type: 'array',
-          description: 'Child tasks to create WITH the epic, in the same request (create only, 1-40). ' +
-            'Each item takes the same fields as manage_task action:"create"; only title is required. ' +
-            'projectId and epicId are taken from the epic — do not set them per item. ' +
-            'The response reports the epic separately from a per-item task result: if some tasks fail, ' +
-            'the epic still exists and you retry ONLY the failed items, never the whole call. ' +
-            'For more than 40 tasks, create the epic here with the first 40 and send the rest with create_tasks.',
+          description: 'Create only, 1-40, manage_task create fields; projectId and epicId come from the ' +
+            'epic. Per-item results: if some fail, the epic exists, so retry ONLY those. Over 40: create_tasks.',
           items: {
             type: 'object',
-            properties: { ...TASK_ITEM_PROPERTIES },
+            properties: TASK_ITEM_BRIEF,
             required: ['title'],
           },
         },
         // --- Update-only fields ---
         addLinks: {
           type: 'array',
-          items: LINKS_ARRAY_SCHEMA.items,
-          description: 'Add cross-entity links to an existing epic (update only). ' +
-            'Same shape as `links` on create.',
+          items: LINK_ITEM_BRIEF,
+          description: 'Update only; same shape as `links`',
         },
         removeLinks: {
           type: 'array',
-          items: LINKS_ARRAY_SCHEMA.items,
-          description: 'Remove cross-entity links from an existing epic (update only).',
+          items: LINK_ITEM_BRIEF,
+          description: 'Update only',
         },
         addRelatedItem: {
-          ...RELATED_ITEM_SCHEMA,
-          description: 'DEPRECATED — use addLinks. Add a cross-entity related item ' +
-            'link (update only). Still works; addLinks takes several at once and ' +
-            'supports linkType.',
+          ...RELATED_ITEM_BRIEF,
+          description: 'DEPRECATED: use addLinks',
         },
         removeRelatedItem: {
-          ...RELATED_ITEM_SCHEMA,
-          description: 'DEPRECATED — use removeLinks. Remove a cross-entity related ' +
-            'item link (update only). Still works.',
+          ...RELATED_ITEM_BRIEF,
+          description: 'DEPRECATED: use removeLinks',
         },
         addDependency: {
           type: 'string',
-          description: 'Add a cross-project blocking dependency by epic ID. ' +
-            'Same-org only. Rejected as ErrCircularDependency if it would close a cycle. (update only)',
+          description: 'Update only: blocking epic ID (any project; cycles rejected)',
         },
         removeDependency: {
           type: 'string',
-          description: 'Remove a blocking dependency by target epic ID. ' +
-            'Idempotent — no error if absent. (update only)',
+          description: 'Update only; idempotent',
         },
       },
       required: ['action'],
@@ -255,33 +216,28 @@ export const EPIC_TOOLS = [
   },
   {
     name: 'search_epics',
-    description: 'Search and filter epics by project, status, or text. ' +
-      'Primary filter is by project. If no scope (projectId) is provided, ' +
-      'searches across all projects accessible to the API key. ' +
-      'To find epics aligned to a goal, filter by the goal\'s milestone (milestoneId).',
+    description: 'Filter epics by project, milestone, status or text; without projectId, every project ' +
+      'you can see. A goal\'s epics: filter by its milestone.',
     inputSchema: {
       type: 'object',
       properties: {
         projectId: {
           type: 'string',
-          description: 'Filter by project ID (primary filter)',
         },
         milestoneId: {
           type: 'string',
-          description: 'Filter by milestone ID (release)',
         },
         status: {
           type: 'string',
           enum: ['backlog', 'ready', 'active', 'completed', 'cancelled', 'archived'],
-          description: 'Filter by epic status',
         },
         searchText: {
           type: 'string',
-          description: 'Text to search in epic title or description (case-insensitive)',
+          description: 'In title or description, case-insensitive',
         },
         limit: {
           type: 'number',
-          description: 'Maximum number of results (default: 50, max: 1000)',
+          description: 'Max 1000',
           default: 50,
         },
       },
@@ -302,41 +258,29 @@ export const EPIC_TOOLS = [
   },
   {
     name: 'get_epic',
-    description: 'Retrieve a single epic by ID or epic number with ' +
-      'full details. Provide EITHER epicId OR both epicNumber and projectId. ' +
-      'Optionally include lightweight task information ' +
-      '(id, title, status, priority, assignee). ' +
-      'Responses include `descriptionDocumentId` — the id of the backing rich-description Document ' +
-      'when the description has been promoted to one (E-189), otherwise omitted. ' +
-      'Responses also include `derivedGoalIds` — the organization goal(s) this epic aligns to, ' +
-      'derived via its milestone (epics have no direct goal field). ' +
-      '`editors` lists the people besides the owner who may change its plan (E-259).',
+    description: 'One epic in full, by epicId, ref, or epicNumber + projectId. Includes `derivedGoalIds` ' +
+      '(goals via its milestone) and `editors` (who besides the owner may change its plan).',
     inputSchema: {
       type: 'object',
       properties: {
         epicId: {
           type: 'string',
-          description: 'The document ID of the epic to retrieve',
         },
         epicNumber: {
           type: 'number',
-          description: 'The sequential epic number (e.g., 7 for ' +
-            'epic #7). Must be used with projectId. This is the ' +
-            'human-friendly number displayed in the UI.',
+          description: 'With projectId: the number shown in the UI',
         },
         projectId: {
           type: 'string',
-          description: 'The project ID. Required when using epicNumber instead of epicId.',
         },
         ref: {
           type: 'string',
-          description: 'An epic reference instead of epicId/epicNumber: "E:7", "web/E:7" for another ' +
-            'project, or the older "E-7". A bare ref means projectId, else this checkout\'s project.',
+          description: '"E:7", or "web/E:7" in another project. Bare: projectId\'s, else this checkout\'s.',
         },
         includeTasks: {
           type: 'boolean',
-          description: 'If true, includes lightweight task info (id, title, status, priority, assignee) ' +
-            'for all tasks in this epic. This is the recommended way to get all tasks in an epic.',
+          description: 'Add each task\'s id, title, status, priority and assignee: the way to list an ' +
+            'epic\'s tasks',
         },
       },
     },

@@ -44,6 +44,8 @@ import * as testingHandlers from './testing.js';
 import * as contextManifestHandlers from './context-manifest.js';
 import * as activityHandlers from './activity.js';
 import * as factHandlers from './facts.js';
+import * as knowledgeHandlers from './knowledge.js';
+import * as knowledgeLintHandlers from './knowledge-lint.js';
 import * as agentHandlers from './agents.js';
 import * as recurringTaskHandlers from './recurring-tasks.js';
 import * as workTemplateHandlers from './work-templates.js';
@@ -246,6 +248,10 @@ export const HANDLERS = {
   // Facts
   manage_fact: factHandlers.manageFact,
   list_facts: factHandlers.listFacts,
+  lint_knowledge: knowledgeLintHandlers.lintKnowledge,
+
+  // Knowledge export (E:363 T:4207)
+  export_knowledge: knowledgeHandlers.exportKnowledge,
 
   // Context Manifest
   get_context: contextManifestHandlers.getContext,

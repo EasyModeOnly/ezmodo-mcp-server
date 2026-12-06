@@ -21,6 +21,7 @@ import { getOrganization } from './organizations.js';
 import { getLogger } from '../lib/logger.js';
 import { listTags } from './tags.js';
 import { answeredWhileAway } from './questions.js';
+import { scheduleKnowledgeIndexRefresh } from '../lib/knowledge-index.js';
 import { CONFIG } from '../config/index.js';
 
 /**
@@ -535,6 +536,14 @@ export async function getCurrentProjectContext(args) {
         }
 
         const isMonorepo = !!(config.projects && config.projects.length > 0);
+
+        // The knowledge index the plugin's SessionStart hook shows the next
+        // session (E:363 T:4204). Not awaited, throttled, stdio only.
+        scheduleKnowledgeIndexRefresh({
+          projectId: activeProject.id,
+          organizationId: config.organizationId,
+          cwd: currentDir,
+        });
 
         // Cached path: if config data is fresh, skip API calls
         if (isCacheFresh(config.lastUpdatedAt)) {

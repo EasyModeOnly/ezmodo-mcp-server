@@ -32,9 +32,9 @@ import { LINKABLE_TYPES } from './linkable-types.js';
 const COLUMN_SCHEMA = {
   type: 'object',
   properties: {
-    key: { type: 'string', description: 'Attribute key present on items, e.g. "trigger"' },
-    label: { type: 'string', description: 'Human column header (optional)' },
-    type: { type: 'string', description: 'Value type hint: "string" | "number" | "bool" | "code" (optional)' },
+    key: { type: 'string', description: 'Attribute key on items, e.g. "trigger"' },
+    label: { type: 'string', description: 'Column header' },
+    type: { type: 'string', description: '"string" | "number" | "bool" | "code"' },
   },
   required: ['key'],
 };
@@ -43,18 +43,18 @@ const COLUMN_SCHEMA = {
 const ITEM_SCHEMA = {
   type: 'object',
   properties: {
-    key: { type: 'string', description: 'Stable identity of the item — used for diffing across versions' },
-    group: { type: 'string', description: 'Optional section, e.g. "Product types" (optional)' },
-    label: { type: 'string', description: 'Human label (optional)' },
+    key: { type: 'string', description: 'Stable identity, used to diff versions' },
+    group: { type: 'string', description: 'Section, e.g. "Product types"' },
+    label: { type: 'string' },
     attributes: {
       type: 'object',
-      description: 'Kind-specific fields keyed by a column key, e.g. { "trigger": "assignment", "channel": "push" }',
+      description: 'Fields keyed by column key, e.g. { "trigger": "assignment" }',
       additionalProperties: true,
     },
     sources: {
       type: 'array',
       items: { type: 'string' },
-      description: 'Code references this item was derived from, e.g. ["api/internal/model/notification.go:36"] (optional)',
+      description: 'Code it was derived from, e.g. ["api/internal/model/notification.go:36"]',
     },
   },
   required: ['key'],
@@ -63,53 +63,41 @@ const ITEM_SCHEMA = {
 // Reusable JSON-schema fragment for a snapshot's source (what produced it).
 const SOURCE_SCHEMA = {
   type: 'object',
-  description: 'What produced this snapshot — how the version links back to the codebase.',
+  description: 'What produced this snapshot, in the codebase.',
   properties: {
     sourcePaths: {
       type: 'array',
       items: { type: 'string' },
       description: 'Source file paths, e.g. ["api/internal/model/notification.go"]',
     },
-    commitSha: { type: 'string', description: 'Commit sha the change landed in' },
-    note: { type: 'string', description: 'Short human note about the change' },
+    commitSha: { type: 'string' },
+    note: { type: 'string', description: 'Short note about the change' },
   },
 };
 
 export const CATALOG_TOOLS = [
   {
     name: 'manage_catalog',
-    description: 'Create, update, or delete a project\'s Catalog, link/unlink it to other artifacts, ' +
-      'or push a new versioned snapshot of its contents. A Catalog is a generalized, code-derived ' +
-      'catalog (kind = notifications | analytics_events | db_schema | screens | custom); its versions are ' +
-      'immutable { columns, items } snapshots.\n\n' +
-      'SCREENS (E-258): each project has one kind:"screens" catalog, its UI inventory (screens and pages, ' +
-      'keyed by source path). Do not snapshot it by hand: action:"discover_screens" (projectId) lists what ' +
-      'the Context Manifest shows that the catalog lacks, and action:"import_screens" (projectId, screens, ' +
-      'optional featureId) adds them and links each to the feature. action:"sync_screens" (projectId) ' +
-      'reconciles the catalog with the manifest and re-derives the screen flow map (navigates_to edges ' +
-      'between screens); it cannot remove a hand-added screen or a human-confirmed edge.\n\n' +
-      'CAPTURE-AT-BUILD (important): whenever you change the catalog\'s source of truth in code, call ' +
-      'action:"snapshot" and put the source path/commit in `source`. The server is checksum-gated — ' +
-      're-snapshotting unchanged content creates no new version and is a cheap no-op — so it is safe ' +
-      'to snapshot after every change. This keeps the catalog current as a side effect of building.\n\n' +
-      'PREFER mode:"patch" (important for cost): send ONLY what changed, as `upsertItems` (entries to ' +
-      'add or replace, matched by key) and `removeKeys` (entries to delete). The server merges them ' +
-      'onto the current version. Writing out a full snapshot means emitting every entry as output ' +
-      'tokens — on a large catalog (a db_schema with 90+ tables) that is tens of minutes of generation ' +
-      'to change one entry. Read the current entries first with get_catalog (or list_catalog_items) to ' +
-      'see which keys exist, then patch just those. Use mode:"replace" with a full `snapshot` only for ' +
-      'the catalog\'s FIRST snapshot or a genuine full re-derivation.\n\n' +
-      'NOTE for db_schema catalogs: if you have shell access, a live database and the ezmodo repo, ' +
-      '`go run ./cmd/dbschema-snapshot -upload -catalog-id <id>` from api/ introspects and uploads the ' +
-      'whole schema without passing it through the model at all — cheaper still than a patch.\n\n' +
-      'LINK, DON\'T CONTAIN: use action:"link"/"unlink" to relate a catalog to a feature, feature_flag, ' +
-      'epic, task, document, milestone, goal or project (e.g. link the notification catalog ' +
-      'to its Notifications feature and the ezmodo doc that describes it).\n\n' +
-      'ITEM-LEVEL LINKS (E-218): pass `itemKey` on action:"link"/"unlink" to attach the link to a SINGLE ' +
-      'catalog entry instead of the whole catalog — this is how a task/epic that builds one entry records ' +
-      'that relationship. With an itemKey, provide EITHER targetType+targetId (internal work link) OR ' +
-      'url[+label] (an external URL, when the entry is handled in another system). Read entries and their ' +
-      'links back with list_catalog_items.',
+    description: 'Create, update or delete a project\'s Catalog, link it to other artifacts, or push a ' +
+      'new snapshot. A Catalog is a code-derived list (kind notifications | analytics_events | db_schema ' +
+      '| screens | custom) whose versions are immutable { columns, items } snapshots.\n\n' +
+      'SCREENS: each project has one kind:"screens" catalog, its UI inventory keyed by source path. Do ' +
+      'not snapshot it by hand: "discover_screens" lists what the Context Manifest has that the catalog ' +
+      'lacks, "import_screens" adds them (linking each to featureId), and "sync_screens" reconciles the ' +
+      'catalog with the manifest and re-derives navigates_to edges, never removing a hand-added screen ' +
+      'or a human-confirmed edge.\n\n' +
+      'CAPTURE-AT-BUILD: when you change a catalog\'s source of truth in code, call "snapshot" with the ' +
+      'path/commit in `source`. Unchanged content creates no version (checksum-gated), so snapshot after ' +
+      'every change.\n\n' +
+      'PREFER mode:"patch": send only `upsertItems` and `removeKeys`, which the server merges onto the ' +
+      'current version. A full snapshot means writing out every entry, tens of minutes on a 90-table ' +
+      'db_schema. Read the keys first with get_catalog or list_catalog_items. Use mode:"replace" only ' +
+      'for the first snapshot or a full re-derivation. For db_schema with shell and database access, ' +
+      '`go run ./cmd/dbschema-snapshot -upload -catalog-id <id>` (in api/ of the ezmodo repo) uploads ' +
+      'the schema without the model.\n\n' +
+      'LINKS: "link"/"unlink" relate the catalog to a feature, flag, epic, task, document, milestone, ' +
+      'goal or project. Add `itemKey` to link ONE entry instead, to targetType+targetId or to an external ' +
+      'url[+label]; list_catalog_items reads entries with their links.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -117,9 +105,7 @@ export const CATALOG_TOOLS = [
           type: 'string',
           enum: ['create', 'update', 'delete', 'link', 'unlink', 'snapshot', 'discover_screens', 'import_screens',
             'sync_screens'],
-          description: 'Action to perform. "snapshot" pushes a new version (checksum-gated) — send a ' +
-            'delta with mode:"patch" unless this is the catalog\'s first snapshot. "link"/"unlink" ' +
-            'manage relates_to edges to other artifacts.',
+          description: '"snapshot" pushes a new version; patch unless it is the first.',
         },
         // --- Identifiers ---
         organizationId: {
@@ -128,25 +114,24 @@ export const CATALOG_TOOLS = [
         },
         projectId: {
           type: 'string',
-          description: 'The project the catalog belongs to (create, update). On create, omitted = this ' +
-            'checkout\'s project, else the workspace\'s shared library; with neither the create is ' +
-            'refused. Catalogs every project uses go in the shared library.',
+          description: 'Owning project (create, update; discover/import/sync_screens). Omitted on create: ' +
+            'this checkout\'s project, else the shared library (catalogs every project uses), else refused.',
         },
         catalogId: {
           type: 'string',
-          description: 'Catalog ID (required for update, delete, link, unlink, snapshot)',
+          description: 'Required for update, delete, link, unlink, snapshot',
         },
         // --- Screens (E-258) ---
         screens: {
           type: 'array',
-          description: 'Screens to add for import_screens, usually taken from discover_screens.',
+          description: 'import_screens: usually from discover_screens',
           items: {
             type: 'object',
             properties: {
-              name: { type: 'string', description: 'Display name, e.g. "CookSessionDetailScreen"' },
-              sourcePath: { type: 'string', description: 'Repo-relative file; becomes the item key' },
+              name: { type: 'string' },
+              sourcePath: { type: 'string', description: 'Repo-relative file; the item key' },
               kind: { type: 'string', enum: ['screen', 'page'], description: 'Default "screen"' },
-              route: { type: 'string', description: 'Route, for web pages' },
+              route: { type: 'string', description: 'Web pages' },
               framework: { type: 'string', description: 'e.g. "nextjs", "flutter"' },
             },
             required: ['name', 'sourcePath'],
@@ -154,83 +139,74 @@ export const CATALOG_TOOLS = [
         },
         featureId: {
           type: 'string',
-          description: 'Feature to link every imported screen to (import_screens)',
+          description: 'import_screens: feature to link each screen to',
         },
         // --- Create / update fields ---
         kind: {
           type: 'string',
           enum: ['db_schema', 'notifications', 'analytics_events', 'screens', 'custom'],
-          description: 'What the catalog catalogs (default "custom") (create, update)',
+          description: 'Default "custom"',
         },
         name: {
           type: 'string',
-          description: 'Catalog name, e.g. "Notifications" (required for create) (create, update)',
+          description: 'Required for create, e.g. "Notifications"',
         },
         slug: {
           type: 'string',
-          description: 'URL-friendly slug (derived from name when omitted) (create, update)',
+          description: 'Derived from name when omitted',
         },
         description: {
           type: 'string',
-          description: 'What this catalog is, supports markdown (create, update)',
+          description: 'Markdown',
         },
         parentCatalogId: {
           type: 'string',
-          description: 'Parent catalog ID to nest under (optional) (create, update)',
+          description: 'Catalog to nest under',
         },
         status: {
           type: 'string',
           enum: ['draft', 'active', 'deprecated'],
-          description: 'Lifecycle status (default "draft") (create, update)',
+          description: 'Default "draft"',
         },
         // --- Link / unlink fields ---
         targetType: {
           type: 'string',
           enum: LINKABLE_TYPES,
-          description: 'Artifact type to link/unlink (link, unlink)',
         },
         targetId: {
           type: 'string',
-          description: 'ID of the artifact to link/unlink (link, unlink)',
         },
         itemKey: {
           type: 'string',
-          description: 'Attach the link to a SINGLE catalog entry with this stable key instead of the ' +
-            'whole catalog (E-218). With itemKey, use targetType+targetId for an internal work link OR ' +
-            'url[+label] for an external URL. (link, unlink)',
+          description: 'Link one entry (by key) instead of the whole catalog: to targetType+targetId or to url',
         },
         url: {
           type: 'string',
-          description: 'External URL to link the entry to (an http(s) link in another system, e.g. a Stripe ' +
-            'dashboard). Requires itemKey. Present url ⇒ external-link path instead of a work link. (link, unlink)',
+          description: 'External http(s) URL for the entry, e.g. a Stripe dashboard. Requires itemKey.',
         },
         label: {
           type: 'string',
-          description: 'Optional human label for the external url link (link with itemKey + url)',
+          description: 'Label for url',
         },
         // --- Snapshot fields ---
         mode: {
           type: 'string',
           enum: ['replace', 'patch'],
-          description: 'How to apply the snapshot payload (default "replace"). Use "patch" for ' +
-            'incremental changes — send only upsertItems/removeKeys and the server merges them onto ' +
-            'the current version. Use "replace" only for the FIRST snapshot of a catalog, or when ' +
-            'you genuinely re-derived every item (e.g. a full introspection run). (snapshot)',
+          description: 'Default "replace"; use "patch" for any incremental change',
         },
         snapshot: {
           type: 'object',
-          description: 'The full current contents of the catalog. Required in "replace" mode. In ' +
-            '"patch" mode omit it, or send only `columns`/`meta` to update those — items sent here ' +
-            'are ignored in patch mode (use upsertItems).',
+          description: 'Full contents, for "replace". In "patch" send only columns/meta here, if any: ' +
+            'items here are ignored (use upsertItems).',
           properties: {
             columns: {
               type: 'array',
-              description: 'Self-describing column definitions for the item attributes.',
+              description: 'Column definitions for item attributes',
               items: COLUMN_SCHEMA,
             },
             items: {
               type: 'array',
-              description: 'Every entry in the catalog.',
+              description: 'Every entry',
               items: ITEM_SCHEMA,
             },
           },
@@ -238,15 +214,13 @@ export const CATALOG_TOOLS = [
         },
         upsertItems: {
           type: 'array',
-          description: 'Patch mode only: entries to add or replace, matched by `key`. An entry whose ' +
-            'key already exists is replaced WHOLESALE (send its complete attributes, not a partial); ' +
-            'one whose key is new is appended. Entries you do not list are left untouched.',
+          description: 'Patch: entries to add or replace by key. A replaced entry is replaced WHOLE, so ' +
+            'send all its attributes; unlisted entries are untouched.',
           items: ITEM_SCHEMA,
         },
         removeKeys: {
           type: 'array',
-          description: 'Patch mode only: item keys to delete from the catalog. Removing a key that is ' +
-            'not present is a safe no-op. A key may not appear in both upsertItems and removeKeys.',
+          description: 'Patch: keys to delete (absent keys are a no-op). Not also in upsertItems.',
           items: { type: 'string' },
         },
         source: SOURCE_SCHEMA,

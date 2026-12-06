@@ -10,25 +10,18 @@
 export const AUTH_TOOLS = [
   {
     name: 'authenticate',
-    description:
-      'Sign this EzModo MCP server in, or report who it is signed in as. You ' +
-      'rarely need `login`: any tool called with no credential starts the ' +
-      'browser sign-in itself and returns its `authUrl` — SHOW THAT URL TO THE ' +
-      'USER, then retry the original call once they have approved it. Use ' +
-      '`status` to see which account calls run as (useful when the browser ' +
-      'signed in silently from an existing session), and `sign_out` to switch ' +
-      'accounts. Not needed when EZMODO_API_KEY is set.',
+    description: 'Sign this server in, or report who it is signed in as. Rarely needed: a tool called with no ' +
+      'credential starts the browser sign-in itself and returns `authUrl`. SHOW THAT URL TO THE ' +
+      'USER, then retry once they approve. `status` shows the account in use; `sign_out` switches ' +
+      'accounts. Not needed with EZMODO_API_KEY.',
     inputSchema: {
       type: 'object',
       properties: {
         action: {
           type: 'string',
           enum: ['login', 'status', 'sign_out'],
-          description:
-            'login: start browser sign-in and return the URL to open (default). ' +
-            'status: report the current credential without changing anything. ' +
-            'sign_out: forget the stored tokens. Does not affect EZMODO_API_KEY ' +
-            'or the ezmodo CLI login, neither of which this server owns.',
+          description: 'login (default): start sign-in, return the URL. status: the current credential. ' +
+            'sign_out: forget stored tokens (not EZMODO_API_KEY or the CLI login).',
         },
       },
     },

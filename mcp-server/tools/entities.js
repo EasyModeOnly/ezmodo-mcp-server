@@ -116,7 +116,9 @@ export const ENTITY_TOOLS = [
   },
   {
     name: 'manage_team',
-    description: 'Create a team within an organization.',
+    description: 'Create a team within an organization. You join it; memberIds join as members, and leaderId ' +
+      'leads it (you then stay on as a member). Every member and the leader must be active members of the ' +
+      'organization, or nothing is created. Needs the write:teams permission.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -127,7 +129,7 @@ export const ENTITY_TOOLS = [
         },
         organizationId: {
           type: 'string',
-          description: 'Organization ID (required for create)',
+          description: 'Organization ID. Optional when your API key is for a single workspace.',
         },
         name: {
           type: 'string',

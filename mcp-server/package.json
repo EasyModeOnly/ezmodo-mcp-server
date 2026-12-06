@@ -1,6 +1,6 @@
 {
   "name": "@ezmodo/mcp-server",
-  "version": "1.7.1",
+  "version": "1.7.5",
   "description": "MCP server for ezmodo - AI-first project management",
   "main": "index.js",
   "type": "module",
@@ -61,7 +61,7 @@
   "dependencies": {
     "@modelcontextprotocol/node": "^2.1.2",
     "@modelcontextprotocol/server": "^2.3.1",
-    "hono": "^4.13.19",
+    "hono": "^4.13.23",
     "node-fetch": "^3.3.2",
     "typescript-language-server": "5.3.0"
   },

@@ -8,42 +8,29 @@
 export const JUDGE_TOOLS = [
   {
     name: 'decide',
-    description:
-      'Ask EzModo a quick typed question about a piece of work and get back a probability, not prose. ' +
-      'Answers come from what people in this workspace already decided (their own task types, feature ' +
-      'links and duplicate merges), matched by meaning on EzModo\'s own embeddings. Nothing you send ' +
-      'leaves EzModo and nothing is stored.\n\n' +
-      'QUESTIONS IT CAN ANSWER (any other key answers unsure / unknown_question):\n' +
-      '- task_type (choice): which of feature | bug | chore | testing this work is. Options optional.\n' +
-      '- feature_owner (choice): which of these features the work belongs to. Pass the feature ids as ' +
-      'options, e.g. the owners of a shared path from a linkSuggestion.\n' +
-      '- duplicate (yes_no): is the state a duplicate of each of these existing items. Pass refs as ' +
-      'candidates (e.g. ["web/T:12"]); EzModo compares against their stored text.\n\n' +
-      'READING THE ANSWER: each answer has `answer` (an option, "yes"/"no", or "unsure"), ' +
-      '`probabilities` (or per-candidate `probability`), `confidence`, the `threshold` it had to clear, ' +
-      '`evidence` (the decided examples that voted, as refs; null ref = an example you cannot open) and ' +
-      '`examples`. "unsure" comes with a `reason`: no_examples, too_few_close_examples, below_threshold, ' +
-      'not_measured (thresholds not yet measured offline), switched_off (the question is turned off ' +
-      'for this workspace; duplicate is off for now), not_in_plan, unknown_question. Unsure means ' +
-      'decide yourself or ask your person, never treat it as "no".\n\n' +
-      'WHEN NOT TO USE IT: anything that needs multi-step reasoning, reading code, or exact ' +
-      'computation; questions about a specific file\'s behaviour; anything you can check directly. It ' +
-      'is advisory: it never changes, links or gates anything, and nothing should be applied just ' +
-      'because it said so.',
+    description: 'A quick typed question about a piece of work, answered with a probability from what this ' +
+      'workspace already decided (task types, feature links, duplicate merges), by meaning. Nothing ' +
+      'leaves EzModo or is stored.\n\nQUESTIONS: task_type (choice: feature | bug | chore | ' +
+      'testing); feature_owner (choice: pass feature ids as options, e.g. a linkSuggestion\'s ' +
+      'owners); duplicate (yes_no: pass refs as candidates, e.g. ["web/T:12"]). Other keys answer ' +
+      'unsure.\n\nANSWER: `answer` (an option, "yes"/"no" or "unsure"), `probabilities`, ' +
+      '`confidence`, `threshold`, `evidence` (the examples that voted, as refs). "unsure" carries a ' +
+      '`reason` (e.g. too_few_close_examples, below_threshold, switched_off: duplicate is off for ' +
+      'now). Unsure means decide yourself or ask your person, never "no".\n\nWHEN NOT TO USE IT: ' +
+      'multi-step reasoning, reading code, exact computation, anything you can check directly. ' +
+      'Advisory only: it changes, links and gates nothing.',
     inputSchema: {
       type: 'object',
       properties: {
         state: {
-          description:
-            'What is being judged: a string, or an object such as {title, description}. Objects are ' +
-            'rendered as sorted "key: value" lines.',
+          description: 'A string, or an object such as {title, description}',
           oneOf: [{ type: 'string' }, { type: 'object' }],
         },
         questions: {
           type: 'array',
           minItems: 1,
           maxItems: 5,
-          description: 'Up to 5 questions, answered from one embedding of the state.',
+          description: 'Answered from one embedding of the state',
           items: {
             type: 'object',
             properties: {
@@ -57,7 +44,7 @@ export const JUDGE_TOOLS = [
         },
         projectId: {
           type: 'string',
-          description: 'The project whose workspace history answers. Defaults to this checkout\'s project.',
+          description: 'Default: this checkout\'s project',
         },
       },
       required: ['state', 'questions'],

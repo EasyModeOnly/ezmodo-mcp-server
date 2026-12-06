@@ -10,6 +10,12 @@ jest.unstable_mockModule('../lib/http-client.js', () => ({
 jest.unstable_mockModule('../lib/local-cache.js', () => ({
   invalidateCacheSection: jest.fn(async () => {}),
 }));
+// A fact write refreshes the SessionStart knowledge index (T:4204); here that
+// would write into this checkout's real git dir.
+const mockScheduleRefresh = jest.fn();
+jest.unstable_mockModule('../lib/knowledge-index.js', () => ({
+  scheduleKnowledgeIndexRefresh: mockScheduleRefresh,
+}));
 jest.unstable_mockModule('../lib/logger.js', () => ({
   getLogger: () => ({ info() {}, warn() {}, debug() {}, error() {} }),
 }));
@@ -32,6 +38,8 @@ describe('manage_fact confirm and contradict', () => {
     expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpSignalFact', {
       projectId: 'p1', factId: 'f1', kind: 'confirm', note: undefined, sessionId,
     });
+    // T:4204: the next session's knowledge index is rewritten at once.
+    expect(mockScheduleRefresh).toHaveBeenCalledWith({ projectId: 'p1', force: true });
   });
 
   it('sends no session id over HTTP, where there is none', async () => {

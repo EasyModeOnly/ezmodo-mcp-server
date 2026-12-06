@@ -104,7 +104,7 @@ describe('local-file arguments over the connector (E-297)', () => {
   });
 
   it('keeps filePath on the local surface', async () => {
-    const call = dispatcher(createServer({ surface: 'local' }));
+    const call = dispatcher(createServer({ surface: 'local', toolProfile: 'all' }));
     const { tools } = await call('tools/list', {});
     expect(tools[0].inputSchema.properties.filePath).toBeDefined();
     await call('tools/call', {

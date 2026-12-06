@@ -17,24 +17,30 @@ import { TASK_ITEM_PROPERTIES } from './task-item-schema.js';
 import { TASK_TYPE_PROPERTY } from './task-type.js';
 import { REF_HINT } from './ref-hint.js';
 
+// addLinks/removeLinks and the deprecated related-item params repeat shapes
+// whose prose `links` already carries. These copies keep the structure (enums
+// by reference) and drop the duplicated descriptions: tools/list is paid for
+// by every client on every session (T:4208).
+const withoutPropertyDescriptions = (schema) => ({
+  ...schema,
+  properties: Object.fromEntries(Object.entries(schema.properties).map(([key, prop]) => {
+    const brief = { ...prop };
+    delete brief.description;
+    return [key, brief];
+  })),
+});
+const LINK_ITEM_BRIEF = withoutPropertyDescriptions(LINKS_ARRAY_SCHEMA.items);
+const RELATED_ITEM_BRIEF = withoutPropertyDescriptions(RELATED_ITEM_SCHEMA);
+
 export const TASK_TOOLS = [
   {
     name: 'manage_task',
-    description: 'Create, update, or complete tasks. Also manages commit linking and ' +
-      '(re)generating the task\'s grounded "how it works" living description. ' +
-      'IMPORTANT when creating: (1) Call get_context first with a keyword query matching the work topic ' +
-      'to discover relevant files, patterns, and dependencies. (2) Write descriptions that explain WHY ' +
-      '(problem/goal), WHERE (specific files/endpoints from context), and HOW (approach using existing patterns). ' +
-      '(3) Write steps that reference specific file paths, not vague instructions. ' +
-      '(4) Link the feature the work advances with links:[{targetType:"feature", targetId}] (find it with ' +
-      'search_features), and pass changedFiles — the files resolve to the features that own those paths. ' +
-      '"link_commit" also applies the commit to the project\'s context manifest (added, modified, deleted ' +
-      'and renamed files) and returns `manifest.needsSummary`: write a summary for each of those paths ' +
-      'with update_manifest_entries. Pass updateManifest:false to skip the manifest. ' +
-      'A create may return `possibleDuplicates: [{ref, title, probability}]`: existing tasks the ' +
-      'judge thinks this one duplicates, from the project\'s own history. Advisory only, and the task ' +
-      'is already created: look at them, and if one is the same work, say so to your person rather ' +
-      'than continuing on the new one. Absent means no confident match, not proof there is none. ' + REF_HINT,
+    description: 'Tasks: create, update, link commits. Creating: get_context (keyword query) first; say ' +
+      'WHY, WHERE (files/endpoints) and HOW; steps name files; link the feature it advances (links, from ' +
+      'search_features); pass changedFiles. link_commit: summarize each `manifest.needsSummary` path with ' +
+      'update_manifest_entries. `possibleDuplicates` on create is advisory: if one is the same work, tell ' +
+      'your person. Create only: reviewers, knowledge, steps, linkedFiles, assignee*; status, add*/remove*/' +
+      'toggle* are update only. ' + REF_HINT,
     inputSchema: {
       type: 'object',
       properties: {
@@ -45,54 +51,29 @@ export const TASK_TOOLS = [
             'generate_how_it_works', 'apply_how_it_works', 'how_it_works_context', 'claim', 'release',
             'list_suggested_edits', 'answer_suggested_edit', 'reminders',
           ],
-          description: 'Action to perform. "claim" (taskId, optional claimNote) says you are working on ' +
-            'this task, so other people\'s AIs on the same epic pick different work (E-259). Claim ' +
-            'BEFORE starting a task on a shared epic. It lasts 2 hours and renews while you update ' +
-            'the task or link commits; claiming again renews it. If someone else holds it you are ' +
-            'told who and which branch their work is on — pick another task. The answer warns about ' +
-            'other in-progress tasks on the epic that touch the same files, with the branch each is on, ' +
-            'so you can build on that work or keep clear of it. "release" gives it back when you stop. ' +
-            'TASK RULES: on a task someone ELSE has claimed, changing its title, description, steps or ' +
-            'epic, or deleting it, is sent to them as a suggested edit (the response says ' +
-            '`suggested: true`; anything else in the same update still applies), and changing its ' +
-            'status, assignee or step progress is refused — leave a comment instead. The claimer and ' +
-            'whoever runs the epic are not limited. "list_suggested_edits" (taskId) shows what is ' +
-            'waiting on a task; "answer_suggested_edit" (taskId, editId, answer: accept|reject|withdraw, ' +
-            'optional note) answers one — the claimer or whoever runs the epic accepts or rejects, the ' +
-            'author withdraws. ' +
-            '"reminders" (E-265) manages YOUR personal reminders: with taskId it applies ' +
-            '`reminders.add`/`reminders.remove` to that task and lists what you have on it; without ' +
-            'taskId it lists your upcoming reminders everywhere. create and update also accept ' +
-            '`reminders`. A reminder notifies only you, once — for repeating work use ' +
-            'manage_recurring_task. ' +
-            '"generate_how_it_works" (re)generates the task\'s ' +
-            'grounded, source-attributed "how it works" living description from its reality — ' +
-            'subtasks, comments, status history, commits plus a manifest pass over linked files ' +
-            '(requires taskId; AI-quota gated). "how_it_works_context" returns the intent and the exact source refs you may cite ' +
-            '(no model call). Prefer writing the summary yourself: read how_it_works_context, then ' +
-            '"apply_how_it_works" (BYO-AI) persists a summary ' +
-            'YOU authored: pass markdown + sources; the server validates your cited sources against ' +
-            'the real grounded context (dropping fabricated ones) before saving — no server model call.',
+          description: '"claim" before starting on a shared epic so other AIs pick other work (2h, renewed ' +
+            'by updates); if someone else holds it, pick another task. "release" gives it back. On a task ' +
+            'someone else claimed, edits become suggested edits and status/assignee/step changes are refused. ' +
+            '"answer_suggested_edit": claimer or epic runner accepts/rejects, author withdraws. "reminders": ' +
+            'one-off, only you (repeating: manage_recurring_task). "how_it_works_context" then ' +
+            '"apply_how_it_works" saves YOUR summary; prefer it to "generate_how_it_works" (server AI quota).',
         },
         editId: {
           type: 'string',
-          description: 'answer_suggested_edit: the suggested edit to answer',
+          description: 'answer_suggested_edit: the edit to answer',
         },
         answer: {
           type: 'string',
           enum: ['accept', 'reject', 'withdraw'],
-          description: 'answer_suggested_edit: accept or reject it (the claimer or whoever runs the epic), ' +
-            'or withdraw your own',
+          description: 'answer_suggested_edit',
         },
         note: {
           type: 'string',
-          description: 'answer_suggested_edit: what you want to say back, optional',
+          description: 'answer_suggested_edit: optional reply',
         },
         reminders: {
           type: 'object',
-          description: 'Your own one-off reminders on the task (create, update, reminders). ' +
-            'Times without an offset are read in your timezone; the response names the zone used ' +
-            'and warns when UTC was assumed because none is set.',
+          description: 'Your own one-off reminders; times without offset are in your timezone',
           properties: {
             add: {
               type: 'array',
@@ -101,222 +82,166 @@ export const TASK_TOOLS = [
                 properties: {
                   remindAt: {
                     type: 'string',
-                    description: 'Local time "2026-10-02T09:00" or ISO instant "2026-10-02T07:00:00Z"',
+                    description: 'Local "2026-10-02T09:00" or ISO',
                   },
                   relativeToDue: {
                     type: 'string',
-                    description: 'Instead of remindAt: this long before the due date ("1d", "2h", "1w"). ' +
-                      'Follows the due date when it moves.',
+                    description: 'Or before the due date: "1d", "2h"',
                   },
-                  timezone: { type: 'string', description: 'IANA zone for a local remindAt; omit for yours' },
-                  note: { type: 'string', description: 'Shown with the reminder' },
+                  timezone: { type: 'string', description: 'IANA zone for a local remindAt' },
+                  note: { type: 'string' },
                 },
               },
             },
             remove: {
               type: 'array',
               items: { type: 'string' },
-              description: 'Reminder IDs to delete',
+              description: 'Reminder IDs',
             },
           },
         },
         claimNote: {
           type: 'string',
-          description: 'claim: what you are about to do, in a few words (shown to the others)',
+          description: 'claim: what you are about to do (shown to others)',
         },
-        // --- Identifiers (used by most actions) ---
         taskId: {
           type: 'string',
-          description: 'Task ID (required for update, complete, defer, link_commit, unlink_commit, get_commits, generate_how_it_works, apply_how_it_works, how_it_works_context)',
+          description: 'Required except for create (optional for reminders)',
         },
-        // --- apply_how_it_works (BYO-AI) ---
         markdown: {
           type: 'string',
-          description: 'Rendered markdown body for apply_how_it_works (the how-it-works YOU authored).',
+          description: 'apply_how_it_works: the body you wrote',
         },
         sources: {
           type: 'object',
-          description: 'Structured backing for apply_how_it_works: { claims: [{ text, sources: [ref...], ' +
-            'confidence: "grounded"|"unverified" }], divergences: [{ intent, reality, severity }] }. Cite ' +
-            'real source refs from the entity\'s grounded context; the server drops fabricated ones.',
+          description: 'apply_how_it_works: {claims:[{text, sources, confidence}], divergences}',
         },
         projectId: {
           type: 'string',
-          description: 'Project ID (required for create; for link_commit, the project whose manifest ' +
-            'to update — defaults to this repo\'s configured project)',
+          description: 'Required for create; link_commit defaults to this repo\'s',
         },
-        // --- Create fields ---
         title: {
           type: 'string',
-          description: 'Task title (required for create)',
+          description: 'Required for create',
         },
         description: {
           type: 'string',
-          description: 'Task description (supports markdown). Use real newlines, not literal \\n. Used by create and update. ' +
-            'Writing this stays plain text; it does not create a backing document.',
+          description: 'Markdown; real newlines, not literal \\n',
         },
         epicId: {
           type: 'string',
-          description: 'Epic ID to link this task to. Used by create and update (set to empty string to remove on update).',
+          description: '"" removes it on update',
         },
         priority: {
           type: 'string',
           enum: ['low', 'medium', 'high', 'urgent'],
-          description: 'Priority level. Used by create and update.',
         },
+        // A shorter local wording of TASK_TYPE_PROPERTY.description (manage_task
+        // always overrode it). History moved out of the schema in T:4208: this
+        // tool could not set taskType until #2545, and the server dropped it on
+        // update until #2544.
         taskType: {
           ...TASK_TYPE_PROPERTY,
-          description: TASK_TYPE_PROPERTY.description +
-            ' Used by create and update; on update send "" to clear it back to untyped. ' +
-            'This tool could not set it at all until #2545 — only the bulk create paths ' +
-            'could — and the server discarded it on update until #2544, so a task\'s kind ' +
-            'was effectively fixed at creation.',
+          description: 'Not cosmetic: "bug" feeds open-bug counts and freeze gates; estimation weights by ' +
+            'kind. Default "feature". "testing" verifies another task (set parentTaskId). For create and update; ' +
+            '"" on update clears it.',
         },
         parentTaskId: {
           type: 'string',
-          description: 'Parent task link. Used by create. A testing task is expected to ' +
-            'carry this — it is what the testing-split flow follows back to the work ' +
-            'being verified.',
+          description: 'Create only. Expected on a testing task: the task it verifies.',
         },
-        estimatedHours: {
-          type: 'number',
-          description: 'Estimated hours to complete. Used by create and update.',
-        },
+        estimatedHours: { type: 'number' },
         tagIds: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Tag IDs for categorization. Used by create and update; get available ' +
-            'tags from get_current_project_context(). On update this REPLACES the set.',
+          description: 'From get_current_project_context. On update REPLACES the set.',
         },
         assigneeType: {
           type: 'string',
           enum: ['human', 'ai'],
-          description: 'Whether assigned to human or AI agent (create only)',
         },
         assigneeId: {
           type: 'string',
-          description: 'Assignee user ID or AI agent identifier (create only)',
+          description: 'User ID or AI agent identifier',
         },
-        assigneeName: {
-          type: 'string',
-          description: 'Assignee display name (create only)',
-        },
+        assigneeName: { type: 'string' },
         reviewers: {
           type: 'array',
           items: {
             type: 'object',
             properties: {
-              type: {
-                type: 'string',
-                enum: ['code', 'test'],
-                description: 'Reviewer type: code reviewer or test reviewer',
-              },
-              id: {
-                type: 'string',
-                description: 'User ID of the reviewer',
-              },
-              name: {
-                type: 'string',
-                description: 'Display name of the reviewer',
-              },
+              type: { type: 'string', enum: ['code', 'test'] },
+              id: { type: 'string', description: 'User ID' },
+              name: { type: 'string' },
             },
             required: ['type', 'id', 'name'],
           },
-          description: 'Array of reviewers (create only)',
         },
         knowledge: {
           type: 'array',
           items: {
             type: 'object',
             properties: {
-              type: {
-                type: 'string',
-                enum: ['fact', 'decision', 'context', 'reference'],
-                description: 'Type of knowledge item',
-              },
-              content: {
-                oneOf: [
-                  { type: 'string' },
-                  { type: 'object' },
-                ],
-                description: 'Knowledge content (string or structured data)',
-              },
-              tags: {
-                type: 'array',
-                items: { type: 'string' },
-                description: 'Optional tags for categorization',
-              },
+              type: { type: 'string', enum: ['fact', 'decision', 'context', 'reference'] },
+              content: { oneOf: [{ type: 'string' }, { type: 'object' }] },
+              tags: { type: 'array', items: { type: 'string' } },
             },
             required: ['type', 'content'],
           },
-          description: 'Structured knowledge items (create only)',
+          description: 'Create only; on update use addKnowledge',
         },
         steps: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Implementation steps as strings (create only)',
         },
         aiWork: {
           type: 'boolean',
-          description:
-            'Whether the task is eligible for the AI agent queue. Used by create and update. ' +
-            'Defaults to TRUE on create — omit it unless you specifically want a task agents ' +
-            'should not pick up, in which case send false.',
+          description: 'AI agent queue; default true, false keeps agents off it',
         },
         origin: {
           type: 'string',
           enum: ['planned', 'discovered', 'scope-creep', 'rework', 'untracked'],
-          description: 'Task origin for drift classification. Used by create and update.',
+          description: 'For drift classification',
         },
         discoveredDuringTaskId: {
           type: 'string',
-          description: 'Task ID that was being worked on when this task was discovered. Used by create and update.',
+          description: 'The task being worked on when this was found',
         },
         linkedFiles: {
           type: 'array',
           items: {
             type: 'object',
             properties: {
-              path: { type: 'string', description: 'Relative file path from project root' },
-              source: { type: 'string', enum: ['manual', 'commit', 'mcp'], description: 'How this link was created (default: "mcp")' },
+              path: { type: 'string', description: 'Relative to the project root' },
+              source: { type: 'string', enum: ['manual', 'commit', 'mcp'], description: 'Default "mcp"' },
             },
             required: ['path'],
           },
-          description: 'Source files this task affects. Used by create only — for update, use addLinkedFile/removeLinkedFile.',
+          description: 'Create only; changedFiles is simpler',
         },
         changedFiles: {
           type: 'array',
           items: { type: 'string' },
-          description:
-            'Repo-relative paths you touched. Simpler alternative to linkedFiles — just the paths. ' +
-            'ezmodo resolves them to the features that own those paths and links this task to them ' +
-            'automatically; a path several features share comes back as a suggestion, as does anything ' +
-            'else it is unsure about, in ' +
-            'linkSuggestions for you to accept or reject. Used by create and update.',
+          description: 'Repo-relative paths you touched; links the owning features. Shared or uncertain ' +
+            'ones come back in linkSuggestions.',
         },
         autolink: {
           type: 'boolean',
-          description:
-            'Default true. When no files are supplied, ezmodo searches the codebase for the task\'s ' +
-            'own words and links what it finds. Set false to skip that entirely — useful for ' +
-            'bookkeeping tasks that touch no code.',
+          description: 'Default true: with no files, links code matching the task\'s words',
         },
-        // --- Update-only fields ---
+        // --- Update-only fields below unless noted ---
         status: {
           type: 'string',
           enum: ['backlog', 'todo', 'in_progress', 'in_review', 'blocked', 'completed', 'cancelled', 'deferred'],
-          description: 'Task status (update only). "deferred" takes the task out of its milestone\'s scope ' +
-            'while it keeps its epic: it is left out of progress, forecasts, sprint metrics and release ' +
-            'readiness, and never blocks a release. It needs deferReason, can be reached from any open ' +
-            'status, and is left only for backlog or todo.',
+          description: '"deferred" needs deferReason, keeps the epic, drops out of milestone scope and ' +
+            'progress; leaves only to backlog or todo.',
         },
         deferReason: {
           type: 'string',
-          description: 'Why the task is deferred. Required with status:"deferred" (update); ignored otherwise.',
+          description: 'Required with status:"deferred"',
         },
         addReviewer: {
           type: 'object',
-          description: 'Add a reviewer (update only)',
           properties: {
             type: { type: 'string', enum: ['code', 'test'] },
             id: { type: 'string' },
@@ -326,7 +251,6 @@ export const TASK_TOOLS = [
         },
         removeReviewer: {
           type: 'object',
-          description: 'Remove a reviewer (update only)',
           properties: {
             type: { type: 'string', enum: ['code', 'test'] },
             id: { type: 'string' },
@@ -355,12 +279,8 @@ export const TASK_TOOLS = [
             },
             required: ['type', 'content'],
           },
-          description: 'New knowledge items to add (update only)',
         },
-        addStep: {
-          type: 'string',
-          description: 'Add a new step (update only)',
-        },
+        addStep: { type: 'string' },
         toggleSteps: {
           type: 'array',
           items: {
@@ -371,11 +291,10 @@ export const TASK_TOOLS = [
             },
             required: ['stepId', 'completed'],
           },
-          description: 'Toggle completion for one or more steps in a single update (update only). Preferred over toggleStep.',
+          description: 'Preferred over toggleStep',
         },
         toggleStep: {
           type: 'object',
-          description: 'Toggle a single step. Prefer toggleSteps for batch. (update only)',
           properties: {
             stepId: { type: 'string' },
             completed: { type: 'boolean' },
@@ -383,7 +302,6 @@ export const TASK_TOOLS = [
         },
         updateStepContent: {
           type: 'object',
-          description: 'Update step content (update only)',
           properties: {
             stepId: { type: 'string' },
             content: { type: 'string' },
@@ -391,148 +309,108 @@ export const TASK_TOOLS = [
         },
         deleteStep: {
           type: 'string',
-          description: 'Delete a step by ID (update only)',
+          description: 'Step ID',
         },
         sprintStartDate: {
           type: 'string',
-          description: 'ISO 8601 date for sprint assignment (update only)',
+          description: 'ISO 8601 date for sprint assignment',
         },
         aiAgentName: {
           type: 'string',
-          description: 'AI agent name that worked on this task (update only)',
+          description: 'AI agent that worked on the task',
         },
         addDependency: {
           type: 'string',
-          description: 'Add a blocking dependency by task ID. If the dependency task is not yet completed, this task will be automatically set to "blocked" status. When the dependency is completed, this task auto-unblocks. (update only)',
+          description: 'Blocking task ID; auto-blocks until it completes',
         },
         removeDependency: {
           type: 'string',
-          description: 'Remove a blocking dependency by task ID. If this task was blocked only by this dependency, it will auto-unblock to its previous status. (update only)',
+          description: 'Auto-unblocks if it was the last blocker',
         },
         addRelatedTask: {
           type: 'string',
-          description: 'Add a bidirectional related task link by task ID. Unlike dependencies, related tasks are non-blocking soft links. (update only)',
+          description: 'Task ID for a two-way, non-blocking link',
         },
-        removeRelatedTask: {
-          type: 'string',
-          description: 'Remove a bidirectional related task link by task ID (update only)',
-        },
+        removeRelatedTask: { type: 'string' },
         links: LINKS_ARRAY_SCHEMA,
         addLinks: {
           type: 'array',
-          items: LINKS_ARRAY_SCHEMA.items,
-          description: 'Add cross-entity links to an existing task (update only). ' +
-            'Same shape as `links` on create.',
+          items: LINK_ITEM_BRIEF,
+          description: 'Same shape as `links`',
         },
         removeLinks: {
           type: 'array',
-          items: LINKS_ARRAY_SCHEMA.items,
-          description: 'Remove cross-entity links from an existing task (update only).',
+          items: LINK_ITEM_BRIEF,
         },
         addRelatedItem: {
-          ...RELATED_ITEM_SCHEMA,
-          description: 'DEPRECATED — use addLinks. Add a cross-entity related item ' +
-            'link (update only). Still works; addLinks takes several at once and ' +
-            'supports linkType.',
+          ...RELATED_ITEM_BRIEF,
+          description: 'DEPRECATED: use addLinks',
         },
         removeRelatedItem: {
-          ...RELATED_ITEM_SCHEMA,
-          description: 'DEPRECATED — use removeLinks. Remove a cross-entity related ' +
-            'item link (update only). Still works.',
+          ...RELATED_ITEM_BRIEF,
+          description: 'DEPRECATED: use removeLinks',
         },
         addLinkedFile: {
           type: 'object',
-          description: 'Link a source file to this task. Files can be linked to enable file-based dependency inference. (update only)',
+          description: 'Enables file-based dependency inference',
           properties: {
-            path: { type: 'string', description: 'Relative file path from project root (e.g., "api/internal/core/tasks/models.go")' },
-            source: { type: 'string', enum: ['manual', 'commit', 'mcp'], description: 'How this link was created (default: "mcp")' },
+            path: { type: 'string', description: 'Relative to the project root' },
+            source: { type: 'string', enum: ['manual', 'commit', 'mcp'], description: 'Default "mcp"' },
           },
           required: ['path'],
         },
         removeLinkedFile: {
           type: 'string',
-          description: 'Remove a linked file by its path (update only)',
+          description: 'Path',
         },
-        isBacklogged: {
-          type: 'boolean',
-          description: 'Move task to/from backlog (update only)',
-        },
-        backlogPriority: {
-          type: 'number',
-          description: 'Priority within backlog (update only)',
-        },
-        // --- Complete fields ---
+        isBacklogged: { type: 'boolean' },
+        backlogPriority: { type: 'number' },
         completionNotes: {
           type: 'string',
-          description:
-            'What you did and what you did NOT do, and why. Send it with action "complete", ' +
-            'or with action "update" status:"in_review" when you submit the task for review — ' +
-            'the reviewer reads it on the review row. Ignored on any other update.',
+          description: 'What you did and did NOT do, and why. Send with update status:"in_review" (a ' +
+            'person completes it); the reviewer reads it.',
         },
-        // --- Defer fields ---
         reason: {
           type: 'string',
-          description: 'Why this work is being deferred. Required for defer. "defer" is the same as ' +
-            'action "update" status:"deferred" with deferReason: the task keeps its epic.',
+          description: 'Required for defer (keeps its epic)',
         },
         stepId: {
           type: 'string',
-          description: 'If set on defer, promotes this step on the source task into a new deferred task ' +
-            'in the same epic; otherwise the task itself becomes deferred. Idempotent — ' +
-            're-running with the same stepId returns the existing promoted task.',
+          description: 'defer: promote this step to a new deferred task instead (idempotent)',
         },
         unblockedBy: {
           type: 'string',
-          description: 'Optional free-form note describing what would unblock this deferred work ' +
-            '(defer, or update with status:"deferred").',
+          description: 'Deferred work: what would unblock it',
         },
-        // --- Commit linking fields ---
         sha: {
           type: 'string',
-          description: 'Full git commit hash, 40 chars (link_commit only)',
+          description: 'link_commit: full 40-char hash (git rev-parse HEAD); short ones are rejected',
         },
         message: {
           type: 'string',
-          description: 'Commit message first line (link_commit only)',
+          description: 'link_commit: first line',
         },
-        author: {
-          type: 'string',
-          description: 'Commit author name (link_commit only)',
-        },
-        email: {
-          type: 'string',
-          description: 'Author email (link_commit only)',
-        },
-        timestamp: {
-          type: 'string',
-          description: 'Commit timestamp ISO 8601 (link_commit only)',
-        },
-        url: {
-          type: 'string',
-          description: 'URL to commit on git provider (link_commit only)',
-        },
-        branch: {
-          type: 'string',
-          description: 'Branch name where commit was made (link_commit only)',
-        },
+        author: { type: 'string' },
+        email: { type: 'string' },
+        timestamp: { type: 'string', description: 'link_commit: ISO 8601' },
+        url: { type: 'string' },
+        branch: { type: 'string' },
         authorType: {
           type: 'string',
           enum: ['human', 'ai_agent'],
-          description: 'Whether commit authored by human or AI agent (link_commit only)',
         },
         files: {
           type: 'array',
           items: { type: 'string' },
-          description: 'File paths changed in commit (link_commit only). OPTIONAL — omit it and the server derives the list from the commit itself via git. Pass it only to override that, e.g. to record a subset.',
+          description: 'link_commit: omit to derive from git',
         },
         updateManifest: {
           type: 'boolean',
-          description: 'link_commit only: also apply the commit to the context manifest. Default true.',
+          description: 'link_commit: default true',
         },
-        // --- Unlink commit fields ---
         commitId: {
           type: 'string',
-          description: 'Linked commit ID to remove, not the SHA (unlink_commit only)',
+          description: 'unlink_commit: the linked commit\'s ID, not its SHA',
         },
       },
       required: ['action'],
@@ -590,55 +468,42 @@ export const TASK_TOOLS = [
   },
   {
     name: 'search_tasks',
-    description: 'Search for tasks with filters or semantic search. ' +
-      'Use for filtered queries (by status, priority, epic, etc). ' +
-      'To get ALL tasks in an epic, prefer get_epic with includeTasks=true. ' +
-      'Use search_tasks with epicId only when you need additional filtering ' +
-      '(e.g., only in_progress tasks within an epic). ' +
-      'When searchText is provided, uses AI-powered semantic search to ' +
-      'find tasks by meaning. Falls back to basic text matching if unavailable.',
+    description: 'Filter tasks, or search them by meaning with searchText (text match if semantic ' +
+      'search is unavailable). For all of an epic\'s tasks prefer get_epic includeTasks.',
     inputSchema: {
       type: 'object',
       properties: {
         projectId: {
           type: 'string',
-          description: 'Filter by project ID (primary scope)',
         },
         epicId: {
           type: 'string',
-          description: 'Filter by epic ID (feature grouping)',
         },
         status: {
           type: 'string',
           enum: ['backlog', 'todo', 'in_progress', 'in_review', 'blocked', 'completed', 'cancelled', 'deferred'],
-          description: 'Filter by status',
         },
         priority: {
           type: 'string',
           enum: ['low', 'medium', 'high', 'urgent'],
-          description: 'Filter by priority level',
         },
         assignedToAI: {
           type: 'boolean',
-          description: 'Filter for AI-assigned tasks only',
         },
         isBacklogged: {
           type: 'boolean',
-          description: 'Filter for backlogged tasks only',
         },
         searchText: {
           type: 'string',
-          description: 'Natural language query for semantic search ' +
-            '(e.g., "fix login errors", "improve performance"). ' +
-            'Automatically uses vector similarity if available.',
+          description: 'Natural language, e.g. "fix login errors"',
         },
         minSimilarity: {
           type: 'number',
-          description: 'Minimum similarity score for semantic search (0-1, default: 0.3)',
+          description: 'Semantic search, 0-1 (default 0.3)',
         },
         limit: {
           type: 'number',
-          description: 'Maximum number of results (default: 10 for semantic, 50 for basic)',
+          description: 'Default 10 semantic, 50 otherwise',
           default: 50,
         },
       },
@@ -646,63 +511,47 @@ export const TASK_TOOLS = [
   },
   {
     name: 'report_untracked_work',
-    description: 'Retroactively capture work you did WITHOUT a tracked task. Call this ' +
-      'when you realize mid-conversation that you made code changes without an active ' +
-      'ezmodo task — e.g. a "just fix this real quick" request, a quick bug fix, or work ' +
-      'discovered while doing something else. Creates a task classified by `origin` ' +
-      '(default "untracked"), records the branch + changed files as evidence, links the ' +
-      'discovery chain when applicable, and starts it in_progress so it becomes your ' +
-      'active task (also updating the desktop app). Returns the created task so you can ' +
-      'keep tracking against it. Prefer this over silently continuing untracked.',
+    description: 'Capture work already done WITHOUT a task, the moment you notice (a quick fix, work ' +
+      'found along the way). Creates the task with `origin` (default "untracked"), records branch and ' +
+      'changed files as evidence, and starts it in_progress as your active task. Never continue untracked.',
     inputSchema: {
       type: 'object',
       properties: {
         projectId: {
           type: 'string',
-          description: 'The project the work belongs to (required).',
         },
         title: {
           type: 'string',
-          description: 'A concise title for the work that was done (required).',
         },
         description: {
           type: 'string',
-          description: 'What was done and why. The branch and changed files are appended ' +
-            'automatically as evidence — do not duplicate them here.',
+          description: 'What was done and why; branch and changed files are appended for you',
         },
         origin: {
           type: 'string',
           enum: ['discovered', 'scope-creep', 'rework', 'untracked'],
-          description: 'How the work arose (drift classification). Default: "untracked". ' +
-            'Use "discovered" if found while working on another task, "scope-creep" if it ' +
-            'went beyond the active task\'s intended scope, "rework" if redoing prior work.',
+          description: '"discovered" while on another task, "scope-creep" beyond the active task, ' +
+            '"rework" redoing prior work; default "untracked"',
         },
         discoveredDuringTaskId: {
           type: 'string',
-          description: 'The task you were working on when this work was found. Set this ' +
-            'when origin is "discovered" or "scope-creep" to link the discovery chain.',
+          description: 'The task you were on, for "discovered" or "scope-creep"',
         },
         branch: {
           type: 'string',
-          description: 'The git branch the work was done on (recorded as evidence).',
         },
         changedFiles: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Repo-relative paths of files that were changed. Recorded in the ' +
-            'description and linked to the task for dependency inference.',
+          description: 'Repo-relative paths changed; linked to the task',
         },
         epicId: {
           type: 'string',
-          description: 'Epic this work belongs under. Set it when the untracked work ' +
-            'advanced an epic you already know about, so the captured task lands in ' +
-            'the right place instead of floating in the backlog.',
+          description: 'The epic it advanced, if known',
         },
         featureId: {
           type: 'string',
-          description: 'Feature (product capability) this work advanced. Recorded as a ' +
-            'relates_to link on the created task, so the capability map stays honest ' +
-            'even for work that was never planned.',
+          description: 'The feature it advanced (linked relates_to)',
         },
         links: LINKS_ARRAY_SCHEMA,
       },
@@ -711,38 +560,26 @@ export const TASK_TOOLS = [
   },
   {
     name: 'get_task',
-    description: 'Retrieve a single task by ID or task number with full details. ' +
-      'Use when you have a specific task ID or number. ' +
-      'To get all tasks in an epic, use get_epic with includeTasks=true instead. ' +
-      'Provide EITHER taskId OR both taskNumber and projectId. ' +
-      'Responses include `descriptionDocumentId` — the id of the backing rich-description Document ' +
-      'when the description has been promoted to one (E-189), otherwise omitted. ' +
-      'A task sent back from review has a top-level `reviewFeedback` {content, addedBy, addedAt}, ' +
-      'the newest reviewer feedback: address it before anything else. ' +
-      'When a person answered questions you (or an earlier session) asked on the task, it leads with ' +
-      '`answeredWhileAway`: answered, done, not needed and reopened questions and decided decisions ' +
-      'not shown to an agent yet (each is shown once). Act on those answers before continuing.',
+    description: 'One task in full, by taskId, ref, or taskNumber + projectId (all of an epic\'s tasks: ' +
+      'get_epic includeTasks). `reviewFeedback` on a task sent back from review: address it first. ' +
+      '`answeredWhileAway` leads when a person answered questions or decided decisions asked on the task ' +
+      '(each shown once): act on those answers before continuing.',
     inputSchema: {
       type: 'object',
       properties: {
         taskId: {
           type: 'string',
-          description: 'The document ID of the task to retrieve (e.g., "abc123").',
         },
         taskNumber: {
           type: 'number',
-          description: 'The sequential task number (e.g., 42 for task ' +
-            '#42). Must be used with projectId. This is the ' +
-            'human-friendly number displayed in the UI.',
+          description: 'With projectId: the number shown in the UI',
         },
         projectId: {
           type: 'string',
-          description: 'The project ID. Required when using taskNumber instead of taskId.',
         },
         ref: {
           type: 'string',
-          description: 'A task reference instead of taskId/taskNumber: "T:42", "web/T:42" for another ' +
-            'project, or the older "#42". A bare ref means projectId, else this checkout\'s project.',
+          description: '"T:42", or "web/T:42" in another project. Bare: projectId\'s, else this checkout\'s.',
         },
       },
     },

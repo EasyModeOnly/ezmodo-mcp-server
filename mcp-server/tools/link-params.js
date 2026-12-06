@@ -31,22 +31,20 @@ export const LINK_TYPES = ['relates_to', 'blocked_by'];
 export const LINK_ITEM_SCHEMA = {
   type: 'object',
   properties: {
+    // targetType/targetId carry no prose: the names and the enum say it, and
+    // this item is repeated in every tool with a `links` param (T:4221).
     targetType: {
       type: 'string',
       enum: LINKABLE_TYPES,
-      description: 'Type of the entity to link to (required)',
     },
     targetId: {
       type: 'string',
-      description: 'ID of the entity to link to (required)',
     },
     linkType: {
       type: 'string',
       enum: LINK_TYPES,
       default: 'relates_to',
-      description:
-        'relates_to: soft cross-entity link (any combo, the default). ' +
-        'blocked_by: source is blocked by target (only task→task or epic→epic).',
+      description: 'blocked_by: source is blocked by target (task→task or epic→epic only)',
     },
   },
   required: ['targetType', 'targetId'],
@@ -63,12 +61,9 @@ export const LINKS_ARRAY_SCHEMA = {
   type: 'array',
   items: LINK_ITEM_SCHEMA,
   description:
-    'Links to attach at creation time, e.g. the feature this work advances, ' +
-    'the goal it serves, or the document it implements: ' +
-    '[{ targetType: "feature", targetId: "abc" }]. Prefer this over a ' +
-    'follow-up manage_link call — work that is not linked when it is created ' +
-    'usually never gets linked. Applied best-effort: failures are returned in ' +
-    'the response\'s `links.failed` and never fail the create.',
+    'Link on create, e.g. the feature this advances: [{targetType:"feature", targetId}]. ' +
+    'Work not linked at creation rarely gets linked later. Best-effort: failures come back in ' +
+    '`links.failed`, never failing the create.',
 };
 
 /**
@@ -82,11 +77,9 @@ export const RELATED_ITEM_SCHEMA = {
     type: {
       type: 'string',
       enum: LINKABLE_TYPES,
-      description: 'Type of the related entity',
     },
     id: {
       type: 'string',
-      description: 'ID of the related entity',
     },
   },
   required: ['type', 'id'],
