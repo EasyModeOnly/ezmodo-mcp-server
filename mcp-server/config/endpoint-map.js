@@ -322,6 +322,8 @@ export const ENDPOINT_MAP = {
   'mcpMilestoneReleaseStatus': { route: 'mcp/v1/releases/milestones/{milestoneId}/status', method: 'GET' }, // #3295
   // #4089: what a parent's direct sub-milestones released.
   'mcpMilestoneNestedReleases': { route: 'mcp/v1/releases/milestones/{milestoneId}/nested-releases', method: 'GET' },
+  // T:4418: releases built from a milestone's commits that aren't on it.
+  'mcpMilestoneNotOnMilestone': { route: 'mcp/v1/releases/milestones/{milestoneId}/not-on-milestone', method: 'GET' },
   'mcpCreateReleaseCandidate': { route: 'mcp/v1/releases/milestones/{milestoneId}/candidates', method: 'POST' },
   'mcpAddReleaseChecklistItem': { route: 'mcp/v1/releases/milestones/{milestoneId}/checklist', method: 'POST' },
   'mcpApplyReleaseChecklist': { route: 'mcp/v1/releases/milestones/{milestoneId}/checklist/apply', method: 'POST' },

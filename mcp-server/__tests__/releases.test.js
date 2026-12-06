@@ -219,6 +219,29 @@ describe('Release Readiness tools (E-262)', () => {
       });
     });
 
+    describe('not on this milestone (T:4418)', () => {
+      it('maps the endpoint and offers the action', () => {
+        expect(ENDPOINT_MAP.mcpMilestoneNotOnMilestone).toEqual({
+          route: 'mcp/v1/releases/milestones/{milestoneId}/not-on-milestone', method: 'GET',
+        });
+        const tool = TOOLS.find((t) => t.name === 'manage_release');
+        expect(tool.inputSchema.properties.action.enum).toContain('not_on_milestone');
+        expect(tool.description).toMatch(/not_on_milestone \(milestoneId/);
+      });
+
+      it('reads the milestone\'s stranded releases', async () => {
+        mockCallEzmodoAPI.mockResolvedValueOnce({ releases: [{ id: 'r1', reason: 'other_milestone' }] });
+        const res = await manageRelease({ action: 'not_on_milestone', milestoneId: 'm1', projectId: 'p1' });
+        expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpMilestoneNotOnMilestone', { milestoneId: 'm1' });
+        expect(res.releases[0].reason).toBe('other_milestone');
+      });
+
+      it('needs a milestone', async () => {
+        await expect(manageRelease({ action: 'not_on_milestone' })).rejects.toThrow(/milestoneId/);
+        expect(mockCallEzmodoAPI).not.toHaveBeenCalled();
+      });
+    });
+
     it('report_deployment passes deployedAt through (#3847)', async () => {
       mockCallEzmodoAPI.mockResolvedValueOnce({});
       await manageRelease({

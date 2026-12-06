@@ -1827,6 +1827,7 @@
        "list_releases",
        "live_now",
        "stale",
+       "not_on_milestone",
        "abandon_stale",
        "create_release",
        "get_release",

@@ -242,8 +242,14 @@ describe('session-start-knowledge, end to end', () => {
   });
   afterEach(() => rmSync(root, { recursive: true, force: true }));
 
+  // Spawn from the temp root, never the test's own cwd: the hook falls back
+  // to process.cwd() when the payload is unusable, and inside a tracked
+  // checkout with a real knowledge snapshot that prints the real index (T:4405).
+  const spawnHook = (input) =>
+    spawnSync('node', [HOOK], { input, cwd: root, encoding: 'utf-8', timeout: 20_000 });
+
   const run = (payload) => {
-    const r = spawnSync('node', [HOOK], { input: JSON.stringify(payload), encoding: 'utf-8', timeout: 20_000 });
+    const r = spawnHook(JSON.stringify(payload));
     expect(r.status).toBe(0);
     return r.stdout.trim() ? JSON.parse(r.stdout).hookSpecificOutput : null;
   };
@@ -271,7 +277,7 @@ describe('session-start-knowledge, end to end', () => {
     repo({ projectId: 'p1' });
     expect(run({ cwd: root })).toBeNull();
     expect(run({ cwd: tmpdir() })).toBeNull();
-    const r = spawnSync('node', [HOOK], { input: 'not json', encoding: 'utf-8' });
+    const r = spawnHook('not json');
     expect(r.status).toBe(0);
     expect(r.stdout).toBe('');
   });

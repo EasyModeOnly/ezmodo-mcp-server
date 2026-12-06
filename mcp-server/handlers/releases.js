@@ -388,6 +388,11 @@ export async function manageRelease(args = {}) {
     // Needs attention (#3795): open releases that are superseded, whose
     // milestone shipped without them, or idle with no milestone.
     return callEzmodoAPI('mcpStaleReleases', { projectId: await projectIdFor(args, action) });
+  case 'not_on_milestone':
+    // Releases built from the milestone's commits that aren't on it (T:4418).
+    // The read can write: it attaches the plain case by T:3272's rule.
+    need(args, ['milestoneId'], action);
+    return callEzmodoAPI('mcpMilestoneNotOnMilestone', { milestoneId: args.milestoneId });
   case 'abandon_stale': {
     // Bulk abandon (#3840): only the releases named, never "everything stale",
     // so the agent shows the list from stale and the user picks.

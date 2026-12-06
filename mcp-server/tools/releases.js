@@ -143,6 +143,8 @@ export const RELEASE_TOOLS = [
       'RELEASES: list_releases (projectId?, deliverable?, milestoneId?, limit?); ' +
       'live_now (projectId?: what each environment runs, per deliverable: "what\'s on staging?"); ' +
       'stale (projectId?: releases needing attention, with reasons); ' +
+      'not_on_milestone (milestoneId: releases built from its commits but not on it, each with a reason; ' +
+      'like the milestone read, it attaches a release that only this open milestone was built from); ' +
       'abandon_stale (releaseIds, projectId?: show the user stale\'s list and abandon only those they pick); ' +
       'create_release (version, deliverable?, milestoneId?, notes?; idempotent per version); ' +
       'get_release (the release page; perBuildTemplate is a template, not open work); ' +
@@ -170,7 +172,8 @@ export const RELEASE_TOOLS = [
             'add_gate', 'update_gate', 'delete_gate', 'add_recommended_gates', 'list_gates',
             'list_templates', 'save_template', 'get_settings', 'save_settings',
             'report_check', 'report_deployment',
-            'list_releases', 'live_now', 'stale', 'abandon_stale', 'create_release', 'get_release', 'update_release',
+            'list_releases', 'live_now', 'stale', 'not_on_milestone', 'abandon_stale',
+            'create_release', 'get_release', 'update_release',
             'get_contents',
             'derive_contents',
             'add_content', 'remove_content', 'release_changelog', 'task_shipping',
