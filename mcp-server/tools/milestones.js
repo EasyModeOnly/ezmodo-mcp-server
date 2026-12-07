@@ -64,7 +64,8 @@ export const MILESTONE_TOOLS = [
         },
         version: {
           type: 'string',
-          description: 'Semver, for type "version", e.g. "2.0.0-beta"',
+          description: 'Optional semver for type "version", e.g. "2.0.0-beta". Leave empty for a named ' +
+            'milestone: each deliverable keeps its own version, set by a release run',
         },
         targetDate: {
           type: 'string',

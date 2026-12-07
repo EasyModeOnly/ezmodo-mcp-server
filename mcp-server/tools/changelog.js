@@ -34,7 +34,8 @@ export const CHANGELOG_TOOLS = [
   {
     name: 'get_changelog_entry',
     description: 'Get one changelog entry by id, with its markdown body: title, version, slug (the public ' +
-      'page address: the version, or the id when it has none), state (draft or published), milestoneId, ' +
+      'page address: the version; else, for a named milestone, its name kebab-cased and unique in the ' +
+      'project, e.g. feature-compendium; else the id), state (draft or published), milestoneId, ' +
       'releasedAt and publishedAt.',
     inputSchema: {
       type: 'object',
@@ -50,7 +51,8 @@ export const CHANGELOG_TOOLS = [
     description: 'Write and publish a project\'s release notes. ' + CHANGELOG_MODEL +
       'Actions: ' +
       'draft (milestoneId) — the milestone\'s entry, created as a draft when it has none, titled and versioned ' +
-      'after the milestone and seeded from its "What\'s new" (or a draft of it); returns the existing entry ' +
+      'after the milestone (a milestone with no version gets a slug from its name instead) ' +
+      'and seeded from its "What\'s new" (or a draft of it); returns the existing entry ' +
       'unchanged if there is one. There is no other way to create an entry; ' +
       'update (entryId, title?, version?, body?) — edit the public wording; only the fields you send change, ' +
       'and a published entry changes on the public page at once. version is the entry\'s URL slug, so it ' +
