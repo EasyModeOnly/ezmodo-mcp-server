@@ -575,6 +575,9 @@
        "ga"
       ]
      },
+     "deliverable": {
+      "type": "string"
+     },
      "editorUserId": {
       "type": "string"
      },

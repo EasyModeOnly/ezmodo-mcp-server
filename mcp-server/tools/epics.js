@@ -72,8 +72,9 @@ export const EPIC_TOOLS = [
             'create', 'update', 'generate_how_it_works', 'apply_how_it_works', 'how_it_works_context', 'add_editor', 'remove_editor', 'release',
             'move_out_deferred',
           ],
-          description: '"release" (version?) ships this epic alone as a version milestone plus first ' +
-            'candidate; refused (existingMilestone) if it is in an unshipped milestone: use manage_release. ' +
+          description: '"release" ships this epic alone as a milestone named after it plus a first ' +
+            'candidate at the deliverable\'s own next version; refused (existingMilestone) if it is in an ' +
+            'unshipped milestone: use manage_release. ' +
             '"add_editor"/"remove_editor": who else may change the plan and decide its questions. ' +
             '"how_it_works_context" then "apply_how_it_works" saves YOUR summary; prefer it to ' +
             '"generate_how_it_works" (server AI quota). ' +
@@ -85,11 +86,11 @@ export const EPIC_TOOLS = [
         },
         version: {
           type: 'string',
-          description: 'release: e.g. "1.4.0"',
+          description: 'release: milestone version; usually omit (milestones are named, not numbered)',
         },
         name: {
           type: 'string',
-          description: 'release: milestone name (default the version)',
+          description: 'release: milestone name (default the epic\'s title)',
         },
         parentMilestoneId: {
           type: 'string',
@@ -103,6 +104,10 @@ export const EPIC_TOOLS = [
           type: 'string',
           enum: ['alpha', 'beta', 'rc', 'ga'],
           description: 'release: first candidate\'s kind (default rc)',
+        },
+        deliverable: {
+          type: 'string',
+          description: 'release: deliverable id or key the first candidate builds (default the project\'s)',
         },
         editorUserId: {
           type: 'string',

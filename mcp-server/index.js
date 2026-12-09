@@ -54,7 +54,7 @@ if (credential) {
   console.error(`   Credential: ${credential.detail ?? ''} (from ${credential.source})`);
 } else {
   console.error('   Credential: none yet — the first tool call starts a browser sign-in');
-  console.error(`   Or set EZMODO_API_KEY. Generate a key at: ${CONFIG.settingsUrl}`);
+  console.error(`   Or set EZMODO_API_KEY. Generate a key at: ${CONFIG.settingsUrl} (paid plans only)`);
 }
 console.error('');
 

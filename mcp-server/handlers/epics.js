@@ -81,12 +81,12 @@ export async function manageEpic(args) {
   }
 }
 
-// Release this epic (E-262 #3067): a version milestone for the epic, the epic
+// Release this epic (E-262 #3067): a milestone named after the epic (E-366), the epic
 // in it and, unless newCandidate is false, its first candidate — one call
 // instead of three. An epic already in an unshipped milestone is refused with
 // that milestone (409), because the next build of it is a new candidate there,
 // not a second milestone.
-async function releaseEpic({ epicId, version, name, parentMilestoneId, newCandidate, kind }) {
+async function releaseEpic({ epicId, version, name, parentMilestoneId, newCandidate, kind, deliverable }) {
   if (!epicId) throw new Error('epicId is required to release an epic');
   const body = { id: epicId };
   if (version !== undefined) body.version = version;
@@ -94,6 +94,7 @@ async function releaseEpic({ epicId, version, name, parentMilestoneId, newCandid
   if (parentMilestoneId !== undefined) body.parentMilestoneId = parentMilestoneId;
   if (newCandidate !== undefined) body.newCandidate = newCandidate;
   if (kind !== undefined) body.kind = kind;
+  if (deliverable !== undefined) body.deliverable = deliverable;
   return callEzmodoAPI('mcpReleaseEpic', body);
 }
 

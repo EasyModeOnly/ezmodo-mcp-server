@@ -483,6 +483,24 @@ describe('epic discussion (E-259)', () => {
       expect(props.kind.enum).toEqual(['alpha', 'beta', 'rc', 'ga']);
       expect(props.newCandidate.type).toBe('boolean');
     });
+
+    // T:4431 (E-366): milestones are named, not numbered.
+    it('releases a named milestone: no version, the candidate on a chosen deliverable', async () => {
+      mockCallEzmodoAPI.mockResolvedValueOnce({ milestone: { id: 'm3', name: 'Push' }, candidate: { versionLabel: '0.6.0-rc.1' } });
+      await manageEpic({ action: 'release', epicId: 'e3', deliverable: 'desktop' });
+      expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpReleaseEpic', { id: 'e3', deliverable: 'desktop' });
+    });
+
+    it('tells the agent the milestone is named after the epic and the version is optional', async () => {
+      const { EPIC_TOOLS } = await import('../tools/epics.js');
+      const tool = EPIC_TOOLS.find((t) => t.name === 'manage_epic');
+      const props = tool.inputSchema.properties;
+      expect(props.action.description).toMatch(/milestone named after it/);
+      expect(props.action.description).toMatch(/deliverable's own next version/);
+      expect(props.name.description).toMatch(/epic's title/);
+      expect(props.version.description).toMatch(/usually omit/);
+      expect(props.deliverable.type).toBe('string');
+    });
   });
 
   it('describes the comment kinds on the tool itself', async () => {

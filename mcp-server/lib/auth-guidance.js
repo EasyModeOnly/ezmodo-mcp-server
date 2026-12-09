@@ -94,7 +94,8 @@ export function signInRequired({ authUrl, reason } = {}) {
       }),
     alternatives: [
       `Set EZMODO_API_KEY in the environment instead — generate a key at ${CONFIG.settingsUrl}. ` +
-        'This is the right path for CI and anything headless.',
+        'This is the right path for CI and anything headless. API keys need a paid plan; ' +
+        'on a free plan, sign in with `authenticate` instead.',
     ],
     notes: CAVEATS,
   };
