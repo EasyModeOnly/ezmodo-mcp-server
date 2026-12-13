@@ -138,6 +138,10 @@ export async function getTestingSummary(args) {
   if (view === 'trend') {
     return callEzmodoAPI('mcpGetTestingTrend', params);
   }
+  // E-371 T:4519: run time, failures, flaky cases and manual runs.
+  if (view === 'health') {
+    return callEzmodoAPI('mcpGetTestingHealth', params);
+  }
   return callEzmodoAPI('mcpGetTestingSummary', params);
 }
 

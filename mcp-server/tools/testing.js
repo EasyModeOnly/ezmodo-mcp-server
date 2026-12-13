@@ -686,7 +686,10 @@ export const TESTING_TOOLS = [
       'totalCases counts case x environment), flakyCount/flakyCases and medianRunAgeDays. ' +
       'view "confidence" returns shipping confidence for a release candidate per environment ' +
       '(pass rate, suites run and not run, suite_pass_rate gate status); view "trend" returns ' +
-      'daily pass/fail/skip/blocked counts.',
+      'daily pass/fail/skip/blocked counts. view "health" answers whether testing itself is healthy ' +
+      'over days (vs the days before): suite run time (median, p90, change), slowest cases, flaky cases ' +
+      '(pass and fail on one commit, scored flips/runs), new vs ongoing failures, and manual run time ' +
+      'and wait; filter with environmentId, suiteId, kind.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -700,7 +703,7 @@ export const TESTING_TOOLS = [
         },
         view: {
           type: 'string',
-          enum: ['summary', 'confidence', 'trend'],
+          enum: ['summary', 'confidence', 'trend', 'health'],
           description: 'What to return (default "summary")',
         },
         candidateId: {
@@ -709,7 +712,20 @@ export const TESTING_TOOLS = [
         },
         days: {
           type: 'number',
-          description: 'view "trend": days of history, 1-90 (default 30)',
+          description: 'view "trend" or "health": days of history, 1-90 (default 30)',
+        },
+        environmentId: {
+          type: 'string',
+          description: 'view "health": only this environment',
+        },
+        suiteId: {
+          type: 'string',
+          description: 'view "health": only this suite\'s runs',
+        },
+        kind: {
+          type: 'string',
+          enum: ['ci', 'manual', 'release'],
+          description: 'view "health": only runs started this way; results recorded outside a run count as manual',
         },
       },
       required: ['projectId'],

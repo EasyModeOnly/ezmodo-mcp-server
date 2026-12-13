@@ -604,6 +604,7 @@ export const ENDPOINT_MAP = {
   'mcpGetTestingSummary': { route: 'mcp/v1/testing/summary', method: 'GET' },
   'mcpGetTestingConfidence': { route: 'mcp/v1/testing/confidence', method: 'GET' },
   'mcpGetTestingTrend': { route: 'mcp/v1/testing/trend', method: 'GET' },
+  'mcpGetTestingHealth': { route: 'mcp/v1/testing/health', method: 'GET' }, // E-371 T:4519
 
   // Test Suites (project-level test case grouping)
   'mcpListTestSuites': { route: 'mcp/v1/testing/suites', method: 'GET' },

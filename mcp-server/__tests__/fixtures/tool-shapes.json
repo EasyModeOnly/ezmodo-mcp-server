@@ -9349,7 +9349,8 @@
       "enum": [
        "summary",
        "confidence",
-       "trend"
+       "trend",
+       "health"
       ]
      },
      "candidateId": {
@@ -9357,6 +9358,20 @@
      },
      "days": {
       "type": "number"
+     },
+     "environmentId": {
+      "type": "string"
+     },
+     "suiteId": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "ci",
+       "manual",
+       "release"
+      ]
      }
     },
     "required": [

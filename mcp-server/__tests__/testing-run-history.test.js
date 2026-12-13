@@ -147,3 +147,22 @@ describe('project-level runs (E-278 #3032)', () => {
     expect(list.inputSchema.properties.runStatus.type).toBe('string');
   });
 });
+
+describe('get_testing_summary view "health" (E-371 T:4519)', () => {
+  it('routes to the health endpoint with its filters', async () => {
+    const { getTestingSummary } = await import('../handlers/testing.js');
+    await getTestingSummary({ projectId: 'p1', view: 'health', days: 14, kind: 'ci', suiteId: 's1', environmentId: 'e1' });
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpGetTestingHealth', {
+      projectId: 'p1', days: 14, kind: 'ci', suiteId: 's1', environmentId: 'e1',
+    });
+    expect(ENDPOINT_MAP.mcpGetTestingHealth).toEqual({ route: 'mcp/v1/testing/health', method: 'GET' });
+  });
+
+  it('declares the view and its filters', () => {
+    const tool = TESTING_TOOLS.find((t) => t.name === 'get_testing_summary');
+    expect(tool.inputSchema.properties.view.enum).toContain('health');
+    expect(tool.inputSchema.properties.kind.enum).toEqual(['ci', 'manual', 'release']);
+    expect(tool.inputSchema.properties.suiteId.type).toBe('string');
+    expect(tool.inputSchema.properties.environmentId.type).toBe('string');
+  });
+});
