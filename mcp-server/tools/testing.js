@@ -724,8 +724,9 @@ export const TESTING_TOOLS = [
         },
         kind: {
           type: 'string',
-          enum: ['ci', 'manual', 'release'],
-          description: 'view "health": only runs started this way; results recorded outside a run count as manual',
+          enum: ['ci', 'regression', 'smoke', 'manual'],
+          description: 'view "health": only runs of this kind. A suite whose category is regression or smoke is that kind; ' +
+            'otherwise a CI upload is ci and anything else (a person, a release, results recorded outside a run) is manual',
         },
       },
       required: ['projectId'],

@@ -161,7 +161,7 @@ describe('get_testing_summary view "health" (E-371 T:4519)', () => {
   it('declares the view and its filters', () => {
     const tool = TESTING_TOOLS.find((t) => t.name === 'get_testing_summary');
     expect(tool.inputSchema.properties.view.enum).toContain('health');
-    expect(tool.inputSchema.properties.kind.enum).toEqual(['ci', 'manual', 'release']);
+    expect(tool.inputSchema.properties.kind.enum).toEqual(['ci', 'regression', 'smoke', 'manual']);
     expect(tool.inputSchema.properties.suiteId.type).toBe('string');
     expect(tool.inputSchema.properties.environmentId.type).toBe('string');
   });

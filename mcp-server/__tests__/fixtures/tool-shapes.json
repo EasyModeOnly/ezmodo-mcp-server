@@ -9369,8 +9369,9 @@
       "type": "string",
       "enum": [
        "ci",
-       "manual",
-       "release"
+       "regression",
+       "smoke",
+       "manual"
       ]
      }
     },
