@@ -688,8 +688,9 @@ export const TESTING_TOOLS = [
       '(pass rate, suites run and not run, suite_pass_rate gate status); view "trend" returns ' +
       'daily pass/fail/skip/blocked counts. view "health" answers whether testing itself is healthy ' +
       'over days (vs the days before): suite run time (median, p90, change), slowest cases, flaky cases ' +
-      '(pass and fail on one commit, scored flips/runs), new vs ongoing failures, and manual run time ' +
-      'and wait; filter with environmentId, suiteId, kind.',
+      '(pass and fail on one commit, scored flips/runs, each with its linked tasks), new vs ongoing ' +
+      'failures, manual run time and wait with recent runs, and release wait per candidate (with its releaseId); ' +
+      'filter with environmentId, suiteId, kind.',
     inputSchema: {
       type: 'object',
       properties: {

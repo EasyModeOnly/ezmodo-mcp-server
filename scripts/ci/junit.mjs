@@ -71,11 +71,15 @@ export function xmlEscape(s) {
  * with its own `classname` keeps it (bun-junit.mjs, one per test file).
  * `properties` go on the <testsuite>; a result's own `properties` go on its
  * <testcase> and win over the suite's on import.
+ * `wallMs` is how long the whole run took; it becomes the suite time, which
+ * EzModo reads as the run's duration (E:371 T:4525). A harness that runs
+ * cases concurrently must pass it: without it the suite time is the cases
+ * added up, which overstates a parallel run.
  */
-export function toJUnit(suiteName, classname, results, { properties } = {}) {
+export function toJUnit(suiteName, classname, results, { properties, wallMs } = {}) {
   const failures = results.filter((r) => r.status === "fail").length
   const skipped = results.filter((r) => r.status === "skip").length
-  const time = results.reduce((t, r) => t + r.durationMs, 0) / 1000
+  const time = (Number.isFinite(wallMs) && wallMs > 0 ? wallMs : results.reduce((t, r) => t + r.durationMs, 0)) / 1000
   const cases = results.map((r) => {
     const open = `    <testcase classname="${xmlEscape(r.classname ?? classname)}" name="${xmlEscape(r.name)}" time="${(r.durationMs / 1000).toFixed(3)}"`
     const props = propertiesXml(r.properties, "      ")
