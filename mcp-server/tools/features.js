@@ -41,7 +41,7 @@ export const FEATURE_TOOLS = [
             'touching them auto-links. "promote_epic" (epicId) creates a feature from an epic and ' +
             'links it. "how_it_works_context" then "apply_how_it_works" saves YOUR summary; prefer ' +
             'it to "generate_how_it_works" (server AI quota). "apply_init" (organizationId, nodes) ' +
-            'commits a human-approved init proposal.',
+            'commits a human-approved init proposal, with each node\'s owned paths.',
         },
         // --- Identifiers ---
         organizationId: {
@@ -134,7 +134,10 @@ export const FEATURE_TOOLS = [
         nodes: {
           type: 'array',
           description: 'apply_init: nodes {tempId, title, description?, status?, ' +
-            'parentTempId?|parentFeatureId?, mergeIntoFeatureId?, projectId?, links?, howItWorks?}',
+            'parentTempId?|parentFeatureId?, mergeIntoFeatureId?, projectId?|projectIds?, links?, ' +
+            'howItWorks?, paths?}. paths: repo-relative folders/files the feature OWNS, added to ' +
+            'its code paths in the node\'s project so later work touching them auto-links; a ' +
+            'refused path is reported (pathError) without failing the node',
           items: { type: 'object' },
         },
       },
