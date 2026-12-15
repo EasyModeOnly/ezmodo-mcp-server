@@ -416,3 +416,38 @@ describe('get_release_readiness with deliverables (E-280)', () => {
     expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpMilestoneRelease', { milestoneId: 'm1', deliverable: 'web' });
   });
 });
+
+describe('manage_release release_wait (T:4538)', () => {
+  it('is an action of manage_release, mapped to the MCP candidate route', () => {
+    const tool = TOOLS.find((t) => t.name === 'manage_release');
+    expect(tool.inputSchema.properties.action.enum).toContain('release_wait');
+    expect(ENDPOINT_MAP.mcpCandidateReleaseWait).toEqual({
+      route: 'mcp/v1/release-candidates/{id}/release-wait', method: 'GET',
+    });
+  });
+
+  it('reads a build by candidateId', async () => {
+    mockCallEzmodoAPI.mockResolvedValueOnce({ candidateId: 'c1', environments: [] });
+    const r = await manageRelease({ action: 'release_wait', candidateId: 'c1', version: '0.1.0' });
+    expect(mockCallEzmodoAPI).toHaveBeenCalledTimes(1);
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpCandidateReleaseWait', { id: 'c1' });
+    expect(r.candidateId).toBe('c1');
+  });
+
+  it('resolves deliverable + version (+ candidate label) to the build first', async () => {
+    mockReadConfig.mockResolvedValue({ projectId: 'cfg-p' });
+    mockCallEzmodoAPI.mockResolvedValueOnce({ id: 'c9' }).mockResolvedValueOnce({ environments: [] });
+    await manageRelease({ action: 'release_wait', deliverable: 'api', version: '1.7.7', candidate: '1.7.7+build.2' });
+    expect(mockCallEzmodoAPI).toHaveBeenNthCalledWith(1, 'mcpLookupReleaseCandidate', {
+      projectId: 'cfg-p', version: '1.7.7', deliverable: 'api', candidate: '1.7.7+build.2',
+    });
+    expect(mockCallEzmodoAPI).toHaveBeenNthCalledWith(2, 'mcpCandidateReleaseWait', { id: 'c9' });
+  });
+
+  it('says what it needs, and when no build matches', async () => {
+    await expect(manageRelease({ action: 'release_wait' })).rejects.toThrow(/candidateId, or deliverable \+ version/);
+    mockCallEzmodoAPI.mockResolvedValueOnce(null);
+    await expect(manageRelease({ action: 'release_wait', projectId: 'p1', deliverable: 'api', version: '9.9.9' }))
+      .rejects.toThrow(/No candidate found for api 9.9.9/);
+  });
+});

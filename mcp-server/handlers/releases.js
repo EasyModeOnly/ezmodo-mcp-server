@@ -176,6 +176,19 @@ export async function manageRelease(args = {}) {
     }
     return callEzmodoAPI('mcpUpdateReleaseCandidate', body);
   }
+  case 'release_wait': {
+    // How long the build has waited per environment, beside the usual
+    // median (T:4538). Named like get_release_readiness names a build.
+    let candidateId = args.candidateId;
+    if (!candidateId && args.version) {
+      candidateId = (await lookupCandidate(args, action))?.id;
+      if (!candidateId) {
+        throw new Error(`No candidate found for ${args.deliverable ? `${args.deliverable} ` : ''}${args.version}.`);
+      }
+    }
+    if (!candidateId) throw new Error('release_wait needs candidateId, or deliverable + version.');
+    return callEzmodoAPI('mcpCandidateReleaseWait', { id: candidateId });
+  }
   case 'promote':
     need(args, ['candidateId', 'environment'], action);
     return callEzmodoAPI('mcpPromoteReleaseCandidate', { id: args.candidateId, ...pick(args, ['environment', 'notes']), source: 'api' });

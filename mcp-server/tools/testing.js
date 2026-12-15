@@ -208,7 +208,8 @@ export const TESTING_TOOLS = [
       'then record_result (runId, caseId, overallStatus) per case and complete_run (runId); neither needs ' +
       'suiteId. List runs with list_test_suites runs:true. ' +
       'import_results records a CI results file (JUnit XML, xUnit v2 XML, or JSON ' +
-      '{results:[{key,name,status,durationMs,message}]}) as one completed run with trigger "ci": filePath or ' +
+      '{durationMs?,results:[{key,name,status,durationMs,message}]}; top-level durationMs is the run\'s ' +
+      'wall-clock time) as one completed run with trigger "ci": filePath or ' +
       'content, plus suite?, environment, commitSha. A result matches the case whose externalKey equals JUnit ' +
       'classname.name (set with manage_test_case). Re-importing the same file for the same suite, commit and ' +
       'environment returns the first import (duplicate:true). With runId it records into that open run instead ' +

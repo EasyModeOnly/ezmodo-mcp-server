@@ -1789,6 +1789,7 @@
       "enum": [
        "create_candidate",
        "update_candidate",
+       "release_wait",
        "promote",
        "sign_off",
        "approve",

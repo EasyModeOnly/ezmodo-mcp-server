@@ -346,6 +346,8 @@ export const ENDPOINT_MAP = {
   'mcpReportReleaseDeployment': { route: 'mcp/v1/releases/deployments', method: 'POST' },
   'mcpUpdateReleaseCandidate': { route: 'mcp/v1/release-candidates/{id}', method: 'PATCH' },
   'mcpReleaseReadiness': { route: 'mcp/v1/release-candidates/{id}/readiness', method: 'GET' },
+  // A build's release wait per environment, with the usual median (T:4538).
+  'mcpCandidateReleaseWait': { route: 'mcp/v1/release-candidates/{id}/release-wait', method: 'GET' },
   'mcpPromoteReleaseCandidate': { route: 'mcp/v1/release-candidates/{id}/promote', method: 'POST' },
   'mcpSignOffReleaseCandidate': { route: 'mcp/v1/release-candidates/{id}/signoff', method: 'POST' },
   // EzModo as the approver (E-307 #3465): a person lets a build go to an

@@ -83,6 +83,8 @@ export const RELEASE_TOOLS = [
       'update_candidate (candidateId, notes?, commitSha?, status: active|rejected|shipped, rejectionReason?; ' +
       'active clears a rejection; versionLabel? renames the build, refused if taken in the release or the build ' +
       'was rejected); ' +
+      'release_wait (candidateId, or deliverable + version + candidate?: how long the build has waited in each ' +
+      'environment it reached, beside the usual median); ' +
       'promote (candidateId, environment, notes?); sign_off (candidateId, environment, note?); ' +
       'approve (USER-ONLY, their sign-off, never yours; candidateId, environment, note?: a person approves the ' +
       'build where EzModo is the approver. Nothing ships on approval; the deploy workflow starts with the ' +
@@ -163,7 +165,8 @@ export const RELEASE_TOOLS = [
         action: {
           type: 'string',
           enum: [
-            'create_candidate', 'update_candidate', 'promote', 'sign_off', 'approve', 'cancel_approval', 'release_to_dev',
+            'create_candidate', 'update_candidate', 'release_wait', 'promote', 'sign_off', 'approve', 'cancel_approval',
+            'release_to_dev',
             'list_dev_releases', 'preview_run', 'start', 'run_status', 'stop_run',
             'problems', 'report_problem', 'hold_all', 'waive_problem', 'drop', 'retry_deploy', 'hotfix', 'rollback',
             'waive', 'revoke_waiver',
@@ -193,7 +196,9 @@ export const RELEASE_TOOLS = [
           description: 'apply_checklist: also align OPEN steps with the template',
         },
         candidateId: { type: 'string', description: 'Release candidate id' },
-        candidate: { type: 'string', description: 'report_*: candidate id or version label' },
+        candidate: {
+          type: 'string', description: 'report_*, release_wait: candidate id or version label',
+        },
         environment: { type: 'string', description: 'Environment id, key or alias' },
         versionLabel: {
           type: 'string', description: 'e.g. "1.4.0-rc.2"',
