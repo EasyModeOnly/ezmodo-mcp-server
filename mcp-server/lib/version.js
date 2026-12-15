@@ -7,4 +7,4 @@
  *
  * Update this when bumping the version in package.json.
  */
-export const MCP_VERSION = '1.7.5';
+export const MCP_VERSION = '1.8.0';
