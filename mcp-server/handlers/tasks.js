@@ -78,25 +78,32 @@ async function suggestedEdits({ taskId, editId, answer, note }, answering) {
 /**
  * Personal reminders (E-265). With a taskId, apply reminders.add / .remove to
  * that task and return what the caller has on it; without one, list their
- * upcoming reminders everywhere.
+ * upcoming reminders everywhere. reminders.done marks fired reminders handled,
+ * as the Inbox's Done does (T:4737); it needs no taskId, since a fired
+ * reminder's id is enough.
  */
 async function taskReminders({ taskId, reminders = {} }) {
+  const done = reminders.done?.length
+    ? await callEzmodoAPI('mcpDoneReminders', { reminderIds: reminders.done })
+    : null;
   if (!taskId) {
     if (reminders.add?.length || reminders.remove?.length) {
       throw new Error('taskId is required to add or remove reminders');
     }
+    if (done) return done;
     return callEzmodoAPI('mcpListReminders', {});
   }
-  return callEzmodoAPI('mcpTaskReminders', {
+  const result = await callEzmodoAPI('mcpTaskReminders', {
     taskId,
     add: reminders.add || [],
     remove: reminders.remove || [],
   });
+  return done ? { ...result, done: done.done, failed: done.failed } : result;
 }
 
 /** True when a `reminders` argument actually asks for a change. */
 function hasReminderChanges(reminders) {
-  return Boolean(reminders && (reminders.add?.length || reminders.remove?.length));
+  return Boolean(reminders && (reminders.add?.length || reminders.remove?.length || reminders.done?.length));
 }
 
 /**
@@ -433,6 +440,8 @@ async function updateTask(allArgs) {
     if (result && typeof result === 'object') {
       result.reminders = rem?.reminders ?? rem;
       if (rem?.timezoneNote) result.timezoneNote = rem.timezoneNote;
+      if (rem?.done) result.remindersDone = rem.done;
+      if (rem?.failed?.length) result.remindersFailed = rem.failed;
     }
   }
 

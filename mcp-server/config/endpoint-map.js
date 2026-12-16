@@ -578,6 +578,8 @@ export const ENDPOINT_MAP = {
   // Personal reminders on tasks and todos (E-265). Always the caller's own.
   'mcpTaskReminders': { route: 'mcp/v1/tasks/reminders', method: 'POST' },
   'mcpListReminders': { route: 'mcp/v1/reminders', method: 'GET' },
+  // Done on fired reminders, the Inbox's Done (T:4737).
+  'mcpDoneReminders': { route: 'mcp/v1/reminders/done', method: 'POST' },
 
   // Personal notes (E-204). Private to the calling user, cross-org; content is
   // markdown over MCP. `{param}` placeholders are filled by the http client.

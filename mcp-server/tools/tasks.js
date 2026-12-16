@@ -98,6 +98,11 @@ export const TASK_TOOLS = [
               items: { type: 'string' },
               description: 'Reminder IDs',
             },
+            done: {
+              type: 'array',
+              items: { type: 'string' },
+              description: 'IDs of fired reminders you handled; clears them from the Inbox. No taskId needed',
+            },
           },
         },
         claimNote: {

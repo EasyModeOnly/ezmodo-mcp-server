@@ -70,10 +70,50 @@ describe('manage_task reminders', () => {
     expect(result.timezoneNote).toBe('UTC assumed');
   });
 
+  it('marks fired reminders done without a taskId (T:4737)', async () => {
+    mockCallEzmodoAPI.mockResolvedValueOnce({ done: [{ id: 'r1' }], failed: [] });
+    const result = await manageTask({ action: 'reminders', reminders: { done: ['r1'] } });
+    expect(mockCallEzmodoAPI).toHaveBeenCalledTimes(1);
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpDoneReminders', { reminderIds: ['r1'] });
+    expect(result.done).toEqual([{ id: 'r1' }]);
+  });
+
+  it('marks done and then lists the task when a taskId is given', async () => {
+    mockCallEzmodoAPI
+      .mockResolvedValueOnce({ done: [{ id: 'r1' }], failed: [{ reminderId: 'r2', error: 'not fired yet' }] })
+      .mockResolvedValueOnce({ taskId: 't1', reminders: [] });
+    const result = await manageTask({ action: 'reminders', taskId: 't1', reminders: { done: ['r1', 'r2'] } });
+    expect(mockCallEzmodoAPI).toHaveBeenNthCalledWith(1, 'mcpDoneReminders', { reminderIds: ['r1', 'r2'] });
+    expect(mockCallEzmodoAPI).toHaveBeenNthCalledWith(2, 'mcpTaskReminders', { taskId: 't1', add: [], remove: [] });
+    expect(result.done).toEqual([{ id: 'r1' }]);
+    expect(result.failed).toEqual([{ reminderId: 'r2', error: 'not fired yet' }]);
+  });
+
+  it('an update that only marks reminders done does not call the task update', async () => {
+    mockCallEzmodoAPI
+      .mockResolvedValueOnce({ done: [{ id: 'r1' }], failed: [] })
+      .mockResolvedValueOnce({ taskId: 't1', reminders: [] });
+    await manageTask({ action: 'update', taskId: 't1', reminders: { done: ['r1'] } });
+    expect(mockCallEzmodoAPI).not.toHaveBeenCalledWith('mcpUpdateTask', expect.anything());
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpDoneReminders', { reminderIds: ['r1'] });
+  });
+
+  it('an update with other fields reports the reminders it marked done', async () => {
+    mockCallEzmodoAPI
+      .mockResolvedValueOnce({ taskId: 't1' })
+      .mockResolvedValueOnce({ done: [{ id: 'r1' }], failed: [] })
+      .mockResolvedValueOnce({ taskId: 't1', reminders: [] });
+    const result = await manageTask({ action: 'update', taskId: 't1', priority: 'low', reminders: { done: ['r1'] } });
+    expect(mockCallEzmodoAPI).toHaveBeenNthCalledWith(1, 'mcpUpdateTask', { taskId: 't1', priority: 'low' });
+    expect(result.remindersDone).toEqual([{ id: 'r1' }]);
+    expect(result).not.toHaveProperty('remindersFailed');
+  });
+
   it('declares the reminders action and parameter', () => {
     const tool = TASK_TOOLS.find((t) => t.name === 'manage_task');
     expect(tool.inputSchema.properties.action.enum).toContain('reminders');
     expect(tool.inputSchema.properties.reminders.properties.add.items.properties).toHaveProperty('relativeToDue');
+    expect(tool.inputSchema.properties.reminders.properties.done.items.type).toBe('string');
   });
 });
 

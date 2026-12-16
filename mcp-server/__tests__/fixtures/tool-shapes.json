@@ -4381,6 +4381,12 @@
         "items": {
          "type": "string"
         }
+       },
+       "done": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
        }
       }
      },
