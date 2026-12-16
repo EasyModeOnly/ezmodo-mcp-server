@@ -94,6 +94,11 @@ export const FEATURE_TOOLS = [
           type: 'string',
           description: 'Omit for a root; "" on update makes it one',
         },
+        expectedUpdatedAt: {
+          type: 'string',
+          description: 'Update: the updatedAt you read, exactly. A feature changed since is refused ' +
+            'with 409, not overwritten: fetch, reapply, retry. Omitted, the last save wins.',
+        },
         // --- link / unlink fields ---
         targetType: {
           type: 'string',

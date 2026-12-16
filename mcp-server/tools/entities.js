@@ -67,6 +67,11 @@ export const ENTITY_TOOLS = [
           type: 'string',
           description: 'Parent goal ID for goal hierarchy (create only)',
         },
+        expectedUpdatedAt: {
+          type: 'string',
+          description: 'Update: the updatedAt you read, exactly. A goal changed since is refused ' +
+            'with 409, not overwritten: fetch, reapply, retry. Omitted, the last save wins.',
+        },
         metrics: {
           type: 'array',
           description: 'Goal metrics. Used by create and update.',

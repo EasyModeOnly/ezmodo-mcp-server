@@ -2529,6 +2529,9 @@
      "parentFeatureId": {
       "type": "string"
      },
+     "expectedUpdatedAt": {
+      "type": "string"
+     },
      "targetType": {
       "type": "string",
       "enum": [
@@ -6484,6 +6487,9 @@
       ]
      },
      "parentGoalId": {
+      "type": "string"
+     },
+     "expectedUpdatedAt": {
       "type": "string"
      },
      "metrics": {
