@@ -76,7 +76,8 @@ async function suggestedEdits({ taskId, editId, answer, note }, answering) {
 }
 
 /**
- * Personal reminders (E-265). With a taskId, apply reminders.add / .remove to
+ * Personal reminders (E-265). With a taskId, apply reminders.add / .update /
+ * .remove to
  * that task and return what the caller has on it; without one, list their
  * upcoming reminders everywhere. reminders.done marks fired reminders handled,
  * as the Inbox's Done does (T:4737); it needs no taskId, since a fired
@@ -87,8 +88,8 @@ async function taskReminders({ taskId, reminders = {} }) {
     ? await callEzmodoAPI('mcpDoneReminders', { reminderIds: reminders.done })
     : null;
   if (!taskId) {
-    if (reminders.add?.length || reminders.remove?.length) {
-      throw new Error('taskId is required to add or remove reminders');
+    if (reminders.add?.length || reminders.update?.length || reminders.remove?.length) {
+      throw new Error('taskId is required to add, update or remove reminders');
     }
     if (done) return done;
     return callEzmodoAPI('mcpListReminders', {});
@@ -96,6 +97,7 @@ async function taskReminders({ taskId, reminders = {} }) {
   const result = await callEzmodoAPI('mcpTaskReminders', {
     taskId,
     add: reminders.add || [],
+    update: reminders.update || [],
     remove: reminders.remove || [],
   });
   return done ? { ...result, done: done.done, failed: done.failed } : result;
@@ -103,7 +105,8 @@ async function taskReminders({ taskId, reminders = {} }) {
 
 /** True when a `reminders` argument actually asks for a change. */
 function hasReminderChanges(reminders) {
-  return Boolean(reminders && (reminders.add?.length || reminders.remove?.length || reminders.done?.length));
+  return Boolean(reminders && (reminders.add?.length || reminders.update?.length
+    || reminders.remove?.length || reminders.done?.length));
 }
 
 /**

@@ -93,6 +93,21 @@ export const TASK_TOOLS = [
                 },
               },
             },
+            update: {
+              type: 'array',
+              description: 'Edit in place: a new time re-arms it; a note alone keeps it where it is',
+              items: {
+                type: 'object',
+                properties: {
+                  id: { type: 'string', description: 'Reminder ID' },
+                  remindAt: { type: 'string' },
+                  relativeToDue: { type: 'string' },
+                  timezone: { type: 'string' },
+                  note: { type: 'string', description: '"" clears it' },
+                },
+                required: ['id'],
+              },
+            },
             remove: {
               type: 'array',
               items: { type: 'string' },

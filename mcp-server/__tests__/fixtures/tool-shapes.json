@@ -4376,6 +4376,32 @@
          }
         }
        },
+       "update": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "remindAt": {
+           "type": "string"
+          },
+          "relativeToDue": {
+           "type": "string"
+          },
+          "timezone": {
+           "type": "string"
+          },
+          "note": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id"
+         ]
+        }
+       },
        "remove": {
         "type": "array",
         "items": {

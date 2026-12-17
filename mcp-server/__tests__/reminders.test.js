@@ -35,8 +35,35 @@ describe('manage_task reminders', () => {
     expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpTaskReminders', {
       taskId: 't1',
       add: [{ remindAt: '2026-10-02T09:00' }],
+      update: [],
       remove: ['r9'],
     });
+  });
+
+  it('edits a reminder in place (T:4774)', async () => {
+    mockCallEzmodoAPI.mockResolvedValueOnce({ reminders: [] });
+    await manageTask({
+      action: 'reminders',
+      taskId: 't1',
+      reminders: { update: [{ id: 'r1', note: 'Ask Jordan' }] },
+    });
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpTaskReminders', {
+      taskId: 't1',
+      add: [],
+      update: [{ id: 'r1', note: 'Ask Jordan' }],
+      remove: [],
+    });
+  });
+
+  it('refuses to update without a taskId', async () => {
+    await expect(manageTask({ action: 'reminders', reminders: { update: [{ id: 'r1', note: 'x' }] } }))
+      .rejects.toThrow(/taskId is required/);
+  });
+
+  it('declares update on the manage_task reminders schema', () => {
+    const tool = TASK_TOOLS.find((t) => t.name === 'manage_task');
+    const update = tool.inputSchema.properties.reminders.properties.update;
+    expect(update.items.required).toEqual(['id']);
   });
 
   it('lists upcoming reminders when no taskId is given', async () => {
@@ -84,7 +111,7 @@ describe('manage_task reminders', () => {
       .mockResolvedValueOnce({ taskId: 't1', reminders: [] });
     const result = await manageTask({ action: 'reminders', taskId: 't1', reminders: { done: ['r1', 'r2'] } });
     expect(mockCallEzmodoAPI).toHaveBeenNthCalledWith(1, 'mcpDoneReminders', { reminderIds: ['r1', 'r2'] });
-    expect(mockCallEzmodoAPI).toHaveBeenNthCalledWith(2, 'mcpTaskReminders', { taskId: 't1', add: [], remove: [] });
+    expect(mockCallEzmodoAPI).toHaveBeenNthCalledWith(2, 'mcpTaskReminders', { taskId: 't1', add: [], update: [], remove: [] });
     expect(result.done).toEqual([{ id: 'r1' }]);
     expect(result.failed).toEqual([{ reminderId: 'r2', error: 'not fired yet' }]);
   });
