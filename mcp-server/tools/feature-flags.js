@@ -34,7 +34,8 @@ export const FEATURE_FLAG_TOOLS = [
           description: 'Action to perform. "transition" advances lifecycle status (pass flagId + ' +
             'status + reason). "link"/"unlink" attach/detach the flag to an artifact (pass flagId + ' +
             'targetType + targetId). "set_environment_config" sets the flag\'s served state in ONE ' +
-            'environment (pass flagId + environmentId + enabled + rolloutPercentage [+ defaultVariantId]) — ' +
+            'environment (pass flagId + environmentId and any of enabled, rolloutPercentage, ' +
+            'defaultVariantId; a field left out stays as it is) — ' +
             'this is how you turn a flag on in dev but off in prod (E-186).',
         },
         // --- per-environment served state (E-186, action set_environment_config) ---
@@ -96,7 +97,7 @@ export const FEATURE_FLAG_TOOLS = [
         defaultVariantId: {
           type: 'string',
           description: 'Variant served when the flag is on and no rule matched (fallthrough). ' +
-            'Empty string clears it (update)',
+            'Empty string clears it (update, set_environment_config)',
         },
         properties: {
           type: 'object',
