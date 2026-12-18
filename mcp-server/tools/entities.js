@@ -129,7 +129,8 @@ export const ENTITY_TOOLS = [
       'REPLACES what the team answers, each a workspace tag (list_tags) with a one-line description; ' +
       'a topic belongs to one team; defaultOwnerId is the member assigned its questions; escalationContactId ' +
       'hears about unanswered ones ("" clears either). ' +
-      '"update" (workspace admin): parentTeamId and/or projectIds of teamId; create takes them too.',
+      '"update" (workspace admin or the team\'s lead): parentTeamId and/or projectIds of teamId; create takes ' +
+      'them too. A new parent also needs its lead (or an admin); a lead adds only projects they can open.',
     inputSchema: {
       type: 'object',
       properties: {
