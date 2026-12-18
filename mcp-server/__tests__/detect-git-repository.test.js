@@ -45,6 +45,7 @@ jest.unstable_mockModule('../handlers/tags.js', () => ({
 
 jest.unstable_mockModule('../handlers/questions.js', () => ({
   answeredWhileAway: jest.fn().mockResolvedValue([]),
+  fetchRoutableTeams: jest.fn().mockResolvedValue([]),
 }));
 
 jest.unstable_mockModule('../config/index.js', () => ({

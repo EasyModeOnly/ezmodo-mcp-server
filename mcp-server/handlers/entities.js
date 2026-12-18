@@ -3,7 +3,7 @@
  * Handler functions for goals, teams, and labels
  *
  * Consolidated: manageGoal dispatches create/update/delete.
- * manageTeam dispatches create.
+ * manageTeam dispatches create, list_routable and set_routing (E-381).
  * getGoal unifies get (by ID or number) and list.
  */
 
@@ -33,6 +33,8 @@ export async function manageTeam(args) {
   const { action, ...params } = args;
   switch (action) {
   case 'create': return createTeam(params);
+  case 'list_routable': return callEzmodoAPI('mcpListRoutableTeams', pickDefined(params, ['organizationId']));
+  case 'set_routing': return setTeamRouting(params);
   default: throw new Error(`Unknown action: ${action}`);
   }
 }
@@ -103,4 +105,21 @@ async function applyGoalHowItWorks({ goalId, markdown, sources }) {
 
 async function createTeam(args) {
   return callEzmodoAPI('mcpCreateTeam', args);
+}
+
+// set_routing: what a team answers and who gets its questions (E-381 T:4861).
+// Only the fields given are sent, so an omitted one is left alone.
+async function setTeamRouting(args) {
+  if (!args.teamId) throw new Error('teamId is required for set_routing');
+  return callEzmodoAPI('mcpSetTeamRouting',
+    pickDefined(args, ['organizationId', 'teamId', 'topics', 'defaultOwnerId', 'escalationContactId',
+      'escalationRemindDays', 'escalationAskerDays', 'acceptsAgentQuestions']));
+}
+
+function pickDefined(args, keys) {
+  const out = {};
+  for (const k of keys) {
+    if (args[k] !== undefined) out[k] = args[k];
+  }
+  return out;
 }

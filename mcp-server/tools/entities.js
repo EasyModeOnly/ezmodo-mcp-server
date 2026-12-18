@@ -123,14 +123,56 @@ export const ENTITY_TOOLS = [
     name: 'manage_team',
     description: 'Create a team within an organization. You join it; memberIds join as members, and leaderId ' +
       'leads it (you then stay on as a member). Every member and the leader must be active members of the ' +
-      'organization, or nothing is created. Needs the write:teams permission.',
+      'organization, or nothing is created. Needs the write:teams permission. ' +
+      '"list_routable": the teams a question can be routed to (archived ones left out), with the topics each ' +
+      'answers, its default owner and members. "set_routing" (workspace admin or the team\'s lead): topics ' +
+      'REPLACES what the team answers, each a workspace tag (list_tags) with a one-line description; ' +
+      'a topic belongs to one team; defaultOwnerId is the member assigned its questions; escalationContactId ' +
+      'hears about unanswered ones ("" clears either).',
     inputSchema: {
       type: 'object',
       properties: {
         action: {
           type: 'string',
-          enum: ['create'],
+          enum: ['create', 'list_routable', 'set_routing'],
           description: 'Action to perform',
+        },
+        teamId: {
+          type: 'string',
+          description: 'set_routing: the team',
+        },
+        topics: {
+          type: 'array',
+          description: 'set_routing: REPLACES the topics the team answers; [] clears them. Max 25.',
+          items: {
+            type: 'object',
+            properties: {
+              tagId: { type: 'string', description: 'A workspace tag (not a project tag)' },
+              description: { type: 'string', description: 'What the team answers about it, one line (max 200)' },
+            },
+            required: ['tagId'],
+          },
+        },
+        defaultOwnerId: {
+          type: 'string',
+          description: 'set_routing: an active team member assigned questions routed to the team; "" clears',
+        },
+        escalationContactId: {
+          type: 'string',
+          description: 'set_routing: who hears about unanswered team questions; "" clears',
+        },
+        escalationRemindDays: {
+          type: 'number',
+          description: 'set_routing: working days a question waits before a reminder (0 never, max 30; default 2)',
+        },
+        escalationAskerDays: {
+          type: 'number',
+          description: 'set_routing: working days after the reminder before the asker is told ' +
+            '(0 never, max 30; default 2)',
+        },
+        acceptsAgentQuestions: {
+          type: 'boolean',
+          description: 'set_routing: false keeps agents from routing questions to the team (people still can)',
         },
         organizationId: {
           type: 'string',

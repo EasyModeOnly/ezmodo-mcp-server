@@ -233,6 +233,9 @@ export const ENDPOINT_MAP = {
 
   // Teams
   'mcpCreateTeam': { route: 'mcp/v1/teams', method: 'POST' },
+  // Teams as answer groups (E-381 T:4861)
+  'mcpListRoutableTeams': { route: 'mcp/v1/teams/routable', method: 'GET' },
+  'mcpSetTeamRouting': { route: 'mcp/v1/teams/routing', method: 'PUT' },
 
   // Organization analysis
   'mcpAnalyzeProjectOrganization': { route: 'mcp/v1/organization/analyze', method: 'POST' },
@@ -451,6 +454,8 @@ export const ENDPOINT_MAP = {
   'mcpCreateQuestion': { route: 'mcp/v1/questions', method: 'POST' },
   'mcpUpdateQuestion': { route: 'mcp/v1/questions', method: 'PUT' },
   'mcpWithdrawQuestion': { route: 'mcp/v1/questions/withdraw', method: 'POST' },
+  // E-381 T:4864: move a question to a team.
+  'mcpRouteQuestion': { route: 'mcp/v1/questions/route', method: 'POST' },
   'mcpListQuestions': { route: 'mcp/v1/questions', method: 'GET' },
   'mcpWaitQuestions': { route: 'mcp/v1/questions/wait', method: 'POST' },
 

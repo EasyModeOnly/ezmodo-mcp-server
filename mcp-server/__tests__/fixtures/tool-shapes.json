@@ -2753,6 +2753,18 @@
        "type": "string"
       }
      },
+     "requestedFromTeams": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "topic": {
+      "type": "string"
+     },
+     "routeReason": {
+      "type": "string"
+     },
      "choiceId": {
       "type": "string"
      },
@@ -2979,7 +2991,8 @@
        "create",
        "update",
        "withdraw",
-       "wait"
+       "wait",
+       "route"
       ]
      },
      "questionId": {
@@ -3021,6 +3034,18 @@
       "type": "boolean"
      },
      "ownerId": {
+      "type": "string"
+     },
+     "teamId": {
+      "type": "string"
+     },
+     "topic": {
+      "type": "string"
+     },
+     "routeReason": {
+      "type": "string"
+     },
+     "note": {
       "type": "string"
      },
      "sessionId": {
@@ -6605,8 +6630,45 @@
      "action": {
       "type": "string",
       "enum": [
-       "create"
+       "create",
+       "list_routable",
+       "set_routing"
       ]
+     },
+     "teamId": {
+      "type": "string"
+     },
+     "topics": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "tagId": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "tagId"
+       ]
+      }
+     },
+     "defaultOwnerId": {
+      "type": "string"
+     },
+     "escalationContactId": {
+      "type": "string"
+     },
+     "escalationRemindDays": {
+      "type": "number"
+     },
+     "escalationAskerDays": {
+      "type": "number"
+     },
+     "acceptsAgentQuestions": {
+      "type": "boolean"
      },
      "organizationId": {
       "type": "string"

@@ -174,6 +174,33 @@ describe('Entity Operations', () => {
         await expect(manageTeam({ action: 'create', organizationId: 'bad', name: 'Team' })).rejects.toThrow('Organization not found');
       });
     });
+
+    // E-381 T:4861: teams as answer groups.
+    describe('routing', () => {
+      it('list_routable reads the routable teams of the workspace', async () => {
+        mockCallEzmodoAPI.mockResolvedValueOnce({ success: true, teams: [], total: 0 });
+        await manageTeam({ action: 'list_routable', organizationId: 'org-1', name: 'ignored' });
+        expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListRoutableTeams', { organizationId: 'org-1' });
+      });
+
+      it('set_routing sends only the fields given', async () => {
+        mockCallEzmodoAPI.mockResolvedValueOnce({ success: true });
+        const topics = [{ tagId: 'tag-1', description: 'study design' }];
+        await manageTeam({ action: 'set_routing', teamId: 'team-1', topics, defaultOwnerId: '' });
+        expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpSetTeamRouting', { teamId: 'team-1', topics, defaultOwnerId: '' });
+      });
+
+      it('set_routing needs a team', async () => {
+        await expect(manageTeam({ action: 'set_routing', topics: [] })).rejects.toThrow('teamId is required');
+        expect(mockCallEzmodoAPI).not.toHaveBeenCalled();
+      });
+
+      it('uses the routes the API serves', async () => {
+        const { ENDPOINT_MAP } = await import('../config/endpoint-map.js');
+        expect(ENDPOINT_MAP.mcpListRoutableTeams).toEqual({ route: 'mcp/v1/teams/routable', method: 'GET' });
+        expect(ENDPOINT_MAP.mcpSetTeamRouting).toEqual({ route: 'mcp/v1/teams/routing', method: 'PUT' });
+      });
+    });
   });
 
 });

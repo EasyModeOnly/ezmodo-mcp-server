@@ -32,7 +32,10 @@ export const DECISION_TOOLS = [
       'unless asked, add a pick instead. "hold_task" blocks a task until decided; "release_task" ' +
       'undoes it.\n\nA DECISION ON A TASK: when a choice holds up your task, create with taskId ' +
       'instead (blocking:true holds it). It goes to requestedFrom\'s Inbox (default the person you ' +
-      'work for); read the outcome with list_questions or get_decision.',
+      'work for); read the outcome with list_questions or get_decision. A choice the person you work ' +
+      'for cannot make goes to the team whose topics match: pass topic or requestedFromTeams ' +
+      '(from get_current_project_context routableTeams) and routeReason; every member may add a ' +
+      'pick, and on a task any member decides. An unknown topic is refused with the valid ones.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -76,6 +79,19 @@ export const DECISION_TOOLS = [
           type: 'array',
           items: { type: 'string' },
           description: 'User ids whose view is wanted; notified (on update, only new ones)',
+        },
+        requestedFromTeams: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'create: team ids to ask (E-381); their default owners are asked by name too',
+        },
+        topic: {
+          type: 'string',
+          description: 'create: a topic a team answers (name or tag id); asks that team',
+        },
+        routeReason: {
+          type: 'string',
+          description: 'create: why this team, in a sentence; shown to them',
         },
         choiceId: {
           type: 'string',

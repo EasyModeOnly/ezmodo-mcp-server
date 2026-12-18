@@ -31,6 +31,10 @@ export const QUESTION_TOOLS = [
       'recommendation.\n\nThe title is the question itself in plain ' +
       'words a non-developer can answer; body says what, why and what each option costs. ' +
       'blocking:true holds the task until answered. The owner defaults to the person you work for. ' +
+      'TEAMS: a question the person you work for cannot answer goes to the team whose topics match: ' +
+      'pass topic (a topic from get_current_project_context routableTeams) or teamId, and routeReason ' +
+      'in your words; an unknown topic is refused with the valid ones. "route" moves an open ' +
+      'question to another team. Tell the person you work for where you sent it. ' +
       'Read answers with list_questions (answeredSince).\n\nWAIT: when you cannot go on without the ' +
       'answer, "wait" with questionIds holds up to ~50 s and returns answered, waiting and timedOut; ' +
       'while you keep calling, their Inbox shows "waiting for your answer". On timedOut call again, ' +
@@ -40,9 +44,9 @@ export const QUESTION_TOOLS = [
       properties: {
         action: {
           type: 'string',
-          enum: ['create', 'update', 'withdraw', 'wait'],
+          enum: ['create', 'update', 'withdraw', 'wait', 'route'],
           description: 'create (taskId or epicId, kind, title), update (questionId + fields), withdraw ' +
-            '(questionId), wait (questionIds)',
+            '(questionId), wait (questionIds), route (questionId + teamId or topic)',
         },
         questionId: {
           type: 'string',
@@ -91,6 +95,24 @@ export const QUESTION_TOOLS = [
         ownerId: {
           type: 'string',
           description: 'Who answers; default the person you work for',
+        },
+        teamId: {
+          type: 'string',
+          description: 'create, route: ask this team (from get_current_project_context routableTeams) ' +
+            'instead of a person; its default owner gets it, any member can answer',
+        },
+        topic: {
+          type: 'string',
+          description: 'create, route: a topic a team answers (name or tag id); resolves to that team. ' +
+            'Not both teamId and topic',
+        },
+        routeReason: {
+          type: 'string',
+          description: 'create, route: why this team, in a sentence; shown to them',
+        },
+        note: {
+          type: 'string',
+          description: 'route: an optional note for the team it moves to',
         },
         sessionId: {
           type: 'string',

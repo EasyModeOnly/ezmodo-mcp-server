@@ -18,13 +18,15 @@ export async function manageQuestion(args = {}) {
   case 'update': return updateQuestion(params);
   case 'withdraw': return withdrawQuestion(params);
   case 'wait': return waitForAnswer(params);
+  case 'route': return routeQuestion(params);
   default:
-    throw new Error(`Unknown action: ${action}. Expected create, update, withdraw or wait.`);
+    throw new Error(`Unknown action: ${action}. Expected create, update, withdraw, wait or route.`);
   }
 }
 
 async function createQuestion({
   taskId, epicId, kind, title, body, link, blocking, ownerId, sessionId, followUpTaskId, choices,
+  teamId, topic, routeReason,
 }) {
   if (!taskId && !epicId) {
     throw new Error('taskId or epicId is required: ask on the task (or epic) the answer unblocks');
@@ -36,7 +38,19 @@ async function createQuestion({
     followUpTaskId,
     // Approval only (T:4380): the structured choices the card renders.
     choices,
+    // Ask a team (E-381 T:4864): by id or by a topic it answers.
+    teamId, topic, routeReason,
   }));
+}
+
+/**
+ * route (E-381 T:4864): move an open question to the team that answers it,
+ * by teamId or topic. An unknown topic is refused with the valid ones.
+ */
+async function routeQuestion({ questionId, teamId, topic, routeReason, note }) {
+  if (!questionId) throw new Error('questionId is required');
+  if (!teamId && !topic) throw new Error('teamId or topic is required: the team to send it to');
+  return callEzmodoAPI('mcpRouteQuestion', compact({ questionId, teamId, topic, reason: routeReason, note }));
 }
 
 async function updateQuestion({ questionId, title, body, link, blocking, ownerId, followUpTaskId, choices }) {
@@ -96,6 +110,42 @@ export async function answeredWhileAway(organizationId) {
     const result = await callEzmodoAPI('mcpListQuestions', { organizationId, unseen: 'true', limit: 20 });
     const data = result?.data ?? result;
     return Array.isArray(data?.items) ? data.items : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Most teams listed in a session's context; the rest by manage_team list_routable. */
+const MAX_CONTEXT_TEAMS = 30;
+
+/**
+ * The teams an agent can route a question to (E-381 T:4864): each team's
+ * id, name and the topics it answers with their one-line descriptions, so a
+ * question the developer cannot answer goes to the team whose topics match
+ * (manage_question / manage_decision with teamId or topic). Fetched live, not
+ * cached in config.json, because a team can stop taking agents' questions at
+ * any time. Teams that do not take agents' questions are left out. Best
+ * effort: session start must not fail because of it.
+ */
+export async function fetchRoutableTeams(organizationId) {
+  if (!organizationId) return [];
+  try {
+    const result = await callEzmodoAPI('mcpListRoutableTeams', { organizationId });
+    const data = result?.data ?? result;
+    const teams = Array.isArray(data?.teams) ? data.teams : [];
+    return teams
+      .filter((t) => t && t.acceptsAgentQuestions !== false)
+      .slice(0, MAX_CONTEXT_TEAMS)
+      .map((t) => ({
+        id: t.id,
+        name: t.name,
+        ...(t.description ? { description: t.description } : {}),
+        topics: (t.topics || []).map((tp) => ({
+          name: tp.name,
+          ...(tp.description ? { description: tp.description } : {}),
+        })),
+        hasDefaultOwner: Boolean(t.defaultOwnerId),
+      }));
   } catch {
     return [];
   }

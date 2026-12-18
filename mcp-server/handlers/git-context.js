@@ -20,7 +20,7 @@ import { listRepositories } from './github.js';
 import { getOrganization } from './organizations.js';
 import { getLogger } from '../lib/logger.js';
 import { listTags } from './tags.js';
-import { answeredWhileAway } from './questions.js';
+import { answeredWhileAway, fetchRoutableTeams } from './questions.js';
 import { scheduleKnowledgeIndexRefresh } from '../lib/knowledge-index.js';
 import { CONFIG } from '../config/index.js';
 
@@ -480,8 +480,12 @@ export async function detectGitRepository(args) {
  * there is nothing, and never fails session start.
  */
 async function withAnsweredWhileAway(organizationId, context) {
-  const away = await answeredWhileAway(organizationId);
-  return away.length > 0 ? { answeredWhileAway: away, ...context } : context;
+  const [away, routableTeams] = await Promise.all([
+    answeredWhileAway(organizationId),
+    fetchRoutableTeams(organizationId),
+  ]);
+  const out = away.length > 0 ? { answeredWhileAway: away, ...context } : context;
+  return routableTeams.length > 0 ? { ...out, routableTeams } : out;
 }
 
 /**
