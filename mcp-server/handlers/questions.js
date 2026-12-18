@@ -6,6 +6,7 @@
 
 import { callEzmodoAPI } from '../lib/http-client.js';
 import { getAgentSessionId } from '../lib/agent-session.js';
+import { localProjectFor } from '../lib/local-project.js';
 
 /** The longest a single wait call may hold (the API caps it at 50 s too). */
 const MAX_WAIT_SECONDS = 50;
@@ -81,14 +82,22 @@ async function waitForAnswer({ questionId, questionIds, timeoutSeconds }) {
   return callEzmodoAPI('mcpWaitQuestions', compact({ questionIds: ids, timeoutSeconds: seconds }));
 }
 
-/** list_questions: by task, by epic, or everything asked with this key. */
+/**
+ * list_questions: by task, by epic, or everything asked with this key in an
+ * organization. An organization-wide read in a checkout is narrowed to the
+ * checkout's project (T:4896), so a session reads, and with unseen uses up,
+ * only its own project's answers. Over the remote connector there is no
+ * checkout, so only a projectId the agent passes narrows it.
+ */
 export async function listQuestions(args = {}) {
   const { taskId, epicId, organizationId, answeredSince, status, unseen, limit, offset } = args;
   if (!taskId && !epicId && !organizationId) {
     throw new Error('Pass taskId, epicId, or organizationId');
   }
   return callEzmodoAPI('mcpListQuestions', compact({
-    taskId, epicId, organizationId, answeredSince, status,
+    taskId, epicId, organizationId,
+    projectId: await listProjectId(args),
+    answeredSince, status,
     unseen: unseen ? 'true' : undefined,
     limit: limit || undefined,
     offset: offset || undefined,
@@ -99,15 +108,31 @@ export async function listQuestions(args = {}) {
 }
 
 /**
- * "Answered while you were away" for session start (#3831): what people
- * answered on questions asked with this key that no agent has been shown yet.
- * Best effort: session start must not fail because of it, so any error
- * returns an empty list.
+ * The project an organization-wide list_questions reads (T:4896): the one
+ * the agent names, else this checkout's. None with a task or epic (it names
+ * its own project, and the API refuses another), or with no checkout (the
+ * remote connector).
  */
-export async function answeredWhileAway(organizationId) {
+async function listProjectId({ projectId, taskId, epicId, organizationId }) {
+  if (taskId || epicId) return undefined;
+  if (projectId) return projectId;
+  return localProjectFor(organizationId);
+}
+
+/**
+ * "Answered while you were away" for session start (#3831): what people
+ * answered on questions asked with this key that no agent has been shown yet,
+ * in the checkout's project (T:4896). Only those are marked shown, so a
+ * session in another repo of the workspace still gets its own. Best effort:
+ * session start must not fail because of it, so any error returns an empty
+ * list.
+ */
+export async function answeredWhileAway(organizationId, projectId) {
   if (!organizationId) return [];
   try {
-    const result = await callEzmodoAPI('mcpListQuestions', { organizationId, unseen: 'true', limit: 20 });
+    const result = await callEzmodoAPI('mcpListQuestions', compact({
+      organizationId, projectId: projectId || undefined, unseen: 'true', limit: 20,
+    }));
     const data = result?.data ?? result;
     return Array.isArray(data?.items) ? data.items : [];
   } catch {

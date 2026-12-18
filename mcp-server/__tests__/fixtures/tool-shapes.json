@@ -3118,6 +3118,9 @@
      "organizationId": {
       "type": "string"
      },
+     "projectId": {
+      "type": "string"
+     },
      "answeredSince": {
       "type": "string"
      },

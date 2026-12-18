@@ -160,20 +160,22 @@ export const QUESTION_TOOLS = [
   {
     name: 'list_questions',
     description: 'Questions and decisions to make on a task (taskId), an epic and its tasks (epicId), or asked ' +
-      'with your key (organizationId), with status, blocking and the answer once there is one (a ' +
-      'reviewed approval adds answer.verdict, answer.picks and answer.note; rows carry its choices). ' +
-      'answeredSince: only what changed since then; check it when you resume. unseen:true: only what ' +
-      'no agent with your key has seen, then marked shown. reopened:true means the earlier answer no ' +
-      'longer stands. Paged: read total and hasMore.',
+      'with your key (organizationId), with status, blocking and the answer once there is one (an ' +
+      'approval\'s has answer.verdict, picks and note; rows carry its choices). ' +
+      'answeredSince: only what changed since then; check on resume. unseen:true: only what ' +
+      'no agent with your key has seen, then marked shown. reopened:true: the answer was taken back. ' +
+      'Paged (total, hasMore).',
     inputSchema: {
       type: 'object',
       properties: {
-        taskId: { type: 'string', description: 'Questions on this task' },
-        epicId: { type: 'string', description: 'Questions on this epic and on its tasks' },
+        taskId: { type: 'string', description: 'On this task' },
+        epicId: { type: 'string', description: 'On this epic and its tasks' },
         organizationId: {
           type: 'string',
-          description: 'Without taskId or epicId: everything asked with your key',
+          description: 'Without taskId or epicId: your key\'s, in projectId (default: this checkout\'s, ' +
+            'else all projects)',
         },
+        projectId: { type: 'string' },
         answeredSince: {
           type: 'string',
           description: 'ISO 8601: only what changed since then',

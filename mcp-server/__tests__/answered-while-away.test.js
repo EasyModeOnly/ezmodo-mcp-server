@@ -12,6 +12,11 @@ jest.unstable_mockModule('../lib/http-client.js', () => ({
 jest.unstable_mockModule('../lib/logger.js', () => ({
   getLogger: () => ({ info() {}, warn() {}, debug() {}, error() {} }),
 }));
+// The checkout's project (T:4896); undefined = no checkout (remote connector).
+const mockLocalProjectFor = jest.fn(async () => undefined);
+jest.unstable_mockModule('../lib/local-project.js', () => ({
+  localProjectFor: mockLocalProjectFor,
+}));
 
 const { listQuestions, answeredWhileAway, fetchRoutableTeams, manageQuestion } = await import('../handlers/questions.js');
 const { getCurrentProjectContext } = await import('../handlers/git-context.js');
@@ -37,6 +42,64 @@ describe('answered while you were away', () => {
     mockCallEzmodoAPI.mockRejectedValueOnce(new Error('503'));
     await expect(answeredWhileAway('o1')).resolves.toEqual([]);
     await expect(answeredWhileAway(undefined)).resolves.toEqual([]);
+  });
+
+  it('answeredWhileAway reads only the project it is given (T:4896)', async () => {
+    mockCallEzmodoAPI.mockResolvedValueOnce({ items: [] });
+    await answeredWhileAway('o1', 'p1');
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListQuestions', {
+      organizationId: 'o1', projectId: 'p1', unseen: 'true', limit: 20,
+    });
+  });
+
+  it('list_questions defaults an organization-wide read to the checkout\'s project (T:4896)', async () => {
+    mockCallEzmodoAPI.mockResolvedValue({ items: [] });
+    mockLocalProjectFor.mockResolvedValue('p-local');
+    try {
+      await listQuestions({ organizationId: 'o1', unseen: true });
+      expect(mockLocalProjectFor).toHaveBeenCalledWith('o1');
+      expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpListQuestions', {
+        organizationId: 'o1', projectId: 'p-local', unseen: 'true',
+      });
+
+      // A project the agent names wins over the checkout's.
+      await listQuestions({ organizationId: 'o1', projectId: 'p-named' });
+      expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpListQuestions', { organizationId: 'o1', projectId: 'p-named' });
+
+      // A task names its own project: none is sent with it.
+      await listQuestions({ taskId: 't1', projectId: 'p-named' });
+      expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpListQuestions', { taskId: 't1' });
+    } finally {
+      mockLocalProjectFor.mockReset();
+      mockLocalProjectFor.mockResolvedValue(undefined);
+    }
+  });
+
+  it('list_questions over the remote connector passes projectId only when given (T:4896)', async () => {
+    mockCallEzmodoAPI.mockResolvedValue({ items: [] });
+    await listQuestions({ organizationId: 'o1' });
+    expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpListQuestions', { organizationId: 'o1' });
+    await listQuestions({ organizationId: 'o1', projectId: 'p2' });
+    expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpListQuestions', { organizationId: 'o1', projectId: 'p2' });
+  });
+
+  it('get_current_project_context reads only the checkout\'s project answers (T:4896)', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ezmodo-away-proj-'));
+    await fs.mkdir(path.join(dir, '.ezmodo'));
+    await fs.writeFile(path.join(dir, '.ezmodo', 'config.json'), JSON.stringify({
+      projectId: 'p1', projectName: 'P', organizationId: 'o1', orgSlug: 'emo',
+      lastUpdatedAt: new Date().toISOString(), tags: [],
+    }));
+    try {
+      mockCallEzmodoAPI.mockResolvedValue({ items: [] });
+      await getCurrentProjectContext({ workingDirectory: dir });
+      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListQuestions', {
+        organizationId: 'o1', projectId: 'p1', unseen: 'true', limit: 20,
+      });
+    } finally {
+      mockCallEzmodoAPI.mockReset();
+      await fs.rm(dir, { recursive: true, force: true });
+    }
   });
 
   it('get_current_project_context leads with them, and omits the key when there are none', async () => {

@@ -476,12 +476,15 @@ export async function detectGitRepository(args) {
 /**
  * Lead the session-start context with what people answered on questions this
  * key asked while no agent was there (#3831), so a new session acts on the
- * answers before anything else. Each answer is reported once. Omitted when
- * there is nothing, and never fails session start.
+ * answers before anything else. Each answer is reported once, to a session
+ * in the project it was asked in. Omitted when there is nothing, and never
+ * fails session start.
  */
 async function withAnsweredWhileAway(organizationId, context) {
   const [away, routableTeams] = await Promise.all([
-    answeredWhileAway(organizationId),
+    // Only this checkout's project: answers meant for another project's
+    // sessions are left for them (T:4896).
+    answeredWhileAway(organizationId, context.projectId),
     fetchRoutableTeams(organizationId),
   ]);
   const out = away.length > 0 ? { answeredWhileAway: away, ...context } : context;

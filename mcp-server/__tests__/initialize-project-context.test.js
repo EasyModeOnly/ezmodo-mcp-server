@@ -81,7 +81,8 @@ jest.unstable_mockModule('../lib/local-cache.js', () => {
       return false;
     }
   }
-  return { isCacheFresh };
+  // handlers/questions.js reads the checkout's project through it (T:4896).
+  return { isCacheFresh, readConfig: async () => null };
 });
 
 jest.unstable_mockModule('../config/index.js', () => ({
