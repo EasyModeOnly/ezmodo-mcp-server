@@ -182,6 +182,11 @@ export const ENTITY_TOOLS = [
           description: 'set_routing: working days after the reminder before the asker is told ' +
             '(0 never, max 30; default 2)',
         },
+        escalateToParent: {
+          type: 'boolean',
+          description: 'set_routing: after the steps above, also send an unanswered question one level up ' +
+            'to the parent team\'s For my teams (default true; only for a team with a parent)',
+        },
         acceptsAgentQuestions: {
           type: 'boolean',
           description: 'set_routing: false keeps agents from routing questions to the team (people still can)',

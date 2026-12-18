@@ -6680,6 +6680,9 @@
      "escalationAskerDays": {
       "type": "number"
      },
+     "escalateToParent": {
+      "type": "boolean"
+     },
      "acceptsAgentQuestions": {
       "type": "boolean"
      },

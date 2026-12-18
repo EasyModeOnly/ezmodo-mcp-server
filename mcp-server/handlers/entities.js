@@ -124,7 +124,7 @@ async function setTeamRouting(args) {
   if (!args.teamId) throw new Error('teamId is required for set_routing');
   return callEzmodoAPI('mcpSetTeamRouting',
     pickDefined(args, ['organizationId', 'teamId', 'topics', 'defaultOwnerId', 'escalationContactId',
-      'escalationRemindDays', 'escalationAskerDays', 'acceptsAgentQuestions']));
+      'escalationRemindDays', 'escalationAskerDays', 'escalateToParent', 'acceptsAgentQuestions']));
 }
 
 function pickDefined(args, keys) {
