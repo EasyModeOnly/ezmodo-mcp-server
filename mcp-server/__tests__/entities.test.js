@@ -201,6 +201,30 @@ describe('Entity Operations', () => {
         expect(ENDPOINT_MAP.mcpSetTeamRouting).toEqual({ route: 'mcp/v1/teams/routing', method: 'PUT' });
       });
     });
+
+    // T:4898: nested teams.
+    describe('update', () => {
+      it('sends only the parent and projects given', async () => {
+        mockCallEzmodoAPI.mockResolvedValueOnce({ success: true });
+        await manageTeam({ action: 'update', teamId: 'team-1', parentTeamId: '', name: 'ignored' });
+        expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpUpdateTeam', { teamId: 'team-1', parentTeamId: '' });
+
+        mockCallEzmodoAPI.mockResolvedValueOnce({ success: true });
+        await manageTeam({ action: 'update', teamId: 'team-1', organizationId: 'org-1', projectIds: [] });
+        expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpUpdateTeam', { teamId: 'team-1', organizationId: 'org-1', projectIds: [] });
+      });
+
+      it('needs a team and something to change', async () => {
+        await expect(manageTeam({ action: 'update', parentTeamId: 'p' })).rejects.toThrow('teamId is required');
+        await expect(manageTeam({ action: 'update', teamId: 'team-1' })).rejects.toThrow('parentTeamId or projectIds');
+        expect(mockCallEzmodoAPI).not.toHaveBeenCalled();
+      });
+
+      it('uses the route the API serves', async () => {
+        const { ENDPOINT_MAP } = await import('../config/endpoint-map.js');
+        expect(ENDPOINT_MAP.mcpUpdateTeam).toEqual({ route: 'mcp/v1/teams', method: 'PUT' });
+      });
+    });
   });
 
 });

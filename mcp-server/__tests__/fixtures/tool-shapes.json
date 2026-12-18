@@ -6634,12 +6634,22 @@
       "type": "string",
       "enum": [
        "create",
+       "update",
        "list_routable",
        "set_routing"
       ]
      },
      "teamId": {
       "type": "string"
+     },
+     "parentTeamId": {
+      "type": "string"
+     },
+     "projectIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
      },
      "topics": {
       "type": "array",

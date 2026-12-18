@@ -233,6 +233,7 @@ export const ENDPOINT_MAP = {
 
   // Teams
   'mcpCreateTeam': { route: 'mcp/v1/teams', method: 'POST' },
+  'mcpUpdateTeam': { route: 'mcp/v1/teams', method: 'PUT' },
   // Teams as answer groups (E-381 T:4861)
   'mcpListRoutableTeams': { route: 'mcp/v1/teams/routable', method: 'GET' },
   'mcpSetTeamRouting': { route: 'mcp/v1/teams/routing', method: 'PUT' },

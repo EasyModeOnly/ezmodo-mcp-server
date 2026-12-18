@@ -3,7 +3,7 @@
  * Handler functions for goals, teams, and labels
  *
  * Consolidated: manageGoal dispatches create/update/delete.
- * manageTeam dispatches create, list_routable and set_routing (E-381).
+ * manageTeam dispatches create, update (T:4898), list_routable and set_routing (E-381).
  * getGoal unifies get (by ID or number) and list.
  */
 
@@ -33,6 +33,7 @@ export async function manageTeam(args) {
   const { action, ...params } = args;
   switch (action) {
   case 'create': return createTeam(params);
+  case 'update': return updateTeam(params);
   case 'list_routable': return callEzmodoAPI('mcpListRoutableTeams', pickDefined(params, ['organizationId']));
   case 'set_routing': return setTeamRouting(params);
   default: throw new Error(`Unknown action: ${action}`);
@@ -105,6 +106,16 @@ async function applyGoalHowItWorks({ goalId, markdown, sources }) {
 
 async function createTeam(args) {
   return callEzmodoAPI('mcpCreateTeam', args);
+}
+
+// update: a team's parent team and its own projects (T:4898). Only the
+// fields given are sent; parentTeamId "" makes the team top-level.
+async function updateTeam(args) {
+  if (!args.teamId) throw new Error('teamId is required for update');
+  if (args.parentTeamId === undefined && args.projectIds === undefined) {
+    throw new Error('update needs parentTeamId or projectIds');
+  }
+  return callEzmodoAPI('mcpUpdateTeam', pickDefined(args, ['organizationId', 'teamId', 'parentTeamId', 'projectIds']));
 }
 
 // set_routing: what a team answers and who gets its questions (E-381 T:4861).

@@ -128,18 +128,29 @@ export const ENTITY_TOOLS = [
       'answers, its default owner and members. "set_routing" (workspace admin or the team\'s lead): topics ' +
       'REPLACES what the team answers, each a workspace tag (list_tags) with a one-line description; ' +
       'a topic belongs to one team; defaultOwnerId is the member assigned its questions; escalationContactId ' +
-      'hears about unanswered ones ("" clears either).',
+      'hears about unanswered ones ("" clears either). ' +
+      '"update" (workspace admin): parentTeamId and/or projectIds of teamId; create takes them too.',
     inputSchema: {
       type: 'object',
       properties: {
         action: {
           type: 'string',
-          enum: ['create', 'list_routable', 'set_routing'],
+          enum: ['create', 'update', 'list_routable', 'set_routing'],
           description: 'Action to perform',
         },
         teamId: {
           type: 'string',
-          description: 'set_routing: the team',
+          description: 'set_routing, update: the team',
+        },
+        parentTeamId: {
+          type: 'string',
+          description: 'Team to nest under (Enterprise, max 3 levels); its people also work on this ' +
+            'team\'s projects. "" makes it top-level',
+        },
+        projectIds: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'REPLACES the projects the team contributes to ([] clears); primary ones stay',
         },
         topics: {
           type: 'array',
