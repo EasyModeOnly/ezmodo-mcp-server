@@ -6455,6 +6455,12 @@
      },
      "entityId": {
       "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
      }
     },
     "required": []

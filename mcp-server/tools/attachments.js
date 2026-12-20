@@ -19,9 +19,12 @@ export const ATTACHMENT_TOOLS = [
     description:
       'List file attachments. Two modes: (1) pass entityType + entityId to list ' +
       'the files on ONE entity (task/epic/goal/project), or (2) pass projectId to ' +
-      'get the PROJECT-WIDE aggregate — every file across the project\'s tasks, ' +
-      'epics, goals, and the project itself, each enriched with its source entity ' +
-      '(entityTitle / entityNumber). Returns attachment metadata (id, name, ' +
+      'get the PROJECT-WIDE aggregate — the files across the project\'s tasks, ' +
+      'epics, documents, goals, and the project itself, each enriched with its ' +
+      'source entity (entityTitle / entityNumber; a task\'s file also names its ' +
+      'epic: epicId / epicNumber / epicTitle). The aggregate is paged, newest ' +
+      'first: 50 files by default (limit, max 500); read total and hasMore, and ' +
+      'pass offset for the next page. Returns attachment metadata (id, name, ' +
       'mimeType, size, storagePath, uploadedAt, entityType, entityId).',
     inputSchema: {
       type: 'object',
@@ -40,6 +43,14 @@ export const ATTACHMENT_TOOLS = [
         entityId: {
           type: 'string',
           description: 'Entity ID for single-entity mode (with entityType).',
+        },
+        limit: {
+          type: 'number',
+          description: 'Project mode: files per page (default 50, max 500).',
+        },
+        offset: {
+          type: 'number',
+          description: 'Project mode: files to skip, for the next page (default 0).',
         },
       },
       // Server requires either projectId or (entityType + entityId).
