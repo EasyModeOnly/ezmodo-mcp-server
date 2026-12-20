@@ -12,6 +12,11 @@
  * and picks among the structured `choices` you pass, T:4380). A DECISION
  * (options plus a recommendation) is a decision to make: ask it with
  * manage_decision action "create" and taskId.
+ *
+ * Subject (T:4944): a question records the entity it asks about as
+ * subject {type, id}. Only "design" today: set from a link that names a
+ * design (its D: ref or its page URL), or from subjectType/subjectId. A
+ * design's approval state is read from the approvals about it (T:4945).
  */
 
 export const QUESTION_TOOLS = [
@@ -22,7 +27,8 @@ export const QUESTION_TOOLS = [
       'work.\n\nKINDS: "todo" = a step only a person can do (say exactly what; link to the exact ' +
       'place, as a ref for anything in ezmodo; if the API cannot do it, file that gap as a task and ' +
       'pass followUpTaskId). "question" = you need a free-text reply. "approval" = approve something ' +
-      '(a design, a plan; link to it): the person answers on the card with Approve or Request changes ' +
+      '(a design, a plan; link to it, a design by ref D:231 so its approval follows): the person ' +
+      'answers on the card with Approve or Request changes ' +
       '(a note is required to request changes) and you get answer.verdict (approved | ' +
       'changes_requested), answer.picks, answer.note and a plain-words answer.text. Asking to approve a design with ' +
       'options in it? Pass them as choices, NOT lettered lines in the body: each choice gets a picker ' +
@@ -88,6 +94,10 @@ export const QUESTION_TOOLS = [
             '"web/E:7") or a webUrl from a response, never a hand-typed ezmodo URL; refs naming ' +
             'nothing you can see are refused. Anything else as a full URL.',
         },
+        subjectId: {
+          type: 'string',
+          description: 'Design (D:231 or id) it asks about, if link is not it; "" clears',
+        },
         blocking: {
           type: 'boolean',
           description: 'true holds the task blocked until answered; false releases it',
@@ -125,11 +135,9 @@ export const QUESTION_TOOLS = [
         choices: {
           type: 'array',
           maxItems: 10,
-          description: 'approval only (create, or update while open; [] clears): the options in what ' +
-            'you ask approved, one row per choice on the card, e.g. [{id:"A", label:"Note on Request ' +
-            'changes", options:[{id:"required", label:"Required"}, {id:"optional", label:"Optional"}], ' +
-            'suggested:"required"}]. 1-10 choices, 2-6 options each; ids unique, max 40 chars; labels ' +
-            'max 200; suggested is one of the option ids.',
+          description: 'approval only (create, or update while open; [] clears): what you ask approved, ' +
+            'one row per choice on the card, each with 2-6 options and the one you suggest. Ids unique, ' +
+            'max 40 chars; labels max 200.',
           items: {
             type: 'object',
             properties: {

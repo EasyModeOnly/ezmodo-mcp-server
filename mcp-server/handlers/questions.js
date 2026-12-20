@@ -27,7 +27,7 @@ export async function manageQuestion(args = {}) {
 
 async function createQuestion({
   taskId, epicId, kind, title, body, link, blocking, ownerId, sessionId, followUpTaskId, choices,
-  teamId, topic, routeReason,
+  teamId, topic, routeReason, subjectType, subjectId,
 }) {
   if (!taskId && !epicId) {
     throw new Error('taskId or epicId is required: ask on the task (or epic) the answer unblocks');
@@ -41,7 +41,21 @@ async function createQuestion({
     choices,
     // Ask a team (E-381 T:4864): by id or by a topic it answers.
     teamId, topic, routeReason,
+    // What it is about (T:4944), when the link does not say.
+    subject: subjectOf(subjectType, subjectId),
   }));
+}
+
+/**
+ * The API's subject {type, id} from the flat tool params (T:4944). Nothing
+ * when subjectId is not given; "" clears it (update). The type defaults to
+ * "design", the only one there is.
+ */
+export function subjectOf(subjectType, subjectId) {
+  if (subjectId === undefined || subjectId === null) return undefined;
+  const id = String(subjectId).trim();
+  if (id === '') return { type: '', id: '' };
+  return { type: subjectType || 'design', id };
 }
 
 /**
@@ -54,10 +68,13 @@ async function routeQuestion({ questionId, teamId, topic, routeReason, note }) {
   return callEzmodoAPI('mcpRouteQuestion', compact({ questionId, teamId, topic, reason: routeReason, note }));
 }
 
-async function updateQuestion({ questionId, title, body, link, blocking, ownerId, followUpTaskId, choices }) {
+async function updateQuestion({
+  questionId, title, body, link, blocking, ownerId, followUpTaskId, choices, subjectType, subjectId,
+}) {
   if (!questionId) throw new Error('questionId is required');
   return callEzmodoAPI('mcpUpdateQuestion', compact({
     questionId, title, body, link, blocking, ownerId, followUpTaskId, choices,
+    subject: subjectOf(subjectType, subjectId),
   }));
 }
 

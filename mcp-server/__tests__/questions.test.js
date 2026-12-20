@@ -58,6 +58,37 @@ describe('manage_question', () => {
     expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpUpdateQuestion', { questionId: 'q1', choices: [] });
   });
 
+  it('sends the subject a question is about as {type, id} (T:4944)', async () => {
+    mockCallEzmodoAPI.mockResolvedValue({});
+    await manageQuestion({
+      action: 'create', taskId: 't1', kind: 'approval', title: 'Approve the preview?',
+      link: 'https://preview.example.com/x', subjectId: ' D:231 ',
+    });
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpCreateQuestion', {
+      taskId: 't1', kind: 'approval', title: 'Approve the preview?',
+      link: 'https://preview.example.com/x', subject: { type: 'design', id: 'D:231' },
+    });
+    await manageQuestion({ action: 'update', questionId: 'q1', subjectId: 'd1' });
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpUpdateQuestion', {
+      questionId: 'q1', subject: { type: 'design', id: 'd1' },
+    });
+    await manageQuestion({ action: 'update', questionId: 'q1', subjectId: '' });
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpUpdateQuestion', {
+      questionId: 'q1', subject: { type: '', id: '' },
+    });
+    // A design link alone needs no subject: the server derives it.
+    await manageQuestion({ action: 'create', taskId: 't1', kind: 'approval', title: 'Approve D:231?', link: 'D:231' });
+    expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpCreateQuestion', {
+      taskId: 't1', kind: 'approval', title: 'Approve D:231?', link: 'D:231',
+    });
+  });
+
+  it('tells agents to pass a design\'s ref as an approval\'s link (T:4944)', () => {
+    const tool = TOOLS.find((t) => t.name === 'manage_question');
+    expect(tool.description).toMatch(/a design by ref D:231 so its approval follows/);
+    expect(tool.inputSchema.properties.subjectId).toBeDefined();
+  });
+
   it('documents choices on approvals and no longer says nobody approves from the card', () => {
     const tool = TOOLS.find((t) => t.name === 'manage_question');
     expect(tool.inputSchema.properties.choices.items.required).toEqual(['id', 'label', 'options', 'suggested']);
