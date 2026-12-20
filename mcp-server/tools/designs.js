@@ -277,7 +277,8 @@ export const DESIGN_TOOLS = [
       'surface, source, approval or a search. Returns one summary row per design (id, name, kind, status, ' +
       'approval, openQuestionCount, summary, size, updatedAt), not its markup: fetch the ones you need ' +
       'with get_design designIds. Paged: the answer carries total, hasMore and deprecatedCount; pass ' +
-      'offset to read further.',
+      'offset to read further. unit:"family" lists one row per family (a root and its descendants); ' +
+      'membersOf pages one family\'s members.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -354,6 +355,21 @@ export const DESIGN_TOOLS = [
         offset: {
           type: 'number',
           description: 'Rows to skip, for the next page',
+        },
+        unit: {
+          type: 'string',
+          enum: ['design', 'family'],
+          description: 'family: one row per family with familySize, familyWaitingCount, rootMatched and ' +
+            'matchedMemberIds (members matching the filters); total counts families',
+        },
+        membersOf: {
+          type: 'string',
+          description: 'A design id: its descendants in tree order (depth, matched), 12 per page; ' +
+            'the filters mark which match',
+        },
+        matchOnly: {
+          type: 'boolean',
+          description: 'With membersOf: only matching members and the designs on their path',
         },
       },
       required: ['organizationId'],

@@ -89,6 +89,7 @@
    "manage_fact",
    "manage_feature",
    "manage_feature_flag",
+   "manage_file_folder",
    "manage_folder",
    "manage_goal",
    "manage_issue",
@@ -113,6 +114,7 @@
    "manage_watch",
    "manage_work_template",
    "manage_worktree",
+   "move_attachments",
    "move_file",
    "organize_imports",
    "preview_links",
@@ -220,6 +222,7 @@
    "manage_fact",
    "manage_feature",
    "manage_feature_flag",
+   "manage_file_folder",
    "manage_folder",
    "manage_goal",
    "manage_issue",
@@ -244,6 +247,7 @@
    "manage_watch",
    "manage_work_template",
    "manage_worktree",
+   "move_attachments",
    "preview_links",
    "rebuild_manifest",
    "reject_agent_suggestion",
@@ -343,6 +347,7 @@
    "manage_fact",
    "manage_feature",
    "manage_feature_flag",
+   "manage_file_folder",
    "manage_folder",
    "manage_goal",
    "manage_issue",
@@ -366,6 +371,7 @@
    "manage_todo",
    "manage_watch",
    "manage_work_template",
+   "move_attachments",
    "preview_links",
    "reject_agent_suggestion",
    "report_untracked_work",
@@ -3564,6 +3570,19 @@
      },
      "offset": {
       "type": "number"
+     },
+     "unit": {
+      "type": "string",
+      "enum": [
+       "design",
+       "family"
+      ]
+     },
+     "membersOf": {
+      "type": "string"
+     },
+     "matchOnly": {
+      "type": "boolean"
      }
     },
     "required": [
@@ -6556,6 +6575,24 @@
        "name",
        "size"
       ]
+     },
+     "folderId": {
+      "type": "string"
+     },
+     "includeSubfolders": {
+      "type": "boolean"
+     },
+     "notInFolder": {
+      "type": "boolean"
+     },
+     "summary": {
+      "type": "boolean"
+     },
+     "epicSearch": {
+      "type": "string"
+     },
+     "epicLimit": {
+      "type": "number"
      }
     },
     "required": []
@@ -6595,11 +6632,119 @@
     "properties": {
      "attachmentId": {
       "type": "string"
+     },
+     "attachmentIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "match": {
+      "type": "object"
+     },
+     "dryRun": {
+      "type": "boolean"
+     }
+    },
+    "required": []
+   }
+  },
+  "manage_file_folder": {
+   "name": "manage_file_folder",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "list",
+       "create",
+       "rename",
+       "move",
+       "delete"
+      ]
+     },
+     "projectId": {
+      "type": "string"
+     },
+     "folderId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "parentFolderId": {
+      "type": "string"
+     },
+     "position": {
+      "type": "number"
      }
     },
     "required": [
-     "attachmentId"
+     "action"
     ]
+   }
+  },
+  "move_attachments": {
+   "name": "move_attachments",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "attachmentIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "match": {
+      "type": "object"
+     },
+     "folderId": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     },
+     "targetType": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic"
+      ]
+     },
+     "targetId": {
+      "type": "string"
+     },
+     "restore": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "folderId": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "entityType": {
+         "type": "string"
+        },
+        "entityId": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "id",
+        "entityType",
+        "entityId"
+       ]
+      }
+     }
+    },
+    "required": []
    }
   },
   "manage_goal": {

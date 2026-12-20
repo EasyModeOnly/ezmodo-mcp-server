@@ -117,6 +117,13 @@ export async function listDesigns(args) {
   }
   if (args.limit != null) params.limit = args.limit;
   if (args.offset != null) params.offset = args.offset;
+  if (args.membersOf) {
+    // A family's members (T:4974): the filters say which match.
+    params.designId = args.membersOf;
+    if (args.matchOnly != null) params.matchOnly = args.matchOnly;
+    return callEzmodoAPI('mcpListDesignMembers', params);
+  }
+  if (args.unit) params.unit = args.unit;
   if (args.includeContent != null) params.includeContent = args.includeContent;
   return callEzmodoAPI('mcpListDesigns', params);
 }

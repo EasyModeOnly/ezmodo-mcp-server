@@ -406,6 +406,38 @@ describe('Design Operations', () => {
       expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpListDesigns', { organizationId: 'org-1' });
     });
 
+    it('asks for family rows with unit:"family" (T:4974)', async () => {
+      mockCallEzmodoAPI.mockResolvedValueOnce({ designs: [], unit: 'family', total: 0 });
+
+      await listDesigns({ organizationId: 'org-1', projectId: 'proj-1', unit: 'family', search: 'button' });
+
+      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListDesigns', {
+        organizationId: 'org-1',
+        projectId: 'proj-1',
+        search: 'button',
+        unit: 'family',
+      });
+    });
+
+    it('pages a family\'s members with membersOf, keeping the filters (T:4974)', async () => {
+      mockCallEzmodoAPI.mockResolvedValueOnce({ members: [], total: 0, hasMore: false });
+
+      await listDesigns({
+        organizationId: 'org-1', projectId: 'proj-1', membersOf: 'des-1', search: 'button',
+        matchOnly: true, limit: 12, offset: 12, unit: 'family', includeContent: true,
+      });
+
+      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListDesignMembers', {
+        organizationId: 'org-1',
+        projectId: 'proj-1',
+        designId: 'des-1',
+        search: 'button',
+        matchOnly: true,
+        limit: 12,
+        offset: 12,
+      });
+    });
+
     it('should omit unspecified filters', async () => {
       mockCallEzmodoAPI.mockResolvedValueOnce({ designs: [] });
 

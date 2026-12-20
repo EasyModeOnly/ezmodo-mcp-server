@@ -2,16 +2,26 @@
  * Attachment Tools (E-21 #158)
  * MCP tools for AI agents to read and manage file attachments on any entity.
  *
- * Read/manage only: agents can list attachments, fetch signed download/preview
- * URLs, and delete attachments. Files are CREATED via the app's two-phase
- * signed-URL upload flow, not through MCP (byte uploads don't belong in tool
- * args), so there is deliberately no upload tool.
+ * Agents can list attachments and the Files tab's counts, fetch signed
+ * download/preview URLs, organise files into folders, move them to another
+ * task or epic, and delete them (E:382 T:4935). Files are CREATED via the
+ * app's two-phase signed-URL upload flow, not through MCP (byte uploads don't
+ * belong in tool args), so there is deliberately no upload tool.
  */
 
 // The ATTACHABLE set, NOT the linkable set — deliberately not LINKABLE_TYPES
 // (tools/linkable-types.js). Attachments only exist on these four entities;
 // offering the 14 linkable types would advertise combinations the API rejects.
 const ENTITY_TYPES = ['task', 'epic', 'goal', 'project'];
+
+// "Select all that match": a project and list_attachments' project-mode
+// filters, under the same names.
+const MATCH_SCHEMA = {
+  type: 'object',
+  description:
+    'Every file that matches: projectId (default this checkout\'s) plus ' +
+    'list_attachments\' project filters (q, epicId, taskId, folderId, category...).',
+};
 
 export const ATTACHMENT_TOOLS = [
   {
@@ -110,6 +120,34 @@ export const ATTACHMENT_TOOLS = [
           enum: ['newest', 'name', 'size'],
           description: 'Project mode: order (default newest; size = largest first).',
         },
+        folderId: {
+          type: 'string',
+          description: 'Project mode: files in this folder (manage_file_folder list).',
+        },
+        includeSubfolders: {
+          type: 'boolean',
+          description: 'Project mode, with folderId: also its subfolders\' files (default true).',
+        },
+        notInFolder: {
+          type: 'boolean',
+          description: 'Project mode: only files in no folder.',
+        },
+        summary: {
+          type: 'boolean',
+          description:
+            'Counts instead of files, as the Files tab shows them: all files, per ' +
+            'epic, per folder, per type, document images, not on any task. ' +
+            'projectId defaults to this checkout\'s project. With epicId: that ' +
+            'epic\'s own files and each of its tasks with files.',
+        },
+        epicSearch: {
+          type: 'string',
+          description: 'summary: only epics whose title contains this, or a ref (E:3).',
+        },
+        epicLimit: {
+          type: 'number',
+          description: 'summary: epics to return (default 20, max 200).',
+        },
       },
       // Server requires either projectId or (entityType + entityId).
       required: [],
@@ -144,18 +182,98 @@ export const ATTACHMENT_TOOLS = [
   {
     name: 'delete_attachment',
     description:
-      'Delete an attachment by ID. Soft-deletes the metadata, removes the stored ' +
-      'file, and releases the org\'s tracked storage usage. Get the attachmentId ' +
-      'from list_attachments.',
+      'Delete files: one by attachmentId, or many by attachmentIds or match ' +
+      '(projectId plus list_attachments\' filters, at most 1000 files). Removes ' +
+      'the stored file, releases storage and records the delete on the item. ' +
+      'Only the person who added a file or a workspace admin may delete it. ' +
+      'There is no undo: run dryRun:true first to get the counts, and tell ' +
+      'your person what will go.',
     inputSchema: {
       type: 'object',
       properties: {
         attachmentId: {
           type: 'string',
-          description: 'The attachment ID to delete (from list_attachments).',
+          description: 'One file to delete (from list_attachments).',
+        },
+        attachmentIds: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Several files to delete.',
+        },
+        match: MATCH_SCHEMA,
+        dryRun: {
+          type: 'boolean',
+          description: 'With attachmentIds or match: delete nothing, return the counts.',
         },
       },
-      required: ['attachmentId'],
+      required: [],
+    },
+  },
+  {
+    name: 'manage_file_folder',
+    description:
+      'Folders on a project\'s Files tab. list returns them flat, with ' +
+      'parentFolderId and fileCount; create, rename, move (into parentFolderId, ' +
+      'or the top level with parentFolderId "") and delete (its subfolders go ' +
+      'too; files stay, in no folder). projectId defaults to this checkout\'s ' +
+      'project. File files into a folder with move_attachments.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: {
+          type: 'string',
+          enum: ['list', 'create', 'rename', 'move', 'delete'],
+        },
+        projectId: { type: 'string', description: 'list and create.' },
+        folderId: { type: 'string', description: 'rename, move and delete.' },
+        name: { type: 'string', description: 'create and rename.' },
+        parentFolderId: {
+          type: 'string',
+          description: 'create: the folder to create it in. move: the folder to move into; "" = top level.',
+        },
+        position: { type: 'number', description: 'move: its place among its siblings.' },
+      },
+      required: ['action'],
+    },
+  },
+  {
+    name: 'move_attachments',
+    description:
+      'File files into a folder or move them to another task or epic, by ' +
+      'attachmentIds or match (at most 1000). Give one of: folderId (a folder ' +
+      'of the files\' project; "" takes them out of their folders), to (a task ' +
+      'or epic ref, T:12 or web/E:3), or restore (the previous array of an ' +
+      'earlier response, to undo it). Images in a document can be filed but ' +
+      'not moved. Returns per-file results and previous placements.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        attachmentIds: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'The files (from list_attachments).',
+        },
+        match: MATCH_SCHEMA,
+        folderId: { type: 'string', description: 'File into this folder; "" unfiles.' },
+        to: { type: 'string', description: 'Move to this task or epic, as a ref.' },
+        targetType: { type: 'string', enum: ['task', 'epic'], description: 'Instead of to, with targetId.' },
+        targetId: { type: 'string', description: 'Instead of to, with targetType.' },
+        restore: {
+          type: 'array',
+          description: 'Undo: the previous placements an earlier call returned.',
+          items: {
+            type: 'object',
+            properties: {
+              id: { type: 'string' },
+              folderId: { type: ['string', 'null'] },
+              entityType: { type: 'string' },
+              entityId: { type: 'string' },
+            },
+            required: ['id', 'entityType', 'entityId'],
+          },
+        },
+      },
+      required: [],
     },
   },
 ];

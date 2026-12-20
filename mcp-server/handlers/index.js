@@ -148,10 +148,12 @@ export const HANDLERS = {
   list_folders: folderHandlers.listFolders,
   get_org_areas: folderHandlers.getOrgAreas,
 
-  // Attachments (read/manage only — E-21 #158)
+  // Attachments (E-21 #158) and the Files tab (E:382 T:4935)
   list_attachments: attachmentHandlers.listAttachments,
   get_attachment_url: attachmentHandlers.getAttachmentUrl,
   delete_attachment: attachmentHandlers.deleteAttachment,
+  manage_file_folder: attachmentHandlers.manageFileFolder,
+  move_attachments: attachmentHandlers.moveAttachments,
 
   // Entities (goals, teams)
   manage_goal: entityHandlers.manageGoal,

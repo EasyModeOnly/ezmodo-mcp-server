@@ -199,6 +199,14 @@ export const ENDPOINT_MAP = {
   'mcpListAttachments': { route: 'mcp/v1/attachments', method: 'GET' },
   'mcpGetAttachmentUrl': { route: 'mcp/v1/attachments/download-url', method: 'POST' },
   'mcpDeleteAttachment': { route: 'mcp/v1/attachments', method: 'DELETE' },
+  // The Files tab over MCP (E:382 T:4935).
+  'mcpListFileFolders': { route: 'mcp/v1/attachments/folders', method: 'GET' },
+  'mcpCreateFileFolder': { route: 'mcp/v1/attachments/folders', method: 'POST' },
+  'mcpUpdateFileFolder': { route: 'mcp/v1/attachments/folders', method: 'PUT' },
+  'mcpDeleteFileFolder': { route: 'mcp/v1/attachments/folders', method: 'DELETE' },
+  'mcpMoveAttachments': { route: 'mcp/v1/attachments/move', method: 'POST' },
+  'mcpBulkDeleteAttachments': { route: 'mcp/v1/attachments/bulk-delete', method: 'POST' },
+  'mcpAttachmentSummary': { route: 'mcp/v1/attachments/summary', method: 'GET' },
 
   // Document Folders
   'mcpListFolders': { route: 'mcp/v1/folders', method: 'GET' },
@@ -486,6 +494,7 @@ export const ENDPOINT_MAP = {
   'mcpSetThemePaths': { route: 'mcp/v1/designs/paths', method: 'PUT' },
   'mcpSetDesignApproval': { route: 'mcp/v1/designs/approval', method: 'PUT' },
   'mcpListDesignLinks': { route: 'mcp/v1/designs/links', method: 'GET' },
+  'mcpListDesignMembers': { route: 'mcp/v1/designs/members', method: 'GET' }, // T:4974
   'mcpUpdateDesign': { route: 'mcp/v1/designs', method: 'PUT' },
   'mcpDeleteDesign': { route: 'mcp/v1/designs', method: 'DELETE' },
   'mcpLinkDesign': { route: 'mcp/v1/designs/link', method: 'POST' },
