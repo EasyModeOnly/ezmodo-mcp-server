@@ -484,6 +484,7 @@ export const ENDPOINT_MAP = {
   'mcpGetDesign': { route: 'mcp/v1/designs/by-id', method: 'GET' },
   'mcpGetDesignSystem': { route: 'mcp/v1/designs/system', method: 'GET' },
   'mcpSetThemePaths': { route: 'mcp/v1/designs/paths', method: 'PUT' },
+  'mcpSetDesignApproval': { route: 'mcp/v1/designs/approval', method: 'PUT' },
   'mcpListDesignLinks': { route: 'mcp/v1/designs/links', method: 'GET' },
   'mcpUpdateDesign': { route: 'mcp/v1/designs', method: 'PUT' },
   'mcpDeleteDesign': { route: 'mcp/v1/designs', method: 'DELETE' },

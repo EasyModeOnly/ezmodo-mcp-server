@@ -15,7 +15,7 @@
 import { LINKS_ARRAY_SCHEMA, RELATED_ITEM_SCHEMA } from './link-params.js';
 import { TASK_ITEM_PROPERTIES } from './task-item-schema.js';
 import { TASK_TYPE_PROPERTY } from './task-type.js';
-import { REF_HINT } from './ref-hint.js';
+import { HOW_IT_WORKS_HINT, REF_HINT } from './ref-hint.js';
 
 // addLinks/removeLinks and the deprecated related-item params repeat shapes
 // whose prose `links` already carries. These copies keep the structure (enums
@@ -38,7 +38,7 @@ export const TASK_TOOLS = [
     description: 'Tasks: create, update, link commits. Creating: get_context (keyword query) first; say ' +
       'WHY, WHERE (files/endpoints) and HOW; steps name files; link the feature it advances (links, from ' +
       'search_features); pass changedFiles. link_commit: summarize each `manifest.needsSummary` path with ' +
-      'update_manifest_entries. `possibleDuplicates` on create is advisory: if one is the same work, tell ' +
+      'update_manifest_entries. `possibleDuplicates` on create: if one is the same work, tell ' +
       'your person. Create only: reviewers, knowledge, steps, linkedFiles, assignee*; status, add*/remove*/' +
       'toggle* are update only. ' + REF_HINT,
     inputSchema: {
@@ -52,11 +52,10 @@ export const TASK_TOOLS = [
             'list_suggested_edits', 'answer_suggested_edit', 'reminders',
           ],
           description: '"claim" before starting on a shared epic so other AIs pick other work (2h, renewed ' +
-            'by updates); if someone else holds it, pick another task. "release" gives it back. On a task ' +
-            'someone else claimed, edits become suggested edits and status/assignee/step changes are refused. ' +
+            'by updates); if someone else holds it, pick another task. "release" gives it back. On someone ' +
+            'else\'s claimed task, edits become suggestions; status/assignee/step changes are refused. ' +
             '"answer_suggested_edit": claimer or epic runner accepts/rejects, author withdraws. "reminders": ' +
-            'one-off, only you (repeating: manage_recurring_task). "how_it_works_context" then ' +
-            '"apply_how_it_works" saves YOUR summary; prefer it to "generate_how_it_works" (server AI quota).',
+            'one-off, only you (repeating: manage_recurring_task). ' + HOW_IT_WORKS_HINT,
         },
         editId: {
           type: 'string',
@@ -582,8 +581,8 @@ export const TASK_TOOLS = [
     name: 'get_task',
     description: 'One task in full, by taskId, ref, or taskNumber + projectId (all of an epic\'s tasks: ' +
       'get_epic includeTasks). `reviewFeedback` on a task sent back from review: address it first. ' +
-      '`answeredWhileAway` leads when a person answered questions or decided decisions asked on the task ' +
-      '(each shown once): act on those answers before continuing.',
+      '`answeredWhileAway` (each shown once): a person answered questions or decisions on the task; act ' +
+      'on those before continuing.',
     inputSchema: {
       type: 'object',
       properties: {

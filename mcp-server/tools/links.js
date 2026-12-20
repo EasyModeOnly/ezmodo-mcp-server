@@ -141,11 +141,10 @@ export const LINK_TOOLS = [
   },
   {
     name: 'resolve_links',
-    description: 'Given files you touched (or will), the features whose owned code paths cover them. Read-only. ' +
-      '`features.owned`: link them. `features.shared`: several features claim the path; pick the one ' +
-      'your work advanced. `unmatchedPaths`: owned by no feature (fix with manage_feature ' +
-      'action:"paths"). Call it before creating work to fill `links`, or after a change set to ' +
-      'check. An unexpected feature means the change is broader than you thought.',
+    description: 'Read-only: the features whose owned code paths cover files you touched (or will). ' +
+      '`features.owned`: link them. `features.shared`: pick the one your work advanced. ' +
+      '`unmatchedPaths`: owned by no feature (manage_feature action:"paths"). Call it before creating ' +
+      'work to fill `links`, or after a change set; an unexpected feature means a broader change.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -161,11 +160,10 @@ export const LINK_TOOLS = [
   },
   {
     name: 'resolve_refs',
-    description: 'Resolve references (T:42, web/T:12, E:335, D:3, F:7, FF:2, DOC:slug, P:2601, and older #123 / ' +
-      'E-45) to id, title, status, project and canonical `ref`. Read-only. `text` finds every ref in ' +
-      'a description, comment or commit message (code and URLs skipped); `refs` resolves given ones. ' +
-      'Bare project-scoped refs mean projectId (default this checkout\'s); bare FF:n is the ' +
-      'workspace flag. Unresolved ones come back with resolved:false and a reason.',
+    description: 'Resolve refs (T:42, web/T:12, E:335, D:3, F:7, FF:2, DOC:slug, P:2601, legacy #123 / E-45) to ' +
+      'id, title, status, project and canonical `ref`. Read-only. `text` finds every ref in prose ' +
+      '(code and URLs skipped); `refs` resolves given ones. Bare project refs mean projectId; bare FF:n ' +
+      'is the workspace flag. Unresolved: resolved:false and a reason.',
     inputSchema: {
       type: 'object',
       properties: {

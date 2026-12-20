@@ -56,8 +56,7 @@ const CONTENTS_FILTER_PROPERTIES = {
   dir: { type: 'string', enum: ['asc', 'desc'], description: 'Overrides the sort\'s natural direction' },
   cursor: {
     type: 'string',
-    description: 'nextCursor, same filters and sort. Continue while hasMore: a page can be short when ' +
-      'documents are hidden from you.',
+    description: 'nextCursor, same filters and sort. Continue while hasMore (a page can be short).',
   },
   includeIndex: {
     type: 'boolean',
@@ -69,19 +68,18 @@ export const DOCUMENT_TOOLS = [
   {
     name: 'manage_document',
     description: 'Create or update markdown documents. To change one, prefer `edits` (find-and-replace on ' +
-      'get_document\'s markdown) or, in a checkout, edit the .ezmodo/docs file and send ' +
-      'fromFile:true; with expectedUpdatedAt a newer save is not overwritten (409). `content` on ' +
-      'update replaces the whole body (create_version first for a checkpoint). Embed a diagram with ' +
-      'a ```diagram-ref fence holding its id. Editing a PUBLISHED document makes a draft; ' +
-      'submit_for_review asks a person to publish (agents cannot). add_image: documentId, alt, ' +
-      'filePath or base64+mimeType, and a position. In how-tos, one screenshot per step, cropped to ' +
-      'what the reader must find. Published pages are public: look at every image first; never real ' +
-      'customer data, secrets (keys, tokens, passwords, signed URLs, even partly masked) or private ' +
-      'things; crop or skip, do not blur. import: one .md or .zip; each .md becomes a DRAFT, ' +
-      'existing documents never change (clashing titles get " (imported)"), the rest is listed in ' +
-      'notCarried; run dryRun:true first. export: documentId, folderId, projectId alone or ' +
-      'organizationId alone (the workspace docs), as md or pdf (max 500); written to ' +
-      '.ezmodo/exports/ in a checkout, else base64 up to 5 MB.',
+      'get_document\'s markdown) or, in a checkout, edit the .ezmodo/docs file and send fromFile:true; ' +
+      'pass expectedUpdatedAt so a newer save is not overwritten. `content` on update replaces the whole ' +
+      'body (create_version first). Embed a diagram with a ```diagram-ref fence holding its id. Editing a ' +
+      'PUBLISHED document makes a draft; submit_for_review asks a person to publish (agents cannot). ' +
+      'add_image: documentId, alt, filePath or base64+mimeType, and a position; in how-tos one screenshot ' +
+      'per step, cropped to what the reader must find. Published pages are public: look at every image; ' +
+      'never real customer data, secrets (keys, tokens, passwords, signed URLs, even partly masked) or ' +
+      'private things; crop or skip, do not blur. import (.md or .zip): each .md becomes a new DRAFT, ' +
+      'existing documents never change (clashing titles get " (imported)"), the rest is in notCarried; ' +
+      'run dryRun:true first. ' +
+      'export: documentId, folderId, projectId or organizationId alone (the workspace docs), as md or pdf ' +
+      '(max 500); to .ezmodo/exports/ in a checkout, else base64 up to 5 MB.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -91,8 +89,8 @@ export const DOCUMENT_TOOLS = [
             'create', 'update', 'create_version', 'restore', 'submit_for_review', 'withdraw_review',
             'discard_edits', 'add_image', 'import', 'export',
           ],
-          description: '"create_version" (note?) saves a named checkpoint. "restore" (historyEntryId, from ' +
-            'get_document includeHistory; check with diffFrom) makes an old version current. ' +
+          description: '"create_version" (note?) saves a named checkpoint. "restore" (historyEntryId; check with ' +
+            'diffFrom first) makes an old version current. ' +
             '"submit_for_review" (note?) asks a person to publish; "withdraw_review" takes it back. ' +
             '"discard_edits" (expectedUpdatedAt) reverts a published document\'s draft.',
         },
@@ -102,9 +100,8 @@ export const DOCUMENT_TOOLS = [
         },
         organizationId: {
           type: 'string',
-          description: 'Without projectId: an org-scoped document (areas: get_org_areas); type "adr" or ' +
-            '"how-it-works" without folderId files into that area. Alone on export, exports the ' +
-            'workspace docs root.',
+          description: 'Without projectId: an org-scoped document (areas: get_org_areas). Alone on export, ' +
+            'exports the workspace docs root.',
         },
         documentId: {
           type: 'string',
@@ -208,8 +205,7 @@ export const DOCUMENT_TOOLS = [
           type: 'string',
           enum: ['setup', 'api', 'architecture', 'troubleshooting', 'guide', 'diagram', 'description', 'adr', 'how-it-works', 'other'],
           description: '"diagram": content is mermaid source, or "excalidraw"/"sitemap" for an empty one. ' +
-            '"adr": org-scoped decision record (organizationId). "how-it-works": org overview. "description" ' +
-            'is system-managed.',
+            '"adr" (organizationId): org decision record. "description" is system-managed.',
           default: 'guide',
         },
         publicAccess: {
@@ -345,14 +341,12 @@ export const DOCUMENT_TOOLS = [
   },
   {
     name: 'get_document',
-    description: 'One document (documentId, or projectId + slug), or a project\'s documents (projectId). ' +
-      'folderId lists one folder (omit for the root) with server-side filters over the whole folder; the ' +
-      'answer has child folders with counts, documents, total and nextCursor/hasMore. A single document is ' +
-      'saved to .ezmodo/docs/ and its path returned: edit the file, then manage_document update ' +
-      'fromFile:true. Unpushed edits are never overwritten unless overwriteLocal:true. History: ' +
-      'includeHistory lists versions (no bodies), historyEntryId reads one, diffFrom (+ diffTo, default ' +
-      'current) diffs two; prefer a diff to reading both. A single lookup returns `access`; when ' +
-      '`accessNotice` says it is restricted, don\'t copy its content where others can read it.',
+    description: 'One document (documentId, or projectId + slug), or a project\'s documents (projectId); ' +
+      'folderId lists one folder (root if omitted) with its child folders, counts and paging. A single ' +
+      'document is saved to .ezmodo/docs/ and its path returned: edit it, then manage_document update ' +
+      'fromFile:true (unpushed edits survive unless overwriteLocal). History: includeHistory lists ' +
+      'versions, historyEntryId reads one, diffFrom/diffTo diffs two; prefer a diff to reading both. ' +
+      'When `accessNotice` says a document is restricted, don\'t copy its content where others can read it.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -426,7 +420,7 @@ export const DOCUMENT_TOOLS = [
         },
         versionNumber: {
           type: 'number',
-          description: 'DEPRECATED: use historyEntryId. N-th newest entry (1 = newest).',
+          description: 'DEPRECATED: use historyEntryId. N-th newest (1 = newest)',
         },
         historyLimit: {
           type: 'number',

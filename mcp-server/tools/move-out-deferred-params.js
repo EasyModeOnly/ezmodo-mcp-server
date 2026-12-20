@@ -6,10 +6,9 @@
 export const MOVE_OUT_TARGET_TYPES = ['follow_up', 'epic', 'backlog', 'cancel'];
 
 export const MOVE_OUT_DEFERRED_DESCRIPTION =
-  '"move_out_deferred" moves deferred tasks (taskIds, or all:true for every one in scope) to target ' +
-  '{type:"follow_up", milestoneId?}: a copy of each task\'s epic, "E:<n> follow-up: <title>", linked back ' +
-  '(an open one in that milestone is reused); {type:"epic", epicId}; {type:"backlog"}, out of any ' +
-  'milestone; or {type:"cancel", reason}. Moved tasks get back their pre-defer status (else backlog).';
+  '"move_out_deferred" moves deferred tasks to target.type "follow_up" (a copy of each task\'s epic, ' +
+  '"E:<n> follow-up: <title>", linked back; an open one in that milestone is reused), "epic", "backlog" ' +
+  '(out of any milestone) or "cancel". Moved tasks get back their pre-defer status (else backlog).';
 
 export const MOVE_OUT_DEFERRED_PROPERTIES = {
   taskIds: {

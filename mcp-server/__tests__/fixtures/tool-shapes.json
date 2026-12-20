@@ -3162,7 +3162,8 @@
        "link",
        "unlink",
        "restore",
-       "paths"
+       "paths",
+       "set_approval"
       ]
      },
      "organizationId": {
@@ -3207,6 +3208,18 @@
        "active",
        "deprecated"
       ]
+     },
+     "approval": {
+      "type": "string",
+      "enum": [
+       "waiting",
+       "changes_requested",
+       "approved",
+       "none"
+      ]
+     },
+     "note": {
+      "type": "string"
      },
      "projectId": {
       "type": "string"
@@ -3497,8 +3510,26 @@
        ]
       }
      },
+     "approval": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "waiting",
+        "changes_requested",
+        "approved",
+        "none"
+       ]
+      }
+     },
      "search": {
       "type": "string"
+     },
+     "linkedTo": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
      },
      "theme": {
       "type": "string"
@@ -3517,7 +3548,8 @@
        "kind",
        "status",
        "createdAt",
-       "updatedAt"
+       "updatedAt",
+       "approvalAskedAt"
       ]
      },
      "sortDir": {
@@ -6464,6 +6496,66 @@
      },
      "offset": {
       "type": "number"
+     },
+     "q": {
+      "type": "string"
+     },
+     "epicId": {
+      "type": "string"
+     },
+     "taskId": {
+      "type": "string"
+     },
+     "entityKind": {
+      "type": "string",
+      "enum": [
+       "task",
+       "epic",
+       "document",
+       "goal",
+       "project"
+      ]
+     },
+     "notOnAnyTask": {
+      "type": "boolean"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "images",
+       "pdfs",
+       "documents",
+       "spreadsheets",
+       "archives",
+       "video",
+       "other",
+       "cloud"
+      ]
+     },
+     "addedFrom": {
+      "type": "string"
+     },
+     "addedTo": {
+      "type": "string"
+     },
+     "unused": {
+      "type": "boolean"
+     },
+     "documentImages": {
+      "type": "string",
+      "enum": [
+       "include",
+       "exclude",
+       "only"
+      ]
+     },
+     "sort": {
+      "type": "string",
+      "enum": [
+       "newest",
+       "name",
+       "size"
+      ]
      }
     },
     "required": []

@@ -38,8 +38,10 @@ export async function manageDesign(args) {
   case 'unlink': return unlinkDesignArtifact(params);
   case 'restore': return restoreDesign(params);
   case 'paths': return setThemePaths(params);
+  case 'set_approval': return setDesignApproval(params);
   default:
-    throw new Error(`Unknown action: ${action}. Expected create, update, delete, link, unlink, restore, or paths.`);
+    throw new Error(
+      `Unknown action: ${action}. Expected create, update, delete, link, unlink, restore, paths, or set_approval.`);
   }
 }
 
@@ -108,6 +110,8 @@ export async function listDesigns(args) {
   if (args.status) params.status = args.status;
   if (args.includeOrgWide != null) params.includeOrgWide = args.includeOrgWide;
   if (Array.isArray(args.statuses) && args.statuses.length > 0) params.status = args.statuses.join(',');
+  if (Array.isArray(args.linkedTo) && args.linkedTo.length > 0) params.linkedTo = args.linkedTo.join(',');
+  if (Array.isArray(args.approval) && args.approval.length > 0) params.approval = args.approval.join(',');
   for (const k of ['search', 'theme', 'source', 'sortBy', 'sortDir']) {
     if (args[k]) params[k] = args[k];
   }
@@ -296,6 +300,16 @@ async function setThemePaths({ designId, pathsMode, paths }) {
   if (!designId) throw new Error('designId is required for action "paths"');
   if (!Array.isArray(paths)) throw new Error('paths must be an array of repo-relative files or folders');
   return callEzmodoAPI('mcpSetThemePaths', { designId, mode: pathsMode || 'add', paths });
+}
+
+// Set a design's approval state by hand (T:4945): it wins until the next
+// approval question about the design is asked or answered.
+async function setDesignApproval({ designId, approval, note }) {
+  if (!designId) throw new Error('designId is required for action "set_approval"');
+  if (!approval) {
+    throw new Error('approval is required for action "set_approval": waiting, changes_requested, approved or none');
+  }
+  return callEzmodoAPI('mcpSetDesignApproval', { designId, state: approval, ...(note ? { note } : {}) });
 }
 
 async function createDesign(args) {

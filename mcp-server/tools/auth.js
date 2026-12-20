@@ -12,8 +12,7 @@ export const AUTH_TOOLS = [
     name: 'authenticate',
     description: 'Sign this server in, or report who it is signed in as. Rarely needed: a tool called with no ' +
       'credential starts the browser sign-in itself and returns `authUrl`. SHOW THAT URL TO THE ' +
-      'USER, then retry once they approve. `status` shows the account in use; `sign_out` switches ' +
-      'accounts. Not needed with EZMODO_API_KEY.',
+      'USER, then retry once they approve. Not needed with EZMODO_API_KEY.',
     inputSchema: {
       type: 'object',
       properties: {

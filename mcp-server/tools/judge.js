@@ -11,14 +11,13 @@ export const JUDGE_TOOLS = [
     description: 'A quick typed question about a piece of work, answered with a probability from what this ' +
       'workspace already decided (task types, feature links, duplicate merges), by meaning. Nothing ' +
       'leaves EzModo or is stored.\n\nQUESTIONS: task_type (choice: feature | bug | chore | ' +
-      'testing); feature_owner (choice: pass feature ids as options, e.g. a linkSuggestion\'s ' +
-      'owners); duplicate (yes_no: pass refs as candidates, e.g. ["web/T:12"]). Other keys answer ' +
-      'unsure.\n\nANSWER: `answer` (an option, "yes"/"no" or "unsure"), `probabilities`, ' +
-      '`confidence`, `threshold`, `evidence` (the examples that voted, as refs). "unsure" carries a ' +
-      '`reason` (e.g. too_few_close_examples, below_threshold, switched_off: duplicate is off for ' +
-      'now). Unsure means decide yourself or ask your person, never "no".\n\nWHEN NOT TO USE IT: ' +
-      'multi-step reasoning, reading code, exact computation, anything you can check directly. ' +
-      'Advisory only: it changes, links and gates nothing.',
+      'testing); feature_owner (choice: feature ids as options, e.g. a linkSuggestion\'s owners); ' +
+      'duplicate (yes_no: refs as candidates, e.g. ["web/T:12"]). Other keys answer unsure.\n\n' +
+      'ANSWER: `answer` (an option, "yes"/"no" or "unsure"), `probabilities`, `confidence`, ' +
+      '`threshold`, `evidence` (the examples that voted, as refs); "unsure" has a `reason`. Unsure ' +
+      'means decide yourself or ask your person, never "no".\n\nWHEN NOT TO USE IT: multi-step ' +
+      'reasoning, reading code, exact computation, anything you can check directly. Advisory: it ' +
+      'changes, links and gates nothing.',
     inputSchema: {
       type: 'object',
       properties: {

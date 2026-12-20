@@ -10,11 +10,11 @@
 export const FACT_TOOLS = [
   {
     name: 'manage_fact',
-    description: 'Project facts: short tagged knowledge (conventions, decisions, reference). New facts start ' +
-      '"unverified". When you rely on one and it holds, "confirm" it; when it is wrong, "contradict" ' +
-      'it with a note. Three sessions confirming make it "machine_confirmed"; a newer contradiction ' +
-      'makes it "contested"; only a person makes it "human_reviewed". Editing title or content ' +
-      'clears confirmations. Set staleAfter on anything that will stop being true.',
+    description: 'Project facts: short tagged knowledge (conventions, decisions, reference), "unverified" when ' +
+      'new. When you rely on one and it holds, "confirm" it; when it is wrong, "contradict" it with a ' +
+      'note (three confirmations: machine_confirmed; a newer contradiction: contested; only a person ' +
+      'sets human_reviewed). Editing title or content clears confirmations. Set staleAfter on anything ' +
+      'that will stop being true.',
     inputSchema: {
       type: 'object',
       properties: {

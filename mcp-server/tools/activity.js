@@ -38,11 +38,10 @@ export const ACTIVITY_TOOLS = [
   {
     name: 'catch_up',
     description: 'Catch me up: a project\'s activity since a date, for YOU to summarise for your person, one ' +
-      'line per task, epic, goal, milestone or document (status journey, other changes, comments, ' +
-      'who, when), most significant first. `totals` covers the whole window. Small windows come ' +
-      'inline (`items`); large ones, in a checkout, go to a file under .ezmodo/catch-up/ with top ' +
-      '`highlights` (read it in chunks); remotely, page with `cursor`. scope "epic" (epicId) is ' +
-      'get_epic_activity. For a sprint, pass its start as `since`.',
+      'line per task, epic, goal, milestone or document, most significant first; `totals` covers the ' +
+      'whole window. Small windows come inline (`items`); large ones, in a checkout, go to a file under ' +
+      '.ezmodo/catch-up/ with top `highlights` (read it in chunks); remotely, page with `cursor`. ' +
+      'For a sprint, pass its start as `since`.',
     inputSchema: {
       type: 'object',
       properties: {

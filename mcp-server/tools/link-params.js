@@ -44,7 +44,7 @@ export const LINK_ITEM_SCHEMA = {
       type: 'string',
       enum: LINK_TYPES,
       default: 'relates_to',
-      description: 'blocked_by: source is blocked by target (task→task or epic→epic only)',
+      description: 'blocked_by: source waits on target (task→task or epic→epic only)',
     },
   },
   required: ['targetType', 'targetId'],
@@ -61,9 +61,8 @@ export const LINKS_ARRAY_SCHEMA = {
   type: 'array',
   items: LINK_ITEM_SCHEMA,
   description:
-    'Link on create, e.g. the feature this advances: [{targetType:"feature", targetId}]. ' +
-    'Work not linked at creation rarely gets linked later. Best-effort: failures come back in ' +
-    '`links.failed`, never failing the create.',
+    'Link on create (rarely done later), e.g. the feature it advances: ' +
+    '[{targetType:"feature", targetId}]; failures in links.failed.',
 };
 
 /**

@@ -21,6 +21,7 @@
  */
 
 import { LINKABLE_TYPES } from './linkable-types.js';
+import { HOW_IT_WORKS_HINT } from './ref-hint.js';
 
 export const FEATURE_TOOLS = [
   {
@@ -38,10 +39,8 @@ export const FEATURE_TOOLS = [
             'promote_epic', 'generate_how_it_works', 'apply_how_it_works', 'how_it_works_context', 'apply_init',
           ],
           description: '"paths" (featureId, paths, pathsMode) sets the code paths the feature OWNS; work ' +
-            'touching them auto-links. "promote_epic" (epicId) creates a feature from an epic and ' +
-            'links it. "how_it_works_context" then "apply_how_it_works" saves YOUR summary; prefer ' +
-            'it to "generate_how_it_works" (server AI quota). "apply_init" (organizationId, nodes) ' +
-            'commits a human-approved init proposal, with each node\'s owned paths.',
+            'touching them auto-links. "promote_epic" (epicId) makes a feature from an epic and links it. ' +
+            '"apply_init" (organizationId, nodes) commits a human-approved init proposal. ' + HOW_IT_WORKS_HINT,
         },
         // --- Identifiers ---
         organizationId: {
@@ -60,7 +59,7 @@ export const FEATURE_TOOLS = [
         sources: {
           type: 'object',
           description: 'apply_how_it_works: {claims:[{text, sources, confidence:"grounded"|"unverified"}], ' +
-            'divergences:[{intent, reality, severity}]}; fabricated sources are dropped',
+            'divergences:[{intent, reality, severity}]}',
         },
         epicId: {
           type: 'string',
@@ -96,8 +95,8 @@ export const FEATURE_TOOLS = [
         },
         expectedUpdatedAt: {
           type: 'string',
-          description: 'Update: the updatedAt you read, exactly. A feature changed since is refused ' +
-            'with 409, not overwritten: fetch, reapply, retry. Omitted, the last save wins.',
+          description: 'Update: the updatedAt you read. If the feature changed since: 409, so fetch, reapply, ' +
+            'retry. Omitted, the last save wins.',
         },
         // --- link / unlink fields ---
         targetType: {
@@ -126,9 +125,8 @@ export const FEATURE_TOOLS = [
             },
             required: ['projectId', 'sourcePath'],
           },
-          description: 'A file resolves to the feature owning its LONGEST matching path. Own what is ' +
-            'characteristic of the capability; leave shared plumbing unowned (a path several ' +
-            'features own only yields suggestions).',
+          description: 'A file links to the feature owning its LONGEST matching path. Own what is characteristic ' +
+            'of the capability; leave shared plumbing unowned (shared paths only yield suggestions).',
         },
         pathsMode: {
           type: 'string',
@@ -140,9 +138,8 @@ export const FEATURE_TOOLS = [
           type: 'array',
           description: 'apply_init: nodes {tempId, title, description?, status?, ' +
             'parentTempId?|parentFeatureId?, mergeIntoFeatureId?, projectId?|projectIds?, links?, ' +
-            'howItWorks?, paths?}. paths: repo-relative folders/files the feature OWNS, added to ' +
-            'its code paths in the node\'s project so later work touching them auto-links; a ' +
-            'refused path is reported (pathError) without failing the node',
+            'howItWorks?, paths?}. paths: repo-relative folders/files it OWNS in the node\'s project; ' +
+            'a refused one is reported (pathError) without failing the node',
           items: { type: 'object' },
         },
       },

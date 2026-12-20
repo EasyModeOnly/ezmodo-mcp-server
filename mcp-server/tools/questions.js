@@ -23,28 +23,20 @@ export const QUESTION_TOOLS = [
   {
     name: 'manage_question',
     description: 'Ask a person something on the task (or epic) it holds up, instead of ending a session with a ' +
-      'list of things left for them: each becomes a question in their Inbox, linked to the ' +
-      'work.\n\nKINDS: "todo" = a step only a person can do (say exactly what; link to the exact ' +
-      'place, as a ref for anything in ezmodo; if the API cannot do it, file that gap as a task and ' +
-      'pass followUpTaskId). "question" = you need a free-text reply. "approval" = approve something ' +
-      '(a design, a plan; link to it, a design by ref D:231 so its approval follows): the person ' +
-      'answers on the card with Approve or Request changes ' +
-      '(a note is required to request changes) and you get answer.verdict (approved | ' +
-      'changes_requested), answer.picks, answer.note and a plain-words answer.text. Asking to approve a design with ' +
-      'options in it? Pass them as choices, NOT lettered lines in the body: each choice gets a picker ' +
-      'with your suggested option preselected, and answer.picks holds only the ones changed. A single ' +
-      'choice between options is a DECISION: manage_decision create with taskId, question, choices, ' +
-      'recommendation.\n\nThe title is the question itself in plain ' +
-      'words a non-developer can answer; body says what, why and what each option costs. ' +
-      'blocking:true holds the task until answered. The owner defaults to the person you work for. ' +
-      'TEAMS: a question the person you work for cannot answer goes to the team whose topics match: ' +
-      'pass topic (a topic from get_current_project_context routableTeams) or teamId, and routeReason ' +
-      'in your words; an unknown topic is refused with the valid ones. "route" moves an open ' +
-      'question to another team. Tell the person you work for where you sent it. ' +
-      'Read answers with list_questions (answeredSince).\n\nWAIT: when you cannot go on without the ' +
-      'answer, "wait" with questionIds holds up to ~50 s and returns answered, waiting and timedOut; ' +
-      'while you keep calling, their Inbox shows "waiting for your answer". On timedOut call again, ' +
-      'or do other work and check list_questions later.',
+      'list of things left for them: each becomes a question in their Inbox, linked to the work. The title ' +
+      'is the question in plain words a non-developer can answer.\n\nKINDS: "todo" = a step only a person ' +
+      'can do (say exactly what; link the exact place; if the API cannot do it, file that gap as a task ' +
+      'and pass followUpTaskId). "question" = a free-text reply. "approval" = approve something (link it; a ' +
+      'design by ref D:231 so its approval follows): answered with Approve or Request changes (with a ' +
+      'note), you get answer.verdict (approved | changes_requested), picks (changed ones only), note ' +
+      'and a plain-words text. ' +
+      'Options inside what you ask approved go in choices, NOT lettered lines in the body. A single choice ' +
+      'between options is a DECISION: manage_decision create with taskId.\n\nTEAMS: what the person you ' +
+      'work for cannot answer goes to the team whose topics match (topic or teamId, routeReason); an ' +
+      'unknown topic is refused with the valid ones. "route" moves an open question; tell your person where ' +
+      'it went. Read answers with list_questions (answeredSince).\n\nWAIT: when you cannot go on without ' +
+      'the answer, "wait" (questionIds) holds up to ~50 s and returns answered, waiting and timedOut; their ' +
+      'Inbox shows "waiting for your answer" meanwhile. On timedOut call again, or work on and check later.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -90,9 +82,8 @@ export const QUESTION_TOOLS = [
         },
         link: {
           type: 'string',
-          description: 'Where the person does it. In ezmodo pass a REF ("DOC:story-threads", "T:902", ' +
-            '"web/E:7") or a webUrl from a response, never a hand-typed ezmodo URL; refs naming ' +
-            'nothing you can see are refused. Anything else as a full URL.',
+          description: 'Where the person does it: a REF ("DOC:story-threads", "T:902", "web/E:7") or a webUrl ' +
+            'from a response, never a hand-typed ezmodo URL; anything outside ezmodo as a full URL.',
         },
         subjectId: {
           type: 'string',
@@ -108,13 +99,12 @@ export const QUESTION_TOOLS = [
         },
         teamId: {
           type: 'string',
-          description: 'create, route: ask this team (from get_current_project_context routableTeams) ' +
-            'instead of a person; its default owner gets it, any member can answer',
+          description: 'create, route: ask this team (routableTeams from get_current_project_context); its ' +
+            'default owner gets it, any member can answer',
         },
         topic: {
           type: 'string',
-          description: 'create, route: a topic a team answers (name or tag id); resolves to that team. ' +
-            'Not both teamId and topic',
+          description: 'create, route: a topic a team answers (name or tag id); not with teamId',
         },
         routeReason: {
           type: 'string',
@@ -169,10 +159,8 @@ export const QUESTION_TOOLS = [
     name: 'list_questions',
     description: 'Questions and decisions to make on a task (taskId), an epic and its tasks (epicId), or asked ' +
       'with your key (organizationId), with status, blocking and the answer once there is one (an ' +
-      'approval\'s has answer.verdict, picks and note; rows carry its choices). ' +
-      'answeredSince: only what changed since then; check on resume. unseen:true: only what ' +
-      'no agent with your key has seen, then marked shown. reopened:true: the answer was taken back. ' +
-      'Paged (total, hasMore).',
+      'approval\'s has answer.verdict, picks and note). Check answeredSince on resume. ' +
+      'reopened:true: the answer was taken back. Paged (total, hasMore).',
     inputSchema: {
       type: 'object',
       properties: {

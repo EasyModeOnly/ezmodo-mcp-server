@@ -28,12 +28,10 @@ export const GIT_CONTEXT_TOOLS = [
   },
   {
     name: 'get_current_project_context',
-    description: 'Read .ezmodo/config.json from this directory or a parent: the project context, or null if not ' +
-      'configured. Call it BEFORE other tools. Returns projectId, tags (cached a day), `projectRef` ' +
-      '(e.g. P:2601, for citing), `projectType` and `terminology`: the words this project uses for ' +
-      'epics, tasks and statuses. Write what a person reads in those words (a marketing project\'s ' +
-      'epic is a "Campaign") but keep field names like epicId and taskId. Null `terminology` means ' +
-      'plain English.',
+    description: 'Read .ezmodo/config.json from this directory or a parent (null if not configured). Call it ' +
+      'BEFORE other tools. Returns projectId, tags (cached a day), `projectRef` (e.g. P:2601), ' +
+      '`projectType` and `terminology`: this project\'s words for epics, tasks and statuses. Write ' +
+      'what a person reads in them, but keep field names like epicId. Null means plain English.',
     inputSchema: {
       type: 'object',
       properties: {

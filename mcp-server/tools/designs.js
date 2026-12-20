@@ -34,9 +34,10 @@ export const DESIGN_TOOLS = [
       properties: {
         action: {
           type: 'string',
-          enum: ['create', 'update', 'delete', 'link', 'unlink', 'restore', 'paths'],
+          enum: ['create', 'update', 'delete', 'link', 'unlink', 'restore', 'paths', 'set_approval'],
           description: 'link/unlink: designId + targetType + targetId. restore: designId + ' +
-            'historyEntryId + expectedUpdatedAt. paths: designId + paths + pathsMode.',
+            'historyEntryId + expectedUpdatedAt. paths: designId + paths + pathsMode. set_approval: ' +
+            'designId + approval; approval questions about the design set it too.',
         },
         // --- Identifiers ---
         organizationId: {
@@ -84,6 +85,14 @@ export const DESIGN_TOOLS = [
           type: 'string',
           enum: ['draft', 'active', 'deprecated'],
           description: 'Default "draft"',
+        },
+        approval: {
+          type: 'string',
+          enum: ['waiting', 'changes_requested', 'approved', 'none'],
+        },
+        note: {
+          type: 'string',
+          description: 'set_approval',
         },
         projectId: {
           type: 'string',
@@ -265,9 +274,10 @@ export const DESIGN_TOOLS = [
   {
     name: 'list_designs',
     description: 'List an organization\'s Designs, optionally filtered by project, kind, status, theme ' +
-      'surface, source or a search. Returns one summary row per design (id, name, kind, status, summary, ' +
-      'size, updatedAt), not its markup: fetch the ones you need with get_design designIds. Paged: the ' +
-      'answer carries total, hasMore and deprecatedCount; pass offset to read further.',
+      'surface, source, approval or a search. Returns one summary row per design (id, name, kind, status, ' +
+      'approval, openQuestionCount, summary, size, updatedAt), not its markup: fetch the ones you need ' +
+      'with get_design designIds. Paged: the answer carries total, hasMore and deprecatedCount; pass ' +
+      'offset to read further.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -304,9 +314,18 @@ export const DESIGN_TOOLS = [
           items: { type: 'string', enum: ['draft', 'active', 'deprecated'] },
           description: 'Keep designs in any of these statuses, e.g. ["active", "draft"] (instead of status)',
         },
+        approval: {
+          type: 'array',
+          items: { type: 'string', enum: ['waiting', 'changes_requested', 'approved', 'none'] },
+        },
         search: {
           type: 'string',
           description: 'Case-insensitive substring of the name, slug or description',
+        },
+        linkedTo: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Only designs linked to all of these refs (T:42, E:7, F:3, M:2, DOC:slug)',
         },
         theme: {
           type: 'string',
@@ -320,8 +339,8 @@ export const DESIGN_TOOLS = [
         },
         sortBy: {
           type: 'string',
-          enum: ['name', 'kind', 'status', 'createdAt', 'updatedAt'],
-          description: 'Sort field (default createdAt, newest first)',
+          enum: ['name', 'kind', 'status', 'createdAt', 'updatedAt', 'approvalAskedAt'],
+          description: 'Sort field (default createdAt, newest first); approvalAskedAt asc: waiting longest',
         },
         sortDir: {
           type: 'string',

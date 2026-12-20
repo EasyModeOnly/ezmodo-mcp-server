@@ -15,7 +15,7 @@
 import { LINKS_ARRAY_SCHEMA, RELATED_ITEM_SCHEMA } from './link-params.js';
 import { TASK_ITEM_PROPERTIES } from './task-item-schema.js';
 import { MOVE_OUT_DEFERRED_DESCRIPTION, MOVE_OUT_DEFERRED_PROPERTIES } from './move-out-deferred-params.js';
-import { REF_HINT } from './ref-hint.js';
+import { HOW_IT_WORKS_HINT, REF_HINT } from './ref-hint.js';
 
 // addLinks/removeLinks and the deprecated related-item params repeat shapes
 // whose prose `links` already carries. These copies keep the structure (enums
@@ -72,13 +72,11 @@ export const EPIC_TOOLS = [
             'create', 'update', 'generate_how_it_works', 'apply_how_it_works', 'how_it_works_context', 'add_editor', 'remove_editor', 'release',
             'move_out_deferred',
           ],
-          description: '"release" ships this epic alone as a milestone named after it plus a first ' +
-            'candidate at the deliverable\'s own next version; refused (existingMilestone) if it is in an ' +
-            'unshipped milestone: use manage_release. ' +
-            '"add_editor"/"remove_editor": who else may change the plan and decide its questions. ' +
-            '"how_it_works_context" then "apply_how_it_works" saves YOUR summary; prefer it to ' +
-            '"generate_how_it_works" (server AI quota). ' +
-            MOVE_OUT_DEFERRED_DESCRIPTION.replace('in scope', 'in the epic'),
+          description: '"release" ships this epic alone as a milestone named after it plus a first candidate at ' +
+            'the deliverable\'s own next version; refused (existingMilestone) if it is in an unshipped ' +
+            'milestone: use manage_release. "add_editor": who else may change the plan and decide its questions. ' +
+            HOW_IT_WORKS_HINT + ' ' +
+            MOVE_OUT_DEFERRED_DESCRIPTION,
         },
         epicId: {
           type: 'string',
@@ -119,8 +117,8 @@ export const EPIC_TOOLS = [
         },
         sources: {
           type: 'object',
-          description: 'apply_how_it_works: {claims:[{text, sources, confidence}], divergences}; sources like ' +
-            '"task:<id>", "commit:<sha>"',
+          description: 'apply_how_it_works: {claims:[{text, sources, confidence}], divergences}; ' +
+            'sources like "task:<id>"',
         },
         projectId: {
           type: 'string',
@@ -180,8 +178,8 @@ export const EPIC_TOOLS = [
         ...MOVE_OUT_DEFERRED_PROPERTIES,
         tasks: {
           type: 'array',
-          description: 'Create only, 1-40, manage_task create fields; projectId and epicId come from the ' +
-            'epic. Per-item results: if some fail, the epic exists, so retry ONLY those. Over 40: create_tasks.',
+          description: 'Create only, 1-40, manage_task create fields (projectId and epicId from the epic). If ' +
+            'some fail, the epic exists: retry ONLY those. Over 40: create_tasks.',
           items: {
             type: 'object',
             properties: TASK_ITEM_BRIEF,

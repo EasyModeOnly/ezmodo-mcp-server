@@ -390,6 +390,22 @@ describe('Design Operations', () => {
       });
     });
 
+    it('joins linkedTo refs into one parameter (T:4947)', async () => {
+      mockCallEzmodoAPI.mockResolvedValueOnce({ designs: [], total: 0, hasMore: false });
+
+      await listDesigns({ organizationId: 'org-1', projectId: 'proj-1', linkedTo: ['T:42', 'web/F:3'] });
+
+      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListDesigns', {
+        organizationId: 'org-1',
+        projectId: 'proj-1',
+        linkedTo: 'T:42,web/F:3',
+      });
+
+      mockCallEzmodoAPI.mockResolvedValueOnce({ designs: [] });
+      await listDesigns({ organizationId: 'org-1', linkedTo: [] });
+      expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpListDesigns', { organizationId: 'org-1' });
+    });
+
     it('should omit unspecified filters', async () => {
       mockCallEzmodoAPI.mockResolvedValueOnce({ designs: [] });
 
@@ -514,6 +530,38 @@ describe('Design Operations', () => {
       await expect(manageDesign({ action: 'paths', paths: ['x'] })).rejects.toThrow('designId');
       await expect(manageDesign({ action: 'paths', designId: 'd1' })).rejects.toThrow('paths');
       expect(mockCallEzmodoAPI).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('approval (T:4945)', () => {
+    it('set_approval sends the state and note', async () => {
+      mockCallEzmodoAPI.mockResolvedValueOnce({ designId: 'd1', approval: { state: 'approved', source: 'manual' } });
+
+      const result = await manageDesign({ action: 'set_approval', designId: 'd1', approval: 'approved', note: 'On the call' });
+
+      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpSetDesignApproval', { designId: 'd1', state: 'approved', note: 'On the call' });
+      expect(result.approval.state).toBe('approved');
+    });
+
+    it('set_approval clears with none and needs designId and approval', async () => {
+      mockCallEzmodoAPI.mockResolvedValueOnce({ designId: 'd1', approval: null });
+      await manageDesign({ action: 'set_approval', designId: 'd1', approval: 'none' });
+      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpSetDesignApproval', { designId: 'd1', state: 'none' });
+
+      mockCallEzmodoAPI.mockClear();
+      await expect(manageDesign({ action: 'set_approval', approval: 'approved' })).rejects.toThrow('designId');
+      await expect(manageDesign({ action: 'set_approval', designId: 'd1' })).rejects.toThrow('approval');
+      expect(mockCallEzmodoAPI).not.toHaveBeenCalled();
+    });
+
+    it('list_designs passes the approval filter comma-separated', async () => {
+      mockCallEzmodoAPI.mockResolvedValueOnce({ designs: [] });
+
+      await listDesigns({ organizationId: 'org-1', approval: ['waiting', 'none'], sortBy: 'approvalAskedAt' });
+
+      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListDesigns', expect.objectContaining({
+        organizationId: 'org-1', approval: 'waiting,none', sortBy: 'approvalAskedAt',
+      }));
     });
   });
 });

@@ -26,16 +26,14 @@ export const DECISION_TOOLS = [
     name: 'manage_decision',
     description: 'Decisions: durable ADR-style records, org-level, that LINK to work rather than contain it. ' +
       'Also link/unlink, supersede, and promote a task\'s decision knowledge.\n\nA DECISION TO MAKE ' +
-      'on an epic: create with epicId, question, choices, recommendation and requestedFrom ' +
-      '(notified), in plain words a non-developer can answer. "add_input" records a pick (choiceId + ' +
-      'one-line reason). Only the epic\'s owner or an editor may "decide"; never decide for someone ' +
-      'unless asked, add a pick instead. "hold_task" blocks a task until decided; "release_task" ' +
-      'undoes it.\n\nA DECISION ON A TASK: when a choice holds up your task, create with taskId ' +
-      'instead (blocking:true holds it). It goes to requestedFrom\'s Inbox (default the person you ' +
-      'work for); read the outcome with list_questions or get_decision. A choice the person you work ' +
-      'for cannot make goes to the team whose topics match: pass topic or requestedFromTeams ' +
-      '(from get_current_project_context routableTeams) and routeReason; every member may add a ' +
-      'pick, and on a task any member decides. An unknown topic is refused with the valid ones.',
+      'on an epic: create with epicId, question, choices, recommendation and requestedFrom, in plain ' +
+      'words a non-developer can answer. "add_input" records a pick. Only the epic\'s owner or an editor ' +
+      'may "decide"; never decide for someone unless asked, add a pick instead. "hold_task" blocks a ' +
+      'task until decided.\n\nA DECISION ON A TASK: when a choice holds up your task, create with taskId ' +
+      'instead. It goes to requestedFrom\'s Inbox (default the person you work for); read the outcome ' +
+      'with list_questions or get_decision. One the person you work for cannot make goes to the team ' +
+      'whose topics match (topic or requestedFromTeams, routeReason); every member may pick, and on a ' +
+      'task any member decides. An unknown topic is refused with the valid ones.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -44,8 +42,7 @@ export const DECISION_TOOLS = [
           enum: ['create', 'update', 'delete', 'link', 'unlink', 'supersede', 'promote_from_knowledge',
             'add_input', 'decide', 'hold_task', 'release_task'],
           description: '"supersede" (decisionId, supersededById). "promote_from_knowledge" (organizationId, taskId, ' +
-            'knowledgeId; title and linkToType/linkToId optional). add_input, decide, hold_task and ' +
-            'release_task are for decisions to make.',
+            'knowledgeId). add_input, decide, hold_task and release_task: decisions to make.',
         },
         // --- Decisions to make (E-259) ---
         epicId: {
@@ -83,7 +80,8 @@ export const DECISION_TOOLS = [
         requestedFromTeams: {
           type: 'array',
           items: { type: 'string' },
-          description: 'create: team ids to ask (E-381); their default owners are asked by name too',
+          description: 'create: team ids to ask (routableTeams from get_current_project_context); ' +
+            'their default owners too',
         },
         topic: {
           type: 'string',
@@ -144,8 +142,7 @@ export const DECISION_TOOLS = [
         status: {
           type: 'string',
           enum: ['proposed', 'accepted', 'rejected', 'superseded', 'deprecated'],
-          description: 'Default "proposed". decide: "accepted" (default) or "rejected" (none of the options). A ' +
-            'decision to make changes status only through decide.',
+          description: 'Default "proposed". decide: "accepted" (default) or "rejected" (none of the options).',
         },
         projectId: {
           type: 'string',
@@ -165,8 +162,8 @@ export const DECISION_TOOLS = [
         // --- promote_from_knowledge fields ---
         taskId: {
           type: 'string',
-          description: 'promote_from_knowledge: the task holding it; hold_task/release_task: the task; create: ' +
-            'ask on this task instead of an epic',
+          description: 'create: ask on this task, not an epic; promote_from_knowledge, hold_task, ' +
+            'release_task: the task',
         },
         blocking: {
           type: 'boolean',

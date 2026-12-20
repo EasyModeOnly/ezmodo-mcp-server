@@ -24,8 +24,14 @@ export const ATTACHMENT_TOOLS = [
       'source entity (entityTitle / entityNumber; a task\'s file also names its ' +
       'epic: epicId / epicNumber / epicTitle). The aggregate is paged, newest ' +
       'first: 50 files by default (limit, max 500); read total and hasMore, and ' +
-      'pass offset for the next page. Returns attachment metadata (id, name, ' +
-      'mimeType, size, storagePath, uploadedAt, entityType, entityId).',
+      'pass offset for the next page. Project mode also filters on the server: ' +
+      'q searches file names, the task or epic a file is on (title, or a ref ' +
+      'like T:12 / E:3; an epic includes its tasks\' files) and each row says ' +
+      'matchedVia (name|task|epic); epicId, taskId, entityKind, notOnAnyTask, ' +
+      'category, addedFrom/addedTo, unused and sort narrow or order it; total ' +
+      'and totalSize count every match. Document images are included unless ' +
+      'documentImages says exclude or only. Returns attachment metadata (id, ' +
+      'name, mimeType, size, storagePath, uploadedAt, entityType, entityId).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -51,6 +57,58 @@ export const ATTACHMENT_TOOLS = [
         offset: {
           type: 'number',
           description: 'Project mode: files to skip, for the next page (default 0).',
+        },
+        q: {
+          type: 'string',
+          description:
+            'Project mode: search file names and the title of the task or epic ' +
+            'a file is on; a ref (T:12, E:3) lists that task\'s or epic\'s files.',
+        },
+        epicId: {
+          type: 'string',
+          description: 'Project mode: the epic\'s own files and its tasks\' files.',
+        },
+        taskId: {
+          type: 'string',
+          description: 'Project mode: one task\'s files.',
+        },
+        entityKind: {
+          type: 'string',
+          enum: ['task', 'epic', 'document', 'goal', 'project'],
+          description: 'Project mode: only files on this kind of item.',
+        },
+        notOnAnyTask: {
+          type: 'boolean',
+          description: 'Project mode: only the project\'s own files (on no task, epic, document or goal).',
+        },
+        category: {
+          type: 'string',
+          enum: ['images', 'pdfs', 'documents', 'spreadsheets', 'archives', 'video', 'other', 'cloud'],
+          description: 'Project mode: one type of file; cloud = Google Drive and OneDrive links.',
+        },
+        addedFrom: {
+          type: 'string',
+          description: 'Project mode: added on or after this date (YYYY-MM-DD, UTC) or time (RFC 3339).',
+        },
+        addedTo: {
+          type: 'string',
+          description: 'Project mode: added on or before this date (YYYY-MM-DD, UTC), or before this RFC 3339 time.',
+        },
+        unused: {
+          type: 'boolean',
+          description:
+            'Project mode: true = only document images no version of their document uses; ' +
+            'false = all but those.',
+        },
+        documentImages: {
+          type: 'string',
+          enum: ['include', 'exclude', 'only'],
+          description: 'Project mode: images in the project\'s documents (default include).',
+        },
+        sort: {
+          type: 'string',
+          enum: ['newest', 'name', 'size'],
+          description: 'Project mode: order (default newest; size = largest first).',
         },
       },
       // Server requires either projectId or (entityType + entityId).

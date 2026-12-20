@@ -162,12 +162,10 @@ export const AGENT_TOOLS = [
 
   {
     name: 'resolve_link_suggestions',
-    description: 'Accept and/or reject several pending suggestions in ONE call: ids you agree with in `accept`, ' +
-      'the rest in `reject`. Rejecting with a reason is a real answer and teaches the linker; ' +
-      'leaving items pending is the only wrong outcome. Ids: `suggestionId` in a manage_task / ' +
-      'manage_epic response\'s `linkSuggestions`, or list_agent_suggestions action:"link" ' +
-      '(authoritative; prefer it when a response says its list may be partial). Failures are ' +
-      'reported per id.',
+    description: 'Accept and/or reject several pending link suggestions in ONE call. Rejecting with a reason ' +
+      'teaches the linker; leaving items pending is the only wrong outcome. Ids: `suggestionId` in a ' +
+      'response\'s `linkSuggestions`, or list_agent_suggestions action:"link" (authoritative, when a ' +
+      'response says its list may be partial). Failures are reported per id.',
     inputSchema: {
       type: 'object',
       properties: {

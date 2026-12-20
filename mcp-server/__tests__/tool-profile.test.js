@@ -38,7 +38,10 @@ const { InMemoryTransport } = await import('@modelcontextprotocol/server');
  * at 89,924 / 84,214 / 81,572 (from 118,063 / 109,494 / 106,051) and set about
  * 5% above. Before T:4208 every client got the full list: 351,992 / 343,423 /
  * 335,146; in full it was 290,001 / 284,291 / 276,976, and 280,835 / 275,125 /
- * 267,810 after T:4227 trimmed four non-core tools. tool-shapes.test.js holds
+ * 267,810 after T:4227 trimmed four non-core tools. By T:4944 local core had
+ * grown to 88,442, 58 under budget; T:4959 trimmed core prose again to
+ * 91,070 / 85,360 / 82,903 and kept the budgets, so the headroom (about 3,000)
+ * is for new parameters, not new prose. tool-shapes.test.js holds
  * every tool's parameters to a committed baseline, so a trim that is not prose
  * only fails; scripts/tool-schema-report.mjs reports the sizes.
  */

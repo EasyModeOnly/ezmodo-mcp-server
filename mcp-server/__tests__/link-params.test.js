@@ -36,6 +36,9 @@ const EXEMPT = new Map([
   // tools/attachments.js — the ATTACHABLE set. Attachments only exist on these
   // four entities.
   ['list_attachments.entityType', 'attachable set, not linkable set'],
+  // The project list's "On" filter (T:4928): the attachable set plus document,
+  // whose images the server registers.
+  ['list_attachments.entityKind', 'attachable set, not linkable set'],
 ]);
 
 /** An enum is entity-type-shaped when every member is a linkable type. */

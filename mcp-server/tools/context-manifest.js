@@ -118,7 +118,7 @@ export const CONTEXT_MANIFEST_TOOLS = [
       properties: {
         project_id: {
           type: 'string',
-          description: 'Default: this repo\'s project; required without one (remote connector)',
+          description: 'Default: this repo\'s project; required remotely',
         },
         updates: {
           type: 'array',
