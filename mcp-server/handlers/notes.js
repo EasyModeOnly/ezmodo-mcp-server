@@ -28,6 +28,7 @@ export async function manageNote(args) {
   case 'update': return updateNote(params);
   case 'delete': return deleteNote(params);
   case 'move': return moveNote(params);
+  case 'move_to_workspace': return moveNoteToWorkspace(params);
   case 'pin': return pinNote(params);
   case 'promote': return promoteNote(params);
   default: throw new Error(`Unknown action: ${action}`);
@@ -40,7 +41,7 @@ export async function manageNote(args) {
 export async function manageNoteFolder(args) {
   const { action, ...params } = args;
   switch (action) {
-  case 'list': return callEzmodoAPI('mcpListNoteFolders', {});
+  case 'list': return callEzmodoAPI('mcpListNoteFolders', pick(params, ['workspaceId']));
   case 'create': return createNoteFolder(params);
   case 'rename': return renameNoteFolder(params);
   case 'move': return moveNoteFolder(params);
@@ -73,7 +74,7 @@ function requireField(params, field, action) {
 
 async function createNote(params) {
   requireField(params, 'title', 'create');
-  const body = pick(params, ['title', 'content']);
+  const body = pick(params, ['title', 'content', 'workspaceId']);
   if (!isRoot(params.folderId)) body.folderId = params.folderId;
   return callEzmodoAPI('mcpCreateNote', body);
 }
@@ -109,6 +110,13 @@ async function moveNote(params) {
   });
 }
 
+// E:384: to the person's own desk in another workspace, outside any folder.
+async function moveNoteToWorkspace(params) {
+  requireField(params, 'noteId', 'move_to_workspace');
+  requireField(params, 'workspaceId', 'move_to_workspace');
+  return callEzmodoAPI('mcpMoveNote', { noteId: params.noteId, workspaceId: params.workspaceId });
+}
+
 async function pinNote(params) {
   requireField(params, 'noteId', 'pin');
   return callEzmodoAPI('mcpUpdateNote', {
@@ -133,7 +141,7 @@ async function promoteNote(params) {
 
 async function createNoteFolder(params) {
   requireField(params, 'name', 'create');
-  const body = { name: params.name };
+  const body = { name: params.name, ...pick(params, ['workspaceId']) };
   if (!isRoot(params.parentId)) body.parentId = params.parentId;
   return callEzmodoAPI('mcpCreateNoteFolder', body);
 }

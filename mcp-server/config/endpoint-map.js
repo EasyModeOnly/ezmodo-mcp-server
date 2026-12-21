@@ -413,6 +413,7 @@ export const ENDPOINT_MAP = {
   'mcpCreateRelease': { route: 'mcp/v1/releases/releases', method: 'POST' },
   'mcpLookupRelease': { route: 'mcp/v1/releases/releases/lookup', method: 'GET' },
   'mcpReleaseTaskShipping': { route: 'mcp/v1/releases/tasks/{taskId}/shipping', method: 'GET' },
+  'mcpReleaseTaskDeployments': { route: 'mcp/v1/releases/tasks/{taskId}/deployments', method: 'GET' }, // T:5009
   'mcpGetRelease': { route: 'mcp/v1/deliverable-releases/{id}', method: 'GET' },
   'mcpUpdateRelease': { route: 'mcp/v1/deliverable-releases/{id}', method: 'PATCH' },
   'mcpCreateReleaseCandidateForRelease': { route: 'mcp/v1/deliverable-releases/{id}/candidates', method: 'POST' },
@@ -569,6 +570,9 @@ export const ENDPOINT_MAP = {
   'mcpUpdateManifestEntries': { route: 'mcp/v1/manifest/update-entries', method: 'POST' },
   'mcpApplyManifestChanges': { route: 'mcp/v1/manifest/apply-changes', method: 'POST' },
   'mcpRebuildManifest': { route: 'mcp/v1/manifest/rebuild', method: 'POST' },
+  // Start (editors) or replace (admins) a manifest from a checkout scan (T:5012).
+  'mcpGetManifestStatus': { route: 'mcp/v1/manifest/status', method: 'GET' },
+  'mcpUploadManifest': { route: 'mcp/v1/manifest/upload', method: 'POST' },
 
   // Knowledge Graph (graph query tools)
   'mcpQueryProjectGraph': { route: 'mcp/v1/graph/query', method: 'POST' },
@@ -608,6 +612,8 @@ export const ENDPOINT_MAP = {
   'mcpUpdateNote': { route: 'mcp/v1/notes/{noteId}', method: 'PUT' },
   'mcpDeleteNote': { route: 'mcp/v1/notes/{noteId}', method: 'DELETE' },
   'mcpPromoteNote': { route: 'mcp/v1/notes/{noteId}/promote', method: 'POST' },
+  // E:384: move a note to the caller's desk in another workspace.
+  'mcpMoveNote': { route: 'mcp/v1/notes/{noteId}/move', method: 'POST' },
   'mcpListNoteFolders': { route: 'mcp/v1/notes/folders', method: 'GET' },
   'mcpCreateNoteFolder': { route: 'mcp/v1/notes/folders', method: 'POST' },
   'mcpUpdateNoteFolder': { route: 'mcp/v1/notes/folders/{folderId}', method: 'PATCH' },

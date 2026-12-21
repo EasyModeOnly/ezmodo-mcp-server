@@ -10,6 +10,8 @@ import {
   isLikelySourcePath,
   loadManifestScope,
   summarizeManifestResult,
+  MANIFEST_MISSING_MESSAGE,
+  MANIFEST_MISSING_REMOTE_MESSAGE,
   REVIEW_SUMMARY_CAP,
 } from '../lib/manifest-delta.js';
 
@@ -185,11 +187,18 @@ describe('summarizeManifestResult', () => {
     });
   });
 
-  // T:5000: rebuild_manifest cannot create a first manifest, so naming it
-  // sent agents in a circle. Only the desktop app generates one.
-  it('points a missing manifest at the desktop app, not rebuild_manifest', () => {
+  // T:5000 took rebuild_manifest out of this text because it could not start
+  // a manifest. Since T:5012 mode "start" does, so the text names it again,
+  // in D:239 frame A's words, and still asks the agent to check first.
+  it('tells the agent to start one with rebuild_manifest mode "start", after asking', () => {
     const { skipped } = summarizeManifestResult({ manifestMissing: true });
-    expect(skipped).not.toMatch(/rebuild_manifest/);
-    expect(skipped).toMatch(/desktop app/);
+    expect(skipped).toBe(MANIFEST_MISSING_MESSAGE);
+    expect(skipped).toMatch(/rebuild_manifest with mode:"start" in this checkout/);
+    expect(skipped).toMatch(/Ask your person first/);
+  });
+
+  it('has a remote-connector variant that needs a checkout', () => {
+    expect(MANIFEST_MISSING_REMOTE_MESSAGE).toMatch(/started from a checkout/);
+    expect(MANIFEST_MISSING_REMOTE_MESSAGE).toMatch(/desktop app/);
   });
 });

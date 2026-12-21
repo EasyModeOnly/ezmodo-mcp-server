@@ -24,13 +24,19 @@ export const MANIFEST_FOLLOW_UP_INSTRUCTION =
   'integrations, gotchas) for every path in needsSummary, and for a path in reviewSummary only ' +
   'if this commit changed what that file does.';
 
-// rebuild_manifest used to be named here, but it only refreshes a manifest a
-// checkout already has, and the API will not start one from a commit's worth
-// of entries, so the hint sent agents in a circle (T:5000). The desktop app is
-// the only thing that generates and uploads a first manifest.
+// T:5000 took rebuild_manifest out of this text because it could not start a
+// manifest then. Since T:5012 it can (mode "start" scans the checkout and
+// uploads a first one), so the text names it again, as drawn in D:239 frame A.
 export const MANIFEST_MISSING_MESSAGE =
-  'project has no manifest yet, so none was updated. Only the ezmodo desktop app generates a first ' +
-  'manifest; the commit, its files and feature links were recorded without one. Nothing to do here.';
+  'project has no manifest yet, so none was updated. The commit, its files and feature links were recorded. ' +
+  'To start one, call rebuild_manifest with mode:"start" in this checkout: it scans the files git tracks and ' +
+  'uploads a first manifest. Ask your person first if they have not asked for it.';
+
+// The same over the remote connector, where there is no checkout to scan
+// (D:239 frame A, remote variant).
+export const MANIFEST_MISSING_REMOTE_MESSAGE =
+  'project has no manifest yet, so none was updated. A manifest is started from a checkout: run ' +
+  'rebuild_manifest mode:"start" with the ezmodo plugin in Claude Code, or open the project in the desktop app.';
 
 // ============================================================================
 // Scope: which paths belong in the manifest

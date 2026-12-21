@@ -86,25 +86,26 @@ export const CONTEXT_MANIFEST_TOOLS = [
   {
     name: 'rebuild_manifest',
     description:
-      'Trigger regeneration of the project context manifest. ' +
-      '"incremental" re-analyzes only files changed since last generation (fast). ' +
-      '"full" regenerates everything with static analysis. Needs a local manifest; the result ' +
-      'is local only. The API copy is kept current by link_commit and update_manifest_entries.',
+      'Generate the context manifest from this checkout. "start" creates a project\'s first manifest: it scans ' +
+      'the files git tracks, reads a first-pass summary from each file\'s own comments and uploads it (anyone ' +
+      'who can edit the project; refused if one exists; ask your person first). "full" replaces it with a fresh ' +
+      'scan, keeping summaries agents wrote (workspace admins). "incremental" refreshes a local ' +
+      '.ezmodo/manifest/manifest.json only. link_commit and update_manifest_entries keep the API copy current.',
     inputSchema: {
       type: 'object',
       properties: {
         mode: {
           type: 'string',
-          enum: ['incremental', 'full'],
+          enum: ['start', 'incremental', 'full'],
           description:
-            'Regeneration mode. "incremental" = git diff-based (fast). ' +
-            '"full" = re-analyze all files (slower). Default: "incremental"',
+            '"start" = first manifest, uploaded. "full" = replace it, uploaded (admin). ' +
+            '"incremental" = local file, git diff-based. Default: "incremental"',
           default: 'incremental',
         },
         target_paths: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Limit regeneration to specific paths or directories (optional)',
+          description: 'incremental only: re-analyze just these repo-relative files or folders',
         },
       },
     },

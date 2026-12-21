@@ -282,3 +282,42 @@ describe('link_commit over the hosted connector', () => {
     expect(result.manifest.skipped).toMatch(/remote/);
   });
 });
+
+// T:5012 (D:239 frame A): over the connector a project with no manifest is
+// told how to start one; one with a manifest keeps the plain remote note.
+describe('link_commit over the hosted connector, manifest status', () => {
+  async function remoteLink(status) {
+    const { withRequestContext } = await import('../lib/request-context.js');
+    mockCallEzmodoAPI.mockImplementation(async (name) => {
+      if (name === 'mcpGetTask') return { task: { id: 't1', projectId: 'proj-1' } };
+      if (name === 'mcpGetManifestStatus') return status;
+      return { commit: { sha: SHA } };
+    });
+    return withRequestContext({ apiKey: 'k', surface: 'remote' }, () =>
+      manageTask({ action: 'link_commit', taskId: 't1', sha: SHA }));
+  }
+
+  it('names rebuild_manifest start and the desktop app when the project has none', async () => {
+    const { MANIFEST_MISSING_REMOTE_MESSAGE } = await import('../lib/manifest-delta.js');
+    const result = await remoteLink({ exists: false });
+    expect(result.manifest.skipped).toBe(MANIFEST_MISSING_REMOTE_MESSAGE);
+    const [, asked] = mockCallEzmodoAPI.mock.calls.find(([endpoint]) => endpoint === 'mcpGetManifestStatus');
+    expect(asked).toEqual({ projectId: 'proj-1' });
+  });
+
+  it('keeps the remote note when the project has a manifest', async () => {
+    const result = await remoteLink({ exists: true, entryCount: 10 });
+    expect(result.manifest.skipped).toMatch(/^remote connection/);
+  });
+
+  it('keeps the remote note when the status cannot be read', async () => {
+    const { withRequestContext } = await import('../lib/request-context.js');
+    mockCallEzmodoAPI.mockImplementation(async (name) => {
+      if (name === 'mcpLinkCommitToTask') return { commit: { sha: SHA } };
+      throw new Error('boom');
+    });
+    const result = await withRequestContext({ apiKey: 'k', surface: 'remote' }, () =>
+      manageTask({ action: 'link_commit', taskId: 't1', projectId: 'proj-1', sha: SHA }));
+    expect(result.manifest.skipped).toMatch(/^remote connection/);
+  });
+});

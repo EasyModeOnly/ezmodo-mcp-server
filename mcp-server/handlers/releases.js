@@ -457,6 +457,12 @@ export async function manageRelease(args = {}) {
     return callEzmodoAPI('mcpReleaseTaskShipping', {
       taskId: args.taskId, projectId: await projectIdFor(args, action),
     });
+  case 'task_deployments':
+    // T:5009: the task's release deployments (latest per build and environment).
+    need(args, ['taskId'], action);
+    return callEzmodoAPI('mcpReleaseTaskDeployments', {
+      taskId: args.taskId, projectId: await projectIdFor(args, action),
+    });
   default:
     throw new Error(`Unknown action: ${action}`);
   }

@@ -5,8 +5,10 @@
  * Todos are lightweight personal tasks for quick capture.
  * They can later be promoted to full project tasks via move_to_project.
  *
- * Consolidated: manage_todo (create/update/complete/move_to_project) + list_todos
+ * Consolidated: manage_todo (create/update/complete/move_to_project/move_to_workspace) + list_todos
  * E-265: due dates and reminders (dueDate, remindAt, remindBeforeDue).
+ * E:384: todos per workspace. Each person has a private desk in each workspace
+ * they use (workspaceId); without one, the personal workspace as before.
  */
 
 export const TODO_TOOLS = [
@@ -18,19 +20,28 @@ export const TODO_TOOLS = [
       'remindBeforeDue fires that long before the due date and follows it if it moves. ' +
       'Times without an offset ("2026-10-02T09:00") are read in the person\'s own timezone; the ' +
       'response says which zone was used and warns when none is set and UTC was assumed — tell ' +
-      'your person rather than guessing. For something that repeats, use manage_recurring_task.',
+      'your person rather than guessing. For something that repeats, use manage_recurring_task. ' +
+      'Todos live on the person\'s private desk in a workspace: pass workspaceId to keep one in a ' +
+      'team workspace (default: their personal workspace), and move_to_workspace to move it to ' +
+      'their desk in another.',
     inputSchema: {
       type: 'object',
       properties: {
         action: {
           type: 'string',
-          enum: ['create', 'update', 'complete', 'move_to_project'],
+          enum: ['create', 'update', 'complete', 'move_to_project', 'move_to_workspace'],
           description: 'Action to perform',
         },
         // --- Identifiers ---
         todoId: {
           type: 'string',
-          description: 'Todo ID (required for update, complete, move_to_project)',
+          description: 'Todo ID (required for update, complete, move_to_project, move_to_workspace)',
+        },
+        workspaceId: {
+          type: 'string',
+          description: 'Workspace whose desk holds the todo (create). Each person has a private desk in each ' +
+            'workspace they use; omit for their personal workspace, the default. A team-scoped key ' +
+            'works only in its own workspace. For move_to_workspace: the workspace to move it to.',
         },
         // --- Create fields ---
         title: {
@@ -83,7 +94,10 @@ export const TODO_TOOLS = [
   },
   {
     name: 'list_todos',
-    description: 'List personal todos from your todo list. Returns active todos by default.',
+    description: 'List personal todos from your todo list. Returns active todos by default. ' +
+      'Without workspaceId: the personal workspace\'s todos. With a workspace id: your desk there. ' +
+      'With "all": every workspace you (or this key) can reach, newest first, one page at a time, ' +
+      'each todo naming its workspaceId and workspaceName.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -91,6 +105,18 @@ export const TODO_TOOLS = [
           type: 'string',
           enum: ['active', 'completed', 'all'],
           description: 'Filter by status (default: active)',
+        },
+        workspaceId: {
+          type: 'string',
+          description: 'A workspace id, or "all" for the combined list across workspaces',
+        },
+        limit: {
+          type: 'number',
+          description: 'Page size for workspaceId "all" (default 50, max 200)',
+        },
+        offset: {
+          type: 'number',
+          description: 'Rows to skip for workspaceId "all"; the answer says hasMore and total',
         },
       },
     },

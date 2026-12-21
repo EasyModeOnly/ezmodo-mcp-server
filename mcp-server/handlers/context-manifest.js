@@ -9,9 +9,8 @@
  * queryProjectGraph, analyzeImpact, getGraphStats, and analyzeProjectOrganization.
  */
 
-import { execFile } from 'child_process';
+import fsPromises from 'fs/promises';
 import path from 'path';
-import { promisify } from 'util';
 import {
   loadManifest,
   reloadManifest,
@@ -20,6 +19,14 @@ import {
   resolveManifestProjectId,
 } from '../lib/manifest-loader.js';
 import { callEzmodoAPI } from '../lib/http-client.js';
+import { getCurrentBranch, getRepositoryRoot } from '../lib/git-helpers.js';
+import { findConfigPath, readConfig } from '../lib/local-cache.js';
+import {
+  generatorCommand,
+  runGenerator,
+  scanAndUpload,
+  validateTargetPaths,
+} from '../lib/manifest-rebuild.js';
 import {
   getContextForTags,
   getContextForTask,
@@ -32,36 +39,6 @@ import {
   removeManifestEntries,
   createMeta,
 } from '../lib/manifest-query.js';
-
-const execFileAsync = promisify(execFile);
-
-/**
- * The command rebuild_manifest runs, as a file and an argv array: never a shell
- * string (E-297). target_paths comes from the tool call, so a prompt-injected
- * agent chooses it, and `["x; touch /tmp/marker; #"]` once ran under the
- * user's shell. Each path must also be a plain repo-relative path, so it can't
- * act as a flag to the script either.
- */
-export function rebuildCommand(mode, targetPaths) {
-  const script = mode === 'incremental'
-    ? 'scripts/context-manifest/update.ts'
-    : 'scripts/context-manifest/generate.ts';
-  const args = ['tsx', script];
-  if (targetPaths && targetPaths.length > 0) {
-    if (!Array.isArray(targetPaths)) throw new Error('target_paths must be an array of paths');
-    for (const p of targetPaths) {
-      if (typeof p !== 'string' || p === '' || p.includes('\0') || p.includes(',') ||
-          p.startsWith('-') || path.isAbsolute(p) || p.split(/[\\/]/).includes('..')) {
-        throw new Error(
-          `target_paths entry ${JSON.stringify(p)} is not a repo-relative path ` +
-            '(no leading "-", "..", absolute paths or commas)'
-        );
-      }
-    }
-    args.push('--', '--paths', targetPaths.join(','));
-  }
-  return { file: 'npx', args };
-}
 
 // Max facts to include in context responses (pinned first, then newest)
 const MAX_CONTEXT_FACTS = 50;
@@ -612,80 +589,127 @@ function getDefaultIncludes(entityType) {
 }
 
 // ============================================================================
-// rebuild_manifest (unchanged)
+// rebuild_manifest
 // ============================================================================
 
-export async function rebuildManifest(args, run = execFileAsync) {
+/**
+ * start / full scan the checkout with the bundled generator and upload the
+ * result (T:5012); incremental refreshes a local manifest file. The work is in
+ * lib/manifest-rebuild.js; this resolves where the checkout is.
+ *
+ * @param {object} args - mode, target_paths
+ * @param {Function} [run] - execFile-like, for tests
+ */
+export async function rebuildManifest(args, run) {
   const startTime = process.hrtime.bigint();
+  const { mode = 'incremental', target_paths: targetPaths } = args;
 
-  const { mode: rawMode = 'incremental', target_paths: targetPaths } = args;
-
-  // Check if local filesystem is available
-  const localManifest = await loadManifest();
-  if (!localManifest) {
-    // No local filesystem — cannot rebuild remotely
-    return {
-      success: false,
-      error: 'Manifest rebuild requires a local manifest file, and there is none here. ' +
-        'The manifest lives in the API: the desktop app generates and uploads full manifests, ' +
-        'and manage_task action:"link_commit" plus update_manifest_entries keep it current ' +
-        'one commit at a time.',
-      _source: 'local-only',
-    };
+  if (!['start', 'full', 'incremental'].includes(mode)) {
+    // "enriched" lands here too: LLM enrichment is the agent's job now
+    // (update_manifest_entries), and "full" uploads rather than writing a file.
+    return { success: false, mode, error: 'mode must be "start", "full" or "incremental"', _source: 'local' };
   }
 
-  // Reject "enriched" mode — LLM enrichment is only available via web UI.
-  // Fall back to "full" for backwards compatibility.
-  const mode = rawMode === 'enriched' ? 'full' : rawMode;
-
-  // Get pre-rebuild stats
-  const priorCount = localManifest?.metadata?.entryCount || 0;
-
-  let command;
+  let paths;
   try {
-    command = rebuildCommand(mode, targetPaths);
+    paths = validateTargetPaths(targetPaths);
   } catch (err) {
     return { success: false, mode, error: err.message, _source: 'local' };
   }
 
-  try {
-    const { stdout, stderr } = await run(command.file, command.args, {
-      cwd: process.cwd(),
-      timeout: 300000, // 5 minutes
-    });
+  const checkout = await resolveCheckout();
 
-    // Reload the manifest after rebuild
-    const newManifest = await reloadManifest();
-    const newCount = newManifest?.metadata?.entryCount || 0;
-
-    return {
-      success: true,
+  if (mode === 'start' || mode === 'full') {
+    if (paths.length > 0) {
+      return {
+        success: false,
+        mode,
+        error: 'target_paths applies to mode "incremental" only: start and full scan the whole checkout.',
+        _source: 'local',
+      };
+    }
+    const result = await scanAndUpload({
       mode,
-      ...(rawMode === 'enriched' && {
-        warning: 'LLM enrichment is no longer available via MCP. Fell back to "full" mode. '
-          + 'Use get_critical_files + update_manifest_entries for local AI enrichment instead.',
-      }),
-      previousEntryCount: priorCount,
-      newEntryCount: newCount,
-      entriesAdded: Math.max(0, newCount - priorCount),
-      entriesRemoved: Math.max(0, priorCount - newCount),
-      generatedAt: newManifest?.metadata?.generatedAt,
-      note: 'The regenerated manifest is local only — it is not uploaded. The API copy is ' +
-        'kept current by link_commit and update_manifest_entries; the desktop app uploads full manifests.',
-      output: stdout.trim(),
-      ...(stderr.trim() && { warnings: stderr.trim() }),
-      _source: 'local',
-      _meta: createMeta(newManifest, newCount, startTime),
-    };
-  } catch (err) {
+      root: checkout.root,
+      config: checkout.config,
+      isGitRoot: checkout.isGitRoot,
+      branch: checkout.root ? getCurrentBranch(checkout.root) : null,
+      localManifestPath: mode === 'full' ? await localManifestPath() : null,
+    }, { callApi: callEzmodoAPI, run });
+    if (result.success && mode === 'full') await reloadManifest();
+    return result;
+  }
+
+  // incremental: the local file, as before.
+  const localManifest = await loadManifest();
+  const manifestFile = await localManifestPath();
+  if (!localManifest || !manifestFile) {
     return {
       success: false,
       mode,
-      error: err.message,
-      ...(err.stderr && { stderr: err.stderr.trim() }),
+      error: 'mode "incremental" refreshes a local manifest file (.ezmodo/manifest/manifest.json), and there ' +
+        'is none here. The manifest lives in the API: link_commit and update_manifest_entries keep it current. ' +
+        'A project with no manifest yet starts one with mode:"start".',
+      _source: 'local-only',
+    };
+  }
+
+  const priorCount = localManifest?.metadata?.entryCount || 0;
+  const updated = await runGenerator(
+    generatorCommand('update', { root: checkout.root || process.cwd(), manifest: manifestFile, paths }),
+    run,
+  );
+  if (!updated.ok) {
+    return {
+      success: false,
+      mode,
+      error: `The manifest generator failed: ${updated.error}`,
       _source: 'local',
       _meta: createMeta(localManifest, 0, startTime),
     };
+  }
+
+  const newManifest = await reloadManifest();
+  const newCount = newManifest?.metadata?.entryCount || 0;
+  return {
+    success: true,
+    mode,
+    previousEntryCount: priorCount,
+    newEntryCount: newCount,
+    reanalyzed: updated.counts?.updated ?? 0,
+    removed: updated.counts?.removed ?? 0,
+    renamed: updated.counts?.renamed ?? 0,
+    generatedAt: newManifest?.metadata?.generatedAt,
+    note: 'The refreshed manifest is local only: it is not uploaded. The API copy is kept current by ' +
+      'link_commit and update_manifest_entries.',
+    _source: 'local',
+    _meta: createMeta(newManifest, newCount, startTime),
+  };
+}
+
+/** Where the checkout is, its ezmodo config, and whether it is a git root. */
+async function resolveCheckout() {
+  const configPath = await findConfigPath();
+  const config = configPath ? await readConfig() : null;
+  const root = configPath ? path.dirname(path.dirname(configPath)) : null;
+  let isGitRoot = false;
+  if (root) {
+    const top = getRepositoryRoot(root);
+    isGitRoot = Boolean(top) && path.resolve(top) === path.resolve(root);
+  }
+  return { root, config, isGitRoot };
+}
+
+/** The local manifest file's path, when this checkout has one. */
+async function localManifestPath() {
+  const configPath = await findConfigPath();
+  if (!configPath) return null;
+  const file = path.join(path.dirname(configPath), 'manifest', 'manifest.json');
+  try {
+    await fsPromises.access(file);
+    return file;
+  } catch {
+    return null;
   }
 }
 
@@ -735,7 +759,8 @@ export async function updateManifestEntriesHandler(args) {
       updatedCount: created.length + updated.length,
       notFoundCount: notFound.length,
       ...(result?.manifestMissing && {
-        warning: 'This project has no manifest yet, so nothing was written. Generate one with the desktop app.',
+        warning: 'This project has no manifest yet, so nothing was written. Start one from a checkout with ' +
+          'rebuild_manifest mode:"start", or with the desktop app.',
       }),
       ...(localMirror && { localMirror }),
       _source: 'remote',

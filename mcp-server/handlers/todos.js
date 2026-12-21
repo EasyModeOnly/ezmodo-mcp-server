@@ -21,6 +21,7 @@ export async function manageTodo(args) {
   case 'update': return updateTodo(params);
   case 'complete': return completeTodo(params);
   case 'move_to_project': return moveTodoToProject(params);
+  case 'move_to_workspace': return moveTodoToWorkspace(params);
   default: throw new Error(`Unknown action: ${action}`);
   }
 }
@@ -45,5 +46,13 @@ async function completeTodo(args) {
 }
 
 async function moveTodoToProject(args) {
-  return callEzmodoAPI('mcpMoveTodo', args);
+  const { workspaceId: _ignored, ...rest } = args;
+  return callEzmodoAPI('mcpMoveTodo', rest);
+}
+
+// E:384: to the person's own desk in another workspace; it stays a todo.
+async function moveTodoToWorkspace(args) {
+  if (!args.todoId) throw new Error('todoId is required for move_to_workspace');
+  if (!args.workspaceId) throw new Error('workspaceId is required for move_to_workspace');
+  return callEzmodoAPI('mcpMoveTodo', { todoId: args.todoId, workspaceId: args.workspaceId });
 }

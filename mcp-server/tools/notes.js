@@ -2,9 +2,10 @@
  * Note Tools (E-204)
  * MCP tools for the calling user's personal notes.
  *
- * Notes are PRIVATE to the user: they live in the user's own personal
- * workspace, are never visible to teammates, and are reachable from any
- * organization. Content goes in and comes out as markdown. A note can be
+ * Notes are PRIVATE to the user: they live on the user's own desk in a
+ * workspace (their personal workspace unless workspaceId names another, E:384),
+ * are never visible to teammates, and are reachable from any organization.
+ * Content goes in and comes out as markdown. A note can be
  * promoted into a task, bug or epic in a real project, which links the new
  * item back to the note.
  *
@@ -13,8 +14,9 @@
  */
 
 const PRIVACY =
-  'Notes are the user\'s PRIVATE scratch notes: personal (never shared with ' +
-  'teammates) and cross-org (the same notes whichever organization is active).';
+  'Notes are the user\'s PRIVATE scratch notes, never shown to teammates. Each person ' +
+  'has a desk in each workspace they use; without workspaceId notes live in their ' +
+  'personal workspace, the same whichever organization is active.';
 
 const MARKDOWN_FORMAT =
   'Checklists are GFM task items (`- [ ] todo`, `- [x] done`). References to ' +
@@ -51,6 +53,16 @@ export const NOTE_TOOLS = [
           type: 'number',
           description: 'Maximum notes to return',
         },
+        workspaceId: {
+          type: 'string',
+          description: 'A workspace id: your notes on your desk there. "all": every workspace you ' +
+            '(or this key) can reach, pinned first, each note naming its workspaceId and ' +
+            'workspaceName. Omit for your personal workspace.',
+        },
+        offset: {
+          type: 'number',
+          description: 'Rows to skip for workspaceId "all"; the answer says hasMore and total',
+        },
       },
     },
   },
@@ -80,7 +92,7 @@ export const NOTE_TOOLS = [
       properties: {
         action: {
           type: 'string',
-          enum: ['create', 'update', 'delete', 'move', 'pin', 'promote'],
+          enum: ['create', 'update', 'delete', 'move', 'move_to_workspace', 'pin', 'promote'],
           description: 'Action to perform',
         },
         noteId: {
@@ -108,6 +120,12 @@ export const NOTE_TOOLS = [
           type: 'string',
           description: 'Note folder (create, move). For move, "root" or "" moves the note ' +
             'out of any folder.',
+        },
+        workspaceId: {
+          type: 'string',
+          description: 'Workspace whose desk holds the note (create; omit for the personal ' +
+            'workspace). For move_to_workspace: the workspace to move it to (it lands outside ' +
+            'any folder).',
         },
         isPinned: {
           type: 'boolean',
@@ -174,6 +192,11 @@ export const NOTE_TOOLS = [
         parentId: {
           type: 'string',
           description: 'Parent folder (create, move). For move, "root" or "" moves it to the top level.',
+        },
+        workspaceId: {
+          type: 'string',
+          description: 'Workspace whose desk the folders are on (list, create; omit for the ' +
+            'personal workspace). Rename, move and delete find the folder by id.',
         },
       },
       required: ['action'],

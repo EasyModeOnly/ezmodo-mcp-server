@@ -25,6 +25,7 @@ import { getCommitFiles, getRepositoryRoot } from '../lib/git-helpers.js';
 import { isRemoteRequest } from '../lib/request-context.js';
 import { normalizeChangedFiles } from '../lib/changed-files.js';
 import { applyCommitToManifest } from '../lib/commit-manifest.js';
+import { MANIFEST_MISSING_REMOTE_MESSAGE } from '../lib/manifest-delta.js';
 import { latestReviewFeedback } from '../lib/review-feedback.js';
 import { getAgentSessionId } from '../lib/agent-session.js';
 import { withRefResolved } from '../lib/ref-lookup.js';
@@ -605,7 +606,7 @@ async function linkCommitToTask(args) {
     // workingDirectory (E-297 #3354). The API derives what it needs itself.
     delete linkArgs.workingDirectory;
     const result = await callEzmodoAPI('mcpLinkCommitToTask', linkArgs);
-    const manifest = { skipped: 'remote connection: the manifest is updated from a local checkout' };
+    const manifest = { skipped: await remoteManifestSkip(linkArgs.projectId, linkArgs.taskId) };
     return result && typeof result === 'object' ? { ...result, manifest } : result;
   }
   const result = await callEzmodoAPI('mcpLinkCommitToTask', await withCommitFiles(linkArgs));
@@ -618,6 +619,22 @@ async function linkCommitToTask(args) {
     workingDirectory: linkArgs.workingDirectory,
   });
   return result && typeof result === 'object' ? { ...result, manifest } : result;
+}
+
+// Why a remote link_commit leaves the manifest alone. A project with no
+// manifest at all is told how one is started (D:239 frame A, T:5012); asking
+// is best-effort and never fails the link.
+async function remoteManifestSkip(projectIdArg, taskId) {
+  const fallback = 'remote connection: the manifest is updated from a local checkout';
+  try {
+    const projectId = projectIdArg ||
+      (taskId ? (await callEzmodoAPI('mcpGetTask', { taskId }))?.task?.projectId : null);
+    if (!projectId) return fallback;
+    const status = await callEzmodoAPI('mcpGetManifestStatus', { projectId });
+    return status && status.exists === false ? MANIFEST_MISSING_REMOTE_MESSAGE : fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 // The link args with `files` derived from git when the caller supplied none.

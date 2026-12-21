@@ -209,7 +209,7 @@ describe('manage_release with deliverables (E-280)', () => {
       'create_candidate', 'promote', 'report_check', 'report_deployment', 'list_gates',
       'list_releases', 'live_now', 'create_release', 'get_release', 'update_release', 'get_contents',
       'derive_contents',
-      'add_content', 'remove_content', 'release_changelog', 'task_shipping',
+      'add_content', 'remove_content', 'release_changelog', 'task_shipping', 'task_deployments',
     ]) expect(actions).toContain(a);
   });
 
@@ -310,6 +310,15 @@ describe('manage_release with deliverables (E-280)', () => {
     const r = await manageRelease({ action: 'task_shipping', taskId: 't1' });
     expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpReleaseTaskShipping', { taskId: 't1', projectId: 'cfg-p' });
     expect(r.summary).toBe('API shipped, Web pending');
+  });
+
+  it('task_deployments reads the task\'s release deployments, projectId from the config (T:5009)', async () => {
+    mockReadConfig.mockResolvedValue({ projectId: 'cfg-p' });
+    mockCallEzmodoAPI.mockResolvedValueOnce({ taskId: 't1', multi: false, deployments: [] });
+    const r = await manageRelease({ action: 'task_deployments', taskId: 't1' });
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpReleaseTaskDeployments', { taskId: 't1', projectId: 'cfg-p' });
+    expect(r.deployments).toEqual([]);
+    await expect(manageRelease({ action: 'task_deployments' })).rejects.toThrow(/taskId/);
   });
 
   it('reports name the build by deliverable + version', async () => {

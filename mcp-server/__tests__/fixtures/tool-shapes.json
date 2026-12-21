@@ -1931,7 +1931,8 @@
        "add_content",
        "remove_content",
        "release_changelog",
-       "task_shipping"
+       "task_shipping",
+       "task_deployments"
       ]
      },
      "projectId": {
@@ -8831,10 +8832,14 @@
        "create",
        "update",
        "complete",
-       "move_to_project"
+       "move_to_project",
+       "move_to_workspace"
       ]
      },
      "todoId": {
+      "type": "string"
+     },
+     "workspaceId": {
       "type": "string"
      },
      "title": {
@@ -8888,6 +8893,15 @@
        "completed",
        "all"
       ]
+     },
+     "workspaceId": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "number"
+     },
+     "offset": {
+      "type": "number"
      }
     }
    },
@@ -8907,6 +8921,12 @@
       "type": "string"
      },
      "limit": {
+      "type": "number"
+     },
+     "workspaceId": {
+      "type": "string"
+     },
+     "offset": {
       "type": "number"
      }
     }
@@ -8944,6 +8964,7 @@
        "update",
        "delete",
        "move",
+       "move_to_workspace",
        "pin",
        "promote"
       ]
@@ -8961,6 +8982,9 @@
       "type": "string"
      },
      "folderId": {
+      "type": "string"
+     },
+     "workspaceId": {
       "type": "string"
      },
      "isPinned": {
@@ -9026,6 +9050,9 @@
       "type": "string"
      },
      "parentId": {
+      "type": "string"
+     },
+     "workspaceId": {
       "type": "string"
      }
     },
@@ -9950,6 +9977,7 @@
      "mode": {
       "type": "string",
       "enum": [
+       "start",
        "incremental",
        "full"
       ],

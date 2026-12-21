@@ -155,7 +155,9 @@ export const RELEASE_TOOLS = [
       'keeps manual edits. Paged: each section returns 50 with totals and page.hasMore; get_contents takes ' +
       'section?, limit?, offset?); ' +
       'add_content / remove_content (entityType, entityId; removed stays out on re-derive); ' +
-      'release_changelog; task_shipping (taskId, projectId?: which deliverables shipped a task). ' +
+      'release_changelog; task_shipping (taskId, projectId?: which deliverables shipped a task); ' +
+      'task_deployments (taskId, projectId?: deployments CI reported for builds containing the task, ' +
+      'latest per build and environment, newest first, max 200). ' +
       'apply_checklist, add_checklist_item and assign_steps take releaseId instead of milestoneId; add_gate, ' +
       'list_gates, get_settings, save_settings and save_template take deliverable for its own (save_settings: ' +
       'completeTasksOn "" or inherit*: true reverts to the project\'s).',
@@ -179,7 +181,7 @@ export const RELEASE_TOOLS = [
             'create_release', 'get_release', 'update_release',
             'get_contents',
             'derive_contents',
-            'add_content', 'remove_content', 'release_changelog', 'task_shipping',
+            'add_content', 'remove_content', 'release_changelog', 'task_shipping', 'task_deployments',
           ],
           description: 'Action to perform',
         },
