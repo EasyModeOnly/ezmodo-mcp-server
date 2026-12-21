@@ -191,6 +191,11 @@ export const ENTITY_TOOLS = [
           type: 'boolean',
           description: 'set_routing: false keeps agents from routing questions to the team (people still can)',
         },
+        moveTopics: {
+          type: 'boolean',
+          description: 'set_routing: take a topic another team answers from that team in the same save ' +
+            '(a topic belongs to one team); without it such a topic is refused',
+        },
         organizationId: {
           type: 'string',
           description: 'Organization ID. Optional when your API key is for a single workspace.',

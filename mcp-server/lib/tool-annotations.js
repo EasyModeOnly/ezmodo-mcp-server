@@ -41,6 +41,7 @@ export const READ_ONLY_TOOLS = new Set([
   'get_access',
   'get_ai_insights',
   'get_attachment_url',
+  'get_audit_log',
   'get_catalog',
   'get_catalog_diff',
   'get_changelog_entry',

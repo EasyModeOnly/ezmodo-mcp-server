@@ -235,6 +235,11 @@ export const DESIGN_TOOLS = [
           type: 'string',
           description: 'Return one past version inline (designId): a history entry id from includeHistory',
         },
+        includeApprovalHistory: {
+          type: 'boolean',
+          description: 'Also list the design\'s approval changes, newest first (designId): from, to, ' +
+            'source, note, actor, at. At most 10.',
+        },
         diffFrom: {
           type: 'string',
           description: 'Diff from this history entry id (designId). Returns changed fields and html, css ' +
@@ -327,6 +332,11 @@ export const DESIGN_TOOLS = [
           type: 'array',
           items: { type: 'string' },
           description: 'Only designs linked to all of these refs (T:42, E:7, F:3, M:2, DOC:slug)',
+        },
+        notLinkedTo: {
+          type: 'array',
+          items: { type: 'string', enum: ['feature', 'epic'] },
+          description: 'Only designs linked to no feature / no epic you can see',
         },
         theme: {
           type: 'string',

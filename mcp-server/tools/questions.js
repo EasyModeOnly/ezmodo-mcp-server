@@ -160,7 +160,9 @@ export const QUESTION_TOOLS = [
     description: 'Questions and decisions to make on a task (taskId), an epic and its tasks (epicId), or asked ' +
       'with your key (organizationId), with status, blocking and the answer once there is one (an ' +
       'approval\'s has answer.verdict, picks and note). Check answeredSince on resume. ' +
-      'reopened:true: the answer was taken back. Paged (total, hasMore).',
+      'reopened:true: the answer was taken back. Paged (total, hasMore). ' +
+      'report:true with organizationId: instead, questions asked of teams by team and by asker, ' +
+      'median time to claim and answer, and the longest waiting.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -187,6 +189,12 @@ export const QUESTION_TOOLS = [
         },
         limit: { type: 'number', description: 'Page size (default 50, max 200)' },
         offset: { type: 'number', description: 'Rows to skip (default 0)' },
+        report: {
+          type: 'boolean',
+          description: 'The team routing report for organizationId (projectId: one project, else every ' +
+            'project you can read)',
+        },
+        days: { type: 'number', description: 'With report: the window in days (default 30, max 365)' },
       },
     },
   },

@@ -154,6 +154,14 @@ describe('Design Operations', () => {
       expect(result.design).not.toHaveProperty('webUrl');
     });
 
+    it('asks for the approval history with includeApprovalHistory (T:4987)', async () => {
+      const approvalHistory = { designId: 'des-1', changes: [{ from: 'waiting', to: 'approved' }], hasMore: false };
+      mockCallEzmodoAPI.mockResolvedValueOnce({ design: { id: 'des-1', slug: 'hero', organizationId: 'org-1' }, approvalHistory });
+      const result = await getDesign({ designId: 'des-1', includeApprovalHistory: true, inline: true });
+      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpGetDesign', { designId: 'des-1', includeApprovalHistory: true });
+      expect(result.approvalHistory).toEqual(approvalHistory);
+    });
+
     it('passes organizationId through so designId can be a slug', async () => {
       mockCallEzmodoAPI.mockResolvedValueOnce({ design: { id: 'des-1', slug: 'hero', organizationId: 'org-1' } });
       await getDesign({ designId: 'hero', organizationId: 'org-1' });
@@ -403,6 +411,19 @@ describe('Design Operations', () => {
 
       mockCallEzmodoAPI.mockResolvedValueOnce({ designs: [] });
       await listDesigns({ organizationId: 'org-1', linkedTo: [] });
+      expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpListDesigns', { organizationId: 'org-1' });
+    });
+
+    it('joins notLinkedTo types into one parameter (T:4989)', async () => {
+      mockCallEzmodoAPI.mockResolvedValueOnce({ designs: [], total: 0, hasMore: false });
+      await listDesigns({ organizationId: 'org-1', notLinkedTo: ['feature', 'epic'] });
+      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListDesigns', {
+        organizationId: 'org-1',
+        notLinkedTo: 'feature,epic',
+      });
+
+      mockCallEzmodoAPI.mockResolvedValueOnce({ designs: [] });
+      await listDesigns({ organizationId: 'org-1', notLinkedTo: [] });
       expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpListDesigns', { organizationId: 'org-1' });
     });
 

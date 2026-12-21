@@ -11,6 +11,8 @@ export const ENDPOINT_MAP = {
   // Organizations
   'mcpListOrganizations': { route: 'mcp/v1/organizations', method: 'GET' },
   'mcpGetDefaultOrganization': { route: 'mcp/v1/organizations/default', method: 'GET' },
+  // Workspace audit log, owners and admins (E-378 T:4892).
+  'mcpGetAuditLog': { route: 'mcp/v1/audit-log', method: 'GET' },
 
   // Projects (primary)
   'mcpListProjects': { route: 'mcp/v1/projects', method: 'GET' },
@@ -466,6 +468,7 @@ export const ENDPOINT_MAP = {
   // E-381 T:4864: move a question to a team.
   'mcpRouteQuestion': { route: 'mcp/v1/questions/route', method: 'POST' },
   'mcpListQuestions': { route: 'mcp/v1/questions', method: 'GET' },
+  'mcpQuestionsReport': { route: 'mcp/v1/questions/report', method: 'GET' },
   'mcpWaitQuestions': { route: 'mcp/v1/questions/wait', method: 'POST' },
 
   // Recurring task schedules (E-211) — "what task to create, on what cadence".

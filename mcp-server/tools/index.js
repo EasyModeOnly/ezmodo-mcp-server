@@ -9,6 +9,7 @@
  */
 
 import { ORGANIZATION_TOOLS } from './organizations.js';
+import { AUDIT_LOG_TOOLS } from './audit-log.js';
 import { PROJECT_TOOLS } from './projects.js';
 import { EPIC_TOOLS } from './epics.js';
 import { MILESTONE_TOOLS } from './milestones.js';
@@ -59,6 +60,7 @@ export const TOOLS = [
   // server has a credential, so it should be the one an agent notices.
   ...AUTH_TOOLS,
   ...ORGANIZATION_TOOLS,
+  ...AUDIT_LOG_TOOLS,
   ...PROJECT_TOOLS,
   ...EPIC_TOOLS,
   ...MILESTONE_TOOLS,

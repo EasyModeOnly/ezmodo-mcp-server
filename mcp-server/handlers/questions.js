@@ -108,6 +108,7 @@ async function waitForAnswer({ questionId, questionIds, timeoutSeconds }) {
  */
 export async function listQuestions(args = {}) {
   const { taskId, epicId, organizationId, answeredSince, status, unseen, limit, offset } = args;
+  if (args.report) return questionsReport(args);
   if (!taskId && !epicId && !organizationId) {
     throw new Error('Pass taskId, epicId, or organizationId');
   }
@@ -121,6 +122,20 @@ export async function listQuestions(args = {}) {
     // The asking session reading its own open questions counts as it
     // checking for answers (#3893).
     sessionId: getAgentSessionId() ?? undefined,
+  }));
+}
+
+/**
+ * list_questions report:true (E-381 T:4868): questions asked of teams, by
+ * team and by asker, with median time to claim and answer and the longest
+ * waiting. Workspace-wide unless projectId is passed: unlike the list, the
+ * report is not narrowed to the checkout's project, because comparing
+ * teams across projects is what it is for.
+ */
+async function questionsReport({ organizationId, projectId, days }) {
+  if (!organizationId) throw new Error('report needs organizationId');
+  return callEzmodoAPI('mcpQuestionsReport', compact({
+    organizationId, projectId, days: days || undefined,
   }));
 }
 

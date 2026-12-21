@@ -8,6 +8,7 @@
 
 import * as judgeHandlers from './judge.js';
 import * as organizationHandlers from './organizations.js';
+import * as auditLogHandlers from './audit-log.js';
 import * as projectHandlers from './projects.js';
 import * as epicHandlers from './epics.js';
 import * as milestoneHandlers from './milestones.js';
@@ -67,6 +68,7 @@ export const HANDLERS = {
   organize_imports: codeOpsHandlers.organizeImports,
   // Organizations
   get_organization: organizationHandlers.getOrganization,
+  get_audit_log: auditLogHandlers.getAuditLog,
 
   // Projects
   manage_project: projectHandlers.manageProject,

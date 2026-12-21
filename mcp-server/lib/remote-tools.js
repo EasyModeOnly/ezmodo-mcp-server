@@ -83,6 +83,7 @@ export const REMOTE_SAFE_TOOLS = Object.freeze([
   'get_access',
   'get_ai_insights',
   'get_attachment_url',
+  'get_audit_log',
   'get_catalog',
   'get_catalog_diff',
   'get_changelog_entry',

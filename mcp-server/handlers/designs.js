@@ -53,7 +53,7 @@ export async function manageDesign(args) {
 export async function getDesign(args) {
   const {
     includeLinks, designId, designIds, organizationId, linkedType, linkedId, inline, overwriteLocal,
-    includeHistory, historyEntryId, diffFrom, diffTo, historyLimit, historyBefore,
+    includeHistory, historyEntryId, diffFrom, diffTo, historyLimit, historyBefore, includeApprovalHistory,
     ...filters
   } = args;
   const fileOpts = { inline, overwriteLocal };
@@ -82,7 +82,10 @@ export async function getDesign(args) {
 
   if (designId) {
     // designId may be a slug when organizationId is given (#3490).
-    const fetched = await callEzmodoAPI('mcpGetDesign', organizationId ? { designId, organizationId } : { designId });
+    const query = organizationId ? { designId, organizationId } : { designId };
+    // The design's approval changes, newest first (T:4987).
+    if (includeApprovalHistory) query.includeApprovalHistory = true;
+    const fetched = await callEzmodoAPI('mcpGetDesign', query);
     const result = fetched?.design ? { ...fetched, ...(await toLocal(fetched.design, fileOpts)) } : fetched;
     await withWebUrl(result?.design);
     if (includeLinks) {
@@ -111,6 +114,8 @@ export async function listDesigns(args) {
   if (args.includeOrgWide != null) params.includeOrgWide = args.includeOrgWide;
   if (Array.isArray(args.statuses) && args.statuses.length > 0) params.status = args.statuses.join(',');
   if (Array.isArray(args.linkedTo) && args.linkedTo.length > 0) params.linkedTo = args.linkedTo.join(',');
+  // Designs linked to no feature / no epic (T:4989).
+  if (Array.isArray(args.notLinkedTo) && args.notLinkedTo.length > 0) params.notLinkedTo = args.notLinkedTo.join(',');
   if (Array.isArray(args.approval) && args.approval.length > 0) params.approval = args.approval.join(',');
   for (const k of ['search', 'theme', 'source', 'sortBy', 'sortDir']) {
     if (args[k]) params[k] = args[k];
