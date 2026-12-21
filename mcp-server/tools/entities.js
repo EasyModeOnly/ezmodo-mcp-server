@@ -125,7 +125,9 @@ export const ENTITY_TOOLS = [
       'leads it (you then stay on as a member). Every member and the leader must be active members of the ' +
       'organization, or nothing is created. Needs the write:teams permission. ' +
       '"list_routable": the teams a question can be routed to (archived ones left out), with the topics each ' +
-      'answers, its default owner and members. "set_routing" (workspace admin or the team\'s lead): topics ' +
+      'answers, its default owner and members; with projectId each team that can\'t take a question about ' +
+      'that project says why (unavailableReason, unavailableMessage), and routing to it is refused. ' +
+      '"set_routing" (workspace admin or the team\'s lead): topics ' +
       'REPLACES what the team answers, each a workspace tag (list_tags) with a one-line description; ' +
       'a topic belongs to one team; defaultOwnerId is the member assigned its questions; escalationContactId ' +
       'hears about unanswered ones ("" clears either). ' +
@@ -142,6 +144,10 @@ export const ENTITY_TOOLS = [
         teamId: {
           type: 'string',
           description: 'set_routing, update: the team',
+        },
+        projectId: {
+          type: 'string',
+          description: 'list_routable: the project the question is about, to see which teams can take it',
         },
         parentTeamId: {
           type: 'string',

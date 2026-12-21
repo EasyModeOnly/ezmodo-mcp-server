@@ -144,7 +144,7 @@ describe('answered while you were away', () => {
     });
     try {
       const ctx = await getCurrentProjectContext({ workingDirectory: dir });
-      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListRoutableTeams', { organizationId: 'o1' });
+      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListRoutableTeams', { organizationId: 'o1', projectId: 'p1' });
       expect(ctx.routableTeams).toEqual([
         { id: 't1', name: 'Security', topics: [{ name: 'HIPAA', description: 'Patient data' }], hasDefaultOwner: true },
       ]);
@@ -158,6 +158,27 @@ describe('answered while you were away', () => {
     mockCallEzmodoAPI.mockRejectedValueOnce(new Error('503'));
     await expect(fetchRoutableTeams('o1')).resolves.toEqual([]);
     await expect(fetchRoutableTeams(undefined)).resolves.toEqual([]);
+  });
+
+  it('fetchRoutableTeams leaves out teams that cannot see the project (T:4995)', async () => {
+    mockCallEzmodoAPI.mockReset();
+    mockCallEzmodoAPI.mockResolvedValueOnce({ data: { teams: [
+      { id: 't1', name: 'Security', topics: [] },
+      { id: 't2', name: 'Ops', topics: [], unavailableReason: 'cannot_see_project', unavailableMessage: "Can't see the Pipelines project" },
+    ] } });
+    await expect(fetchRoutableTeams('o1', 'p1')).resolves.toEqual([
+      { id: 't1', name: 'Security', topics: [], hasDefaultOwner: false },
+    ]);
+    expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListRoutableTeams', { organizationId: 'o1', projectId: 'p1' });
+  });
+
+  it('fetchRoutableTeams falls back to the plain list when the project lookup fails', async () => {
+    mockCallEzmodoAPI.mockReset();
+    mockCallEzmodoAPI
+      .mockRejectedValueOnce(new Error('404'))
+      .mockResolvedValueOnce({ teams: [{ id: 't1', name: 'Security', topics: [] }] });
+    await expect(fetchRoutableTeams('o1', 'p9')).resolves.toHaveLength(1);
+    expect(mockCallEzmodoAPI).toHaveBeenLastCalledWith('mcpListRoutableTeams', { organizationId: 'o1' });
   });
 
   it('manage_question asks a team by topic and routes one (E-381 T:4864)', async () => {

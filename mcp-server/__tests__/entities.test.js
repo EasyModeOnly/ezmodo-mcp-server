@@ -183,6 +183,12 @@ describe('Entity Operations', () => {
         expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListRoutableTeams', { organizationId: 'org-1' });
       });
 
+      it('list_routable passes projectId so each team says whether it can take it (T:4995)', async () => {
+        mockCallEzmodoAPI.mockResolvedValueOnce({ success: true, teams: [], total: 0 });
+        await manageTeam({ action: 'list_routable', organizationId: 'org-1', projectId: 'p-1' });
+        expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpListRoutableTeams', { organizationId: 'org-1', projectId: 'p-1' });
+      });
+
       it('set_routing sends only the fields given', async () => {
         mockCallEzmodoAPI.mockResolvedValueOnce({ success: true });
         const topics = [{ tagId: 'tag-1', description: 'study design' }];

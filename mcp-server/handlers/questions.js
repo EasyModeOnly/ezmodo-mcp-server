@@ -181,17 +181,17 @@ const MAX_CONTEXT_TEAMS = 30;
  * question the developer cannot answer goes to the team whose topics match
  * (manage_question / manage_decision with teamId or topic). Fetched live, not
  * cached in config.json, because a team can stop taking agents' questions at
- * any time. Teams that do not take agents' questions are left out. Best
- * effort: session start must not fail because of it.
+ * any time. Teams that do not take agents' questions are left out, and so,
+ * given the checkout's projectId, are teams nobody on which can see that
+ * project (T:4995): routing to them is refused. Best effort: session start
+ * must not fail because of it.
  */
-export async function fetchRoutableTeams(organizationId) {
+export async function fetchRoutableTeams(organizationId, projectId) {
   if (!organizationId) return [];
   try {
-    const result = await callEzmodoAPI('mcpListRoutableTeams', { organizationId });
-    const data = result?.data ?? result;
-    const teams = Array.isArray(data?.teams) ? data.teams : [];
+    const teams = await routableTeams(organizationId, projectId);
     return teams
-      .filter((t) => t && t.acceptsAgentQuestions !== false)
+      .filter((t) => t && t.acceptsAgentQuestions !== false && !t.unavailableReason)
       .slice(0, MAX_CONTEXT_TEAMS)
       .map((t) => ({
         id: t.id,
@@ -206,6 +206,27 @@ export async function fetchRoutableTeams(organizationId) {
   } catch {
     return [];
   }
+}
+
+/**
+ * The routable teams, each saying whether it can take a question about
+ * projectId. An older API, or a project the key cannot open, falls back to
+ * the plain list rather than listing nothing.
+ */
+async function routableTeams(organizationId, projectId) {
+  const read = async (params) => {
+    const result = await callEzmodoAPI('mcpListRoutableTeams', params);
+    const data = result?.data ?? result;
+    return Array.isArray(data?.teams) ? data.teams : [];
+  };
+  if (projectId) {
+    try {
+      return await read({ organizationId, projectId });
+    } catch {
+      // fall through to the plain list
+    }
+  }
+  return read({ organizationId });
 }
 
 /** Drops undefined values so they are not sent as empty fields. */

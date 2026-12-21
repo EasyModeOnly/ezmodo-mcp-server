@@ -34,7 +34,8 @@ export async function manageTeam(args) {
   switch (action) {
   case 'create': return createTeam(params);
   case 'update': return updateTeam(params);
-  case 'list_routable': return callEzmodoAPI('mcpListRoutableTeams', pickDefined(params, ['organizationId']));
+  case 'list_routable':
+    return callEzmodoAPI('mcpListRoutableTeams', pickDefined(params, ['organizationId', 'projectId']));
   case 'set_routing': return setTeamRouting(params);
   default: throw new Error(`Unknown action: ${action}`);
   }

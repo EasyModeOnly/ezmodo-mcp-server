@@ -485,7 +485,7 @@ async function withAnsweredWhileAway(organizationId, context) {
     // Only this checkout's project: answers meant for another project's
     // sessions are left for them (T:4896).
     answeredWhileAway(organizationId, context.projectId),
-    fetchRoutableTeams(organizationId),
+    fetchRoutableTeams(organizationId, context.projectId),
   ]);
   const out = away.length > 0 ? { answeredWhileAway: away, ...context } : context;
   return routableTeams.length > 0 ? { ...out, routableTeams } : out;

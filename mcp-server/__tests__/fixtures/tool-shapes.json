@@ -6991,6 +6991,9 @@
      "teamId": {
       "type": "string"
      },
+     "projectId": {
+      "type": "string"
+     },
      "parentTeamId": {
       "type": "string"
      },
