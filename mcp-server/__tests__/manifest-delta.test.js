@@ -184,4 +184,12 @@ describe('summarizeManifestResult', () => {
       skipped: expect.stringContaining('no manifest yet'),
     });
   });
+
+  // T:5000: rebuild_manifest cannot create a first manifest, so naming it
+  // sent agents in a circle. Only the desktop app generates one.
+  it('points a missing manifest at the desktop app, not rebuild_manifest', () => {
+    const { skipped } = summarizeManifestResult({ manifestMissing: true });
+    expect(skipped).not.toMatch(/rebuild_manifest/);
+    expect(skipped).toMatch(/desktop app/);
+  });
 });

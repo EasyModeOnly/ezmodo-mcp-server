@@ -95,7 +95,7 @@ export const TESTING_TOOLS = [
         externalKey: {
           type: 'string',
           description: 'The id a test runner reports for this case (JUnit classname.name), which CI results ' +
-            'match on; unique per project. "" clears it. Update only.',
+            'match on; unique per project. Used by create and update; on update "" clears it.',
         },
         // --- Create-only fields ---
         originTaskId: {

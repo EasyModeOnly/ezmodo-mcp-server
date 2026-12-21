@@ -24,8 +24,13 @@ export const MANIFEST_FOLLOW_UP_INSTRUCTION =
   'integrations, gotchas) for every path in needsSummary, and for a path in reviewSummary only ' +
   'if this commit changed what that file does.';
 
+// rebuild_manifest used to be named here, but it only refreshes a manifest a
+// checkout already has, and the API will not start one from a commit's worth
+// of entries, so the hint sent agents in a circle (T:5000). The desktop app is
+// the only thing that generates and uploads a first manifest.
 export const MANIFEST_MISSING_MESSAGE =
-  'project has no manifest yet — generate one with the desktop app or rebuild_manifest';
+  'project has no manifest yet, so none was updated. Only the ezmodo desktop app generates a first ' +
+  'manifest; the commit, its files and feature links were recorded without one. Nothing to do here.';
 
 // ============================================================================
 // Scope: which paths belong in the manifest
