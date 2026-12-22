@@ -8928,6 +8928,9 @@
      },
      "offset": {
       "type": "number"
+     },
+     "sharedWithMe": {
+      "type": "boolean"
      }
     }
    },
@@ -8966,7 +8969,10 @@
        "move",
        "move_to_workspace",
        "pin",
-       "promote"
+       "promote",
+       "share",
+       "unshare",
+       "list_shares"
       ]
      },
      "noteId": {
@@ -8985,6 +8991,21 @@
       "type": "string"
      },
      "workspaceId": {
+      "type": "string"
+     },
+     "userIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "teamIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "shareId": {
       "type": "string"
      },
      "isPinned": {

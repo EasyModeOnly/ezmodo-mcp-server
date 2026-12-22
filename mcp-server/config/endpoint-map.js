@@ -614,6 +614,12 @@ export const ENDPOINT_MAP = {
   'mcpPromoteNote': { route: 'mcp/v1/notes/{noteId}/promote', method: 'POST' },
   // E:384: move a note to the caller's desk in another workspace.
   'mcpMoveNote': { route: 'mcp/v1/notes/{noteId}/move', method: 'POST' },
+  // T:5029: share a note, read only, with people or teams of its workspace;
+  // and the notes others shared with the caller.
+  'mcpListNoteShares': { route: 'mcp/v1/notes/{noteId}/shares', method: 'GET' },
+  'mcpShareNote': { route: 'mcp/v1/notes/{noteId}/shares', method: 'POST' },
+  'mcpUnshareNote': { route: 'mcp/v1/notes/{noteId}/shares/{shareId}', method: 'DELETE' },
+  'mcpListSharedNotes': { route: 'mcp/v1/notes/shared', method: 'GET' },
   'mcpListNoteFolders': { route: 'mcp/v1/notes/folders', method: 'GET' },
   'mcpCreateNoteFolder': { route: 'mcp/v1/notes/folders', method: 'POST' },
   'mcpUpdateNoteFolder': { route: 'mcp/v1/notes/folders/{folderId}', method: 'PATCH' },

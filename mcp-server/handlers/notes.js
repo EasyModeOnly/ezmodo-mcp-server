@@ -2,7 +2,8 @@
  * Note Handlers (E-204)
  * Handler functions for the personal-notes MCP tools.
  *
- * manageNote dispatches create/update/delete/move/pin/promote;
+ * manageNote dispatches create/update/delete/move/pin/promote and the
+ * sharing actions (T:5029: share, unshare, list_shares);
  * manageNoteFolder dispatches list/create/rename/move/delete.
  * move and pin are conveniences over the one update route, so an agent does not
  * have to know that "move to root" is an empty folderId.
@@ -11,7 +12,12 @@
 import { callEzmodoAPI } from '../lib/http-client.js';
 
 export async function listNotes(args) {
-  return callEzmodoAPI('mcpListNotes', args || {});
+  const { sharedWithMe, ...rest } = args || {};
+  // T:5029: the notes other people shared with the caller, read only.
+  if (sharedWithMe) {
+    return callEzmodoAPI('mcpListSharedNotes', pick(rest, ['workspaceId', 'query', 'limit', 'offset']));
+  }
+  return callEzmodoAPI('mcpListNotes', rest);
 }
 
 export async function getNote(args) {
@@ -31,6 +37,9 @@ export async function manageNote(args) {
   case 'move_to_workspace': return moveNoteToWorkspace(params);
   case 'pin': return pinNote(params);
   case 'promote': return promoteNote(params);
+  case 'share': return shareNote(params);
+  case 'unshare': return unshareNote(params);
+  case 'list_shares': return listNoteShares(params);
   default: throw new Error(`Unknown action: ${action}`);
   }
 }
@@ -137,6 +146,28 @@ async function promoteNote(params) {
       'featureId',
     ]),
   });
+}
+
+// T:5029: read only, with active members or teams of the note's workspace.
+async function shareNote(params) {
+  requireField(params, 'noteId', 'share');
+  const userIds = Array.isArray(params.userIds) ? params.userIds : [];
+  const teamIds = Array.isArray(params.teamIds) ? params.teamIds : [];
+  if (userIds.length === 0 && teamIds.length === 0) {
+    throw new Error('userIds or teamIds is required for share');
+  }
+  return callEzmodoAPI('mcpShareNote', { noteId: params.noteId, userIds, teamIds });
+}
+
+async function unshareNote(params) {
+  requireField(params, 'noteId', 'unshare');
+  requireField(params, 'shareId', 'unshare');
+  return callEzmodoAPI('mcpUnshareNote', { noteId: params.noteId, shareId: params.shareId });
+}
+
+async function listNoteShares(params) {
+  requireField(params, 'noteId', 'list_shares');
+  return callEzmodoAPI('mcpListNoteShares', { noteId: params.noteId });
 }
 
 async function createNoteFolder(params) {

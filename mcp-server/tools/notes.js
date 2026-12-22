@@ -4,7 +4,9 @@
  *
  * Notes are PRIVATE to the user: they live on the user's own desk in a
  * workspace (their personal workspace unless workspaceId names another, E:384),
- * are never visible to teammates, and are reachable from any organization.
+ * are never visible to teammates unless the owner shares one, read only, with
+ * people or teams of its workspace (T:5029), and are reachable from any
+ * organization.
  * Content goes in and comes out as markdown. A note can be
  * promoted into a task, bug or epic in a real project, which links the new
  * item back to the note.
@@ -14,7 +16,8 @@
  */
 
 const PRIVACY =
-  'Notes are the user\'s PRIVATE scratch notes, never shown to teammates. Each person ' +
+  'Notes are the user\'s PRIVATE scratch notes, never shown to teammates unless the user ' +
+  'shares one. Each person ' +
   'has a desk in each workspace they use; without workspaceId notes live in their ' +
   'personal workspace, the same whichever organization is active.';
 
@@ -61,7 +64,12 @@ export const NOTE_TOOLS = [
         },
         offset: {
           type: 'number',
-          description: 'Rows to skip for workspaceId "all"; the answer says hasMore and total',
+          description: 'Rows to skip for workspaceId "all" or sharedWithMe; the answer says hasMore and total',
+        },
+        sharedWithMe: {
+          type: 'boolean',
+          description: 'List the notes other people shared with you (read only), with each ' +
+            'owner and workspace, instead of your own',
         },
       },
     },
@@ -70,7 +78,8 @@ export const NOTE_TOOLS = [
     name: 'get_note',
     description: `Get one personal note with its full content as markdown. ${MARKDOWN_FORMAT} ` +
       `${MARKDOWN_SAFETY} Check markdownLossless before rewriting a note with manage_note ` +
-      `content: when it is false, use append instead. ${PRIVACY}`,
+      'content: when it is false, use append instead. Also opens a note someone shared ' +
+      `with you: access is "view" (read only, never edit it) or "owner". ${PRIVACY}`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -84,15 +93,18 @@ export const NOTE_TOOLS = [
   },
   {
     name: 'manage_note',
-    description: `Create, edit, move, pin, delete or promote a personal note. ${PRIVACY} ` +
+    description: `Create, edit, move, pin, delete, promote or share a personal note. ${PRIVACY} ` +
       'Content is markdown. "promote" turns the note into a task, bug or epic in a ' +
-      'project of the user\'s choosing and links the new item back to the note.',
+      'project of the user\'s choosing and links the new item back to the note. ' +
+      '"share" lets people or teams of the note\'s workspace READ it (never edit); only ' +
+      'its owner shares, and moving it to another workspace stops the sharing.',
     inputSchema: {
       type: 'object',
       properties: {
         action: {
           type: 'string',
-          enum: ['create', 'update', 'delete', 'move', 'move_to_workspace', 'pin', 'promote'],
+          enum: ['create', 'update', 'delete', 'move', 'move_to_workspace', 'pin', 'promote',
+            'share', 'unshare', 'list_shares'],
           description: 'Action to perform',
         },
         noteId: {
@@ -126,6 +138,20 @@ export const NOTE_TOOLS = [
           description: 'Workspace whose desk holds the note (create; omit for the personal ' +
             'workspace). For move_to_workspace: the workspace to move it to (it lands outside ' +
             'any folder).',
+        },
+        userIds: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'share: user ids of active members of the note\'s workspace',
+        },
+        teamIds: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'share: team ids of the note\'s workspace; whoever is in the team can read it',
+        },
+        shareId: {
+          type: 'string',
+          description: 'unshare: the share to remove (from list_shares or share)',
         },
         isPinned: {
           type: 'boolean',
