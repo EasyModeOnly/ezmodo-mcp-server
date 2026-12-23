@@ -9,7 +9,7 @@ export const AUDIT_LOG_TOOLS = [
     name: 'get_audit_log',
     description: 'Read the workspace audit log: who changed what and when, newest first, with ' +
       'agent actions marked "via" the person whose key they used. Owners and admins of a team ' +
-      'workspace only (personal workspaces have none). Each entry has the actor, action, item ' +
+      'workspace only (personal workspaces have none); an API key needs full access. Each entry has the actor, action, item ' +
       '(title, number, project), source and each change with old and new values; ids of other ' +
       'items are already names. PAGED: pass nextCursor back as cursor while hasMore is true. ' +
       'Filters combine with AND; list values within one filter combine with OR. ' +
