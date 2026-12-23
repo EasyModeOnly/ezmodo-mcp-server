@@ -41,8 +41,15 @@ describe('readCliCredential — credentials file', () => {
 
     expect(readCliCredential()).toEqual({
       key: 'ezm_sk_realkey',
+      host: null,
       source: 'ezmodo CLI credentials file',
     });
+  });
+
+  it('reads the host the key was saved for (T:5114)', () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(JSON.stringify({ apiKey: 'ezm_sk_a', host: 'https://pm.example' }));
+    expect(readCliCredential().host).toBe('https://pm.example');
   });
 
   // #2843: the pre-rebrand ~/.config/zephly directory is no longer read.
@@ -100,6 +107,7 @@ describe('readCliCredential — Windows', () => {
 
     expect(readCliCredential()).toEqual({
       key: 'ezm_sk_windows',
+      host: null,
       source: 'ezmodo CLI credentials file',
     });
   });
@@ -112,12 +120,34 @@ describe('readCliCredential — Windows', () => {
 });
 
 describe('readCliCredential — macOS Keychain', () => {
+  /** Items by account; one that isn't there fails as `security` does, with 44. */
+  function keychain(items, missing = 44) {
+    mockExecFileSync.mockImplementation((_file, args) => {
+      const item = items[args[args.indexOf('-a') + 1]];
+      if (item === undefined) throw Object.assign(new Error('security failed'), { status: missing });
+      return item;
+    });
+  }
+
+  it('reads the host the key was saved for (T:5114)', () => {
+    setPlatform('darwin');
+    keychain({ 'api-key': 'ezm_sk_keychain\n', 'api-key-host': 'https://pm.example\n' });
+    expect(readCliCredential()).toMatchObject({ key: 'ezm_sk_keychain', host: 'https://pm.example' });
+  });
+
+  it('does not use a key whose host could not be read', () => {
+    setPlatform('darwin');
+    keychain({ 'api-key': 'ezm_sk_keychain\n' }, null); // timed out
+    expect(readCliCredential()).toBeNull();
+  });
+
   it('reads from the Keychain when there is no file', () => {
     setPlatform('darwin');
-    mockExecFileSync.mockReturnValue('ezm_sk_keychain\n');
+    keychain({ 'api-key': 'ezm_sk_keychain\n' });
 
     expect(readCliCredential()).toEqual({
       key: 'ezm_sk_keychain',
+      host: null,
       source: 'macOS Keychain (ezmodo CLI)',
     });
     expect(mockExecFileSync).toHaveBeenCalledWith(

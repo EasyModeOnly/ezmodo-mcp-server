@@ -121,6 +121,17 @@ describe('getAccessToken', () => {
     expect(mockClearTokens).not.toHaveBeenCalled();
   });
 
+  it("sends no refresh token to another environment's Keycloak, and keeps the sign-in (T:5114)", async () => {
+    mockReadTokens.mockReturnValue({
+      accessToken: 'old', refreshToken: 'r', issuer: 'https://auth.elsewhere.example/realms/ezmodo',
+    });
+    mockIsExpired.mockReturnValue(true);
+
+    expect(await getAccessToken()).toBeNull();
+    expect(mockFetch).not.toHaveBeenCalled();
+    expect(mockClearTokens).not.toHaveBeenCalled();
+  });
+
   it('returns null when an expired token has no refresh token at all', async () => {
     mockReadTokens.mockReturnValue({ accessToken: 'old' });
     mockIsExpired.mockReturnValue(true);

@@ -214,6 +214,8 @@ async function postToken(body) {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(body).toString(),
+    // The body holds a refresh token or a code, and a 307 would send it on.
+    redirect: 'error',
   });
 
   const text = await response.text();
@@ -364,6 +366,9 @@ export async function getAccessToken() {
   if (!tokens) return null;
   if (!isExpired(tokens)) return tokens.accessToken;
   if (!tokens.refreshToken) return null;
+  // Another environment's Keycloak (BUILD_ENV changed) has no use for this
+  // token, must not be handed it, and its 400 would sign the user out.
+  if (tokens.issuer && tokens.issuer !== getKeycloakEndpoints().issuer) return null;
 
   if (!refreshInFlight) {
     refreshInFlight = refreshTokens(tokens).finally(() => {

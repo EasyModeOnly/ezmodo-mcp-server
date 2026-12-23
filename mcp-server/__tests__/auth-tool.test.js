@@ -4,6 +4,8 @@ const mockBeginLogin = jest.fn();
 const mockGetSignedInIdentity = jest.fn();
 const mockSignOut = jest.fn();
 const mockGetApiKey = jest.fn();
+const mockGetApiUrl = jest.fn();
+const mockHostRefusal = jest.fn();
 const mockExecFile = jest.fn();
 
 jest.unstable_mockModule('../lib/oauth.js', () => ({
@@ -15,7 +17,7 @@ jest.unstable_mockModule('../lib/oauth.js', () => ({
 
 jest.unstable_mockModule('../lib/env.js', () => ({
   getApiKey: mockGetApiKey,
-  getApiUrl: jest.fn(),
+  getApiUrl: mockGetApiUrl,
 }));
 
 jest.unstable_mockModule('child_process', () => ({
@@ -28,6 +30,7 @@ jest.unstable_mockModule('child_process', () => ({
 const mockDescribeCliCredential = jest.fn();
 jest.unstable_mockModule('../lib/credentials.js', () => ({
   describeCliCredential: mockDescribeCliCredential,
+  hostRefusal: mockHostRefusal,
   resetCredentialCache: jest.fn(),
   // Not used by these tests, but imported by modules that
   // handlers/index.js and tools/index.js pull in.
@@ -57,6 +60,8 @@ beforeEach(() => {
   // never completes its flow.
   cancelPendingLogin();
   mockGetApiKey.mockReturnValue(undefined);
+  mockGetApiUrl.mockReturnValue(undefined);
+  mockHostRefusal.mockReturnValue(null);
   mockGetSignedInIdentity.mockReturnValue(null);
   mockDescribeCliCredential.mockReturnValue(null);
   // Browser launch "succeeds" unless a test says otherwise.
@@ -185,6 +190,25 @@ describe('status', () => {
     const result = await authenticate({ action: 'status' });
     expect(result.authenticated).toBe(false);
     expect(mockBeginLogin).not.toHaveBeenCalled();
+  });
+});
+
+// T:5114: a sign-in's token goes only to ezmodo's own hosts and this machine.
+describe('with calls going to another host', () => {
+  beforeEach(() => mockGetApiUrl.mockReturnValue('https://pm.example/api'));
+
+  it('starts no sign-in, and says why', async () => {
+    const result = await authenticate({ action: 'login' });
+    expect(result.authenticated).toBe(false);
+    expect(result.reason).toContain('https://pm.example');
+    expect(mockBeginLogin).not.toHaveBeenCalled();
+    expect(mockExecFile).not.toHaveBeenCalled();
+  });
+
+  it('does not report the sign-in as in use', async () => {
+    mockGetSignedInIdentity.mockReturnValue({ email: 'someone@example.com' });
+    mockHostRefusal.mockReturnValue(new Error('is for another host'));
+    expect(await authenticate({ action: 'status' })).toEqual({ authenticated: false, reason: 'is for another host' });
   });
 });
 

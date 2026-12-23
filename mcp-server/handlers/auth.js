@@ -20,7 +20,9 @@
 import { beginLogin, getSignedInIdentity, signOut } from '../lib/oauth.js';
 import { getApiKey } from '../lib/env.js';
 import { signInRequired } from '../lib/auth-guidance.js';
-import { describeCliCredential, resetCredentialCache } from '../lib/credentials.js';
+import { describeCliCredential, hostRefusal, resetCredentialCache } from '../lib/credentials.js';
+import { apiBaseUrl } from '../lib/api-base.js';
+import { signInRefusal, signInWorksWith } from '../lib/key-host.js';
 import { getLogger } from '../lib/logger.js';
 
 /**
@@ -92,6 +94,10 @@ export async function startSignIn({ reason } = {}) {
 async function login(reason) {
   const log = getLogger();
 
+  if (!signInWorksWith(apiBaseUrl())) {
+    return { authenticated: false, reason: signInRefusal(apiBaseUrl()).message };
+  }
+
   if (pending) {
     return {
       ...signInRequired({ authUrl: pending.authUrl, reason: 'A sign-in is already waiting.' }),
@@ -141,14 +147,15 @@ function status() {
     };
   }
 
+  const address = apiBaseUrl();
   const identity = getSignedInIdentity();
-  if (identity) {
+  if (identity && signInWorksWith(address)) {
     return { authenticated: true, source: 'OAuth', ...identity };
   }
 
   // Same order as lib/credentials.js resolveCredential(): the CLI's key is
   // used when there is nothing else, so status must say so (#2655).
-  const cli = describeCliCredential();
+  const cli = describeCliCredential(address);
   if (cli) {
     return {
       authenticated: true,
@@ -158,6 +165,9 @@ function status() {
         '`authenticate` would take precedence over it.',
     };
   }
+
+  const refused = hostRefusal(address);
+  if (refused) return { authenticated: false, reason: refused.message };
 
   return signInRequired({ reason: 'This server is not signed in.' });
 }

@@ -15,7 +15,8 @@ import { CONFIG } from './config/index.js';
 // The tool surface, shared with the HTTP entry point (http.js).
 import { createServer } from './lib/create-server.js';
 import { initLogger, getLogger } from './lib/logger.js';
-import { describeCredentialSync } from './lib/credentials.js';
+import { apiBaseUrl } from './lib/api-base.js';
+import { describeCredentialSync, hostRefusal } from './lib/credentials.js';
 import { startAgentSession } from './lib/agent-session.js';
 
 // ============================================================
@@ -38,20 +39,31 @@ const log = getLogger();
 // Nothing is resolved asynchronously here either: a stale token would make the
 // server block on Keycloak before it ever spoke MCP. The refresh happens on
 // the first call that needs one.
-const credential = describeCredentialSync();
+const apiUrl = apiBaseUrl();
+let credential = null;
+let refused = null;
+try {
+  credential = describeCredentialSync(apiUrl);
+  if (!credential) refused = hostRefusal(apiUrl);
+} catch (error) {
+  // EZMODO_API_URL isn't an address. Every call will say so; starting must not fail.
+  refused = error;
+}
 
 log.info('MCP server starting', {
   environment: CONFIG.environment,
-  apiUrl: CONFIG.apiUrl,
+  apiUrl,
   credentialSource: credential?.source ?? 'none',
 });
 console.error('🔧 ezmodo MCP Server Configuration:');
 console.error(`   Environment: ${CONFIG.environment} (build-time)`);
-console.error(`   API URL: ${CONFIG.apiUrl}`);
+console.error(`   API URL: ${apiUrl}`);
 if (credential) {
   // Name the source. A server that silently authenticates as whoever the CLI
   // happens to be logged in as, with no way to tell, is worse than one that fails.
   console.error(`   Credential: ${credential.detail ?? ''} (from ${credential.source})`);
+} else if (refused) {
+  console.error(`   Credential: none for this address. ${refused.message}`);
 } else {
   console.error('   Credential: none yet — the first tool call starts a browser sign-in');
   console.error(`   Or set EZMODO_API_KEY. Generate a key at: ${CONFIG.settingsUrl} (paid plans only)`);

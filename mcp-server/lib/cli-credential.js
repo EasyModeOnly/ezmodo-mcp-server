@@ -29,7 +29,7 @@ import { join } from 'path';
 import { configDir } from './user-paths.js';
 
 /**
- * The Linux/Windows path: `{ apiKey }` in the config directory, written by
+ * The Linux/Windows path: `{ apiKey, host }` in the config directory, written by
  * `ezmodo auth login --use-api-key` (0600 on Linux, a user-only ACL on
  * Windows). The CLI wrote nothing here on Windows until #3126.
  */
@@ -37,12 +37,39 @@ function fromCredentialsFile() {
   const path = join(configDir(), 'credentials');
   if (!existsSync(path)) return null;
   try {
-    const key = JSON.parse(readFileSync(path, 'utf-8'))?.apiKey;
-    if (typeof key === 'string' && key.trim()) return key.trim();
+    const saved = JSON.parse(readFileSync(path, 'utf-8'));
+    const text = (value) => (typeof value === 'string' && value.trim() ? value.trim() : null);
+    const key = text(saved?.apiKey);
+    if (key) return { key, host: text(saved.host) };
   } catch {
     // Unreadable or malformed — give up.
   }
   return null;
+}
+
+function keychainItem(account) {
+  return execFileSync(
+    'security',
+    ['find-generic-password', '-s', 'ezmodo-cli', '-a', account, '-w'],
+    { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 2000 }
+  ).trim();
+}
+
+/** What `security` exits with when there is no such item. */
+const KEYCHAIN_NOT_FOUND = 44;
+
+/**
+ * The host the key was saved for, null when it was saved before the CLI kept
+ * one. Any other failure (denied, timed out) throws, and the key is not used:
+ * not knowing its host is not the same as it having none.
+ */
+function keychainHost() {
+  try {
+    return keychainItem('api-key-host') || null;
+  } catch (error) {
+    if (error.status === KEYCHAIN_NOT_FOUND) return null;
+    throw error;
+  }
 }
 
 /**
@@ -59,12 +86,8 @@ function fromCredentialsFile() {
 function fromMacKeychain() {
   if (process.platform !== 'darwin') return null;
   try {
-    const key = execFileSync(
-      'security',
-      ['find-generic-password', '-s', 'ezmodo-cli', '-a', 'api-key', '-w'],
-      { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 2000 }
-    ).trim();
-    if (key) return key;
+    const key = keychainItem('api-key');
+    if (key) return { key, host: keychainHost() };
   } catch {
     // Not stored, no `security` binary, denied, or timed out. All of them
     // mean the same thing here: no key.
@@ -75,17 +98,18 @@ function fromMacKeychain() {
 /**
  * The CLI's stored key, or null. Never throws.
  *
- * Returns `{ key, source }` so the caller can tell the user WHERE the
+ * Returns `{ key, host, source }`. `host` is the one the key was saved for, or
+ * null; lib/key-host.js says where the key may go. `source` is there so the caller can tell the user WHERE the
  * credential came from. A server that silently authenticates as someone the
  * user did not choose is worse than one that fails.
  */
 export function readCliCredential() {
   try {
-    const fileKey = fromCredentialsFile();
-    if (fileKey) return { key: fileKey, source: 'ezmodo CLI credentials file' };
+    const fromFile = fromCredentialsFile();
+    if (fromFile) return { ...fromFile, source: 'ezmodo CLI credentials file' };
 
-    const keychainKey = fromMacKeychain();
-    if (keychainKey) return { key: keychainKey, source: 'macOS Keychain (ezmodo CLI)' };
+    const fromKeychain = fromMacKeychain();
+    if (fromKeychain) return { ...fromKeychain, source: 'macOS Keychain (ezmodo CLI)' };
   } catch {
     // Belt and braces. Nothing above should throw, and if something does, a
     // missing fallback must not take down the server.

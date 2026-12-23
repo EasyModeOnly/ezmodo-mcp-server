@@ -120,7 +120,10 @@ Resolved per call, in this order:
 ### Other environment variables
 
 - `EZMODO_API_URL` (optional): custom API URL. Defaults to production
-  (`https://ezmodo.com/api`).
+  (`https://ezmodo.com/api`). Set `EZMODO_API_KEY` beside it for your own
+  host: the browser sign-in goes only to ezmodo.com, its staging and dev hosts
+  and this machine, and a key the `ezmodo` CLI stored goes only to the host it
+  was saved for.
 - `EZMODO_OAUTH_SCOPES` (optional): space-separated scopes to request at
   sign-in.
 - `EZMODO_TOOLS` (optional): `core` or `all`. Listed in full, the tools

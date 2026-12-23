@@ -47,7 +47,7 @@ import { withRequestContext } from './lib/request-context.js';
 import { initLogger, getLogger } from './lib/logger.js';
 import { MCP_VERSION } from './lib/version.js';
 import { CONFIG } from './config/index.js';
-import { getApiUrl } from './lib/env.js';
+import { apiBaseUrl } from './lib/api-base.js';
 import { healthPaths, describeRejectedRequest } from './lib/http-diagnostics.js';
 
 // Structured: this process's stderr is read by Cloud Logging, not a person.
@@ -352,7 +352,7 @@ httpServer.listen(PORT, HOST, () => {
   // The RESOLVED url, not CONFIG.apiUrl: EZMODO_API_URL overrides it per call,
   // so printing the build-time default tells an operator pointing this at a
   // local stack the opposite of what is happening.
-  console.error(`   Environment: ${CONFIG.environment}   API URL: ${getApiUrl() || CONFIG.apiUrl}`);
+  console.error(`   Environment: ${CONFIG.environment}   API URL: ${apiBaseUrl()}`);
   console.error(`   Resource: ${PUBLIC_URL}`);
   console.error(`   Metadata: ${METADATA_URL}`);
   // Say so loudly rather than serving a metadata document with an empty

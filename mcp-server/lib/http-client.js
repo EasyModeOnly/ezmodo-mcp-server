@@ -6,10 +6,10 @@
 import fetch from 'node-fetch';
 import zlib from 'zlib';
 import { ENDPOINT_MAP } from '../config/endpoint-map.js';
-import { CONFIG } from '../config/index.js';
 import { MCP_VERSION } from './version.js';
 import { getLogger } from './logger.js';
-import { getApiUrl } from './env.js';
+import { apiBaseUrl } from './api-base.js';
+import { redirectRefusal } from './key-host.js';
 // Not getApiKey() directly. Two reasons, both about the credential belonging to
 // the CALL rather than the process: over HTTP one process serves many callers,
 // each with their own key (#2599); and over stdio the credential may be an
@@ -18,11 +18,10 @@ import { getApiUrl } from './env.js';
 import { resolveCredential } from './credentials.js';
 import { NOT_AUTHENTICATED } from './auth-guidance.js';
 
-// API base URL is resolved per-request (see callEzmodoAPI): getApiUrl() honors
-// the EZMODO_API_URL override; CONFIG.apiUrl is the build-time
-// default. Resolving per-call (not at module load) keeps it correct regardless
-// of when the env var is set, and lets a desktop/self-hosted runner point the
-// MCP server at a non-production API.
+// API base URL is resolved per-request (see callEzmodoAPI and lib/api-base.js).
+// Resolving per-call (not at module load) keeps it correct regardless of when
+// the env var is set, and lets a desktop/self-hosted runner point the MCP
+// server at a non-production API.
 
 /**
  * Bodies larger than this (bytes, uncompressed JSON) are gzip-compressed and
@@ -112,12 +111,13 @@ export async function callEzmodoAPI(endpoint, data) {
   data = rest;
 
   // Build URL - for GET and DELETE requests with data, append as query params
-  const apiUrl = getApiUrl() || CONFIG.apiUrl;
-  let url = `${apiUrl}/${route}`;
+  let url = `${apiBaseUrl()}/${route}`;
   let body = null;
 
   // Resolved per call, and awaited: an expired OAuth token refreshes here.
-  const credential = await resolveCredential();
+  // It gets this request's own URL, because a stored credential goes only to
+  // the host it is for; it throws when this isn't it (T:5114).
+  const credential = await resolveCredential(url);
   if (!credential) {
     // Coded, not just worded: lib/create-server.js turns this into sign-in
     // guidance for the agent, and matching on a message would break the first
@@ -166,7 +166,15 @@ export async function callEzmodoAPI(endpoint, data) {
     method,
     headers,
     body,
+    // The host was checked for this URL, not for wherever it redirects to.
+    // node-fetch keeps the Authorization header across ports and subdomains,
+    // and sends the body on with a 307 or 308.
+    redirect: credential.stored ? 'manual' : 'follow',
   });
+
+  if (credential.stored && response.status >= 300 && response.status < 400) {
+    throw redirectRefusal(url, response.headers?.get('location'));
+  }
 
   log.debug('API response', { endpoint, status: response.status });
 
