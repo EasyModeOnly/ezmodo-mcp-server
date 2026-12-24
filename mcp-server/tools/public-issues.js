@@ -37,7 +37,7 @@ export const PUBLIC_ISSUE_TOOLS = [
     name: 'list_issues',
     description: 'List a project\'s public issues, or (queue: true) its intake queue. ' + PUBLIC_MODEL +
       'The intake queue holds untriaged reports that arrived from outside the organization (public form, ' +
-      'widget, API, GitHub): each needs a decision — manage_issue publish_intake (becomes a public issue, ' +
+      'widget, API, GitHub, email): each needs a decision — manage_issue publish_intake (becomes a public issue, ' +
       'in your own public wording), convert_intake (tracked on an internal task only) or reject_intake. ' +
       'Queue items carry piiFindings: personal data or secrets in the report, which must stay out of the ' +
       'published wording. Private security reports are never in the queue and cannot be published. ' +
@@ -91,7 +91,7 @@ export const PUBLIC_ISSUE_TOOLS = [
       'Actions: ' +
       'publish_intake (feedbackId, title, body, type, labels?, taskId?) — publish an intake report as a public ' +
       'issue, REWRITTEN in public wording (do not copy the report verbatim if it holds personal data); ' +
-      'reject_intake (feedbackId, reason) — the reason may be emailed to the reporter, so write it for them; ' +
+      'reject_intake (feedbackId, reason) — the reason is emailed to the reporter when the item has hasReporterContact, so write it for them; ' +
       'convert_intake (feedbackId, taskId) — track the report on an internal task without publishing it; ' +
       'create (title, body?, type?, labels?, taskId?, state?) — a maintainer-authored issue, draft by default; ' +
       'update (number, title/body/type/labels/publicStatus/closeReason/taskId); ' +
