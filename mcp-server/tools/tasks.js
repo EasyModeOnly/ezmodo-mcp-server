@@ -387,7 +387,9 @@ export const TASK_TOOLS = [
         completionNotes: {
           type: 'string',
           description: 'What you did and did NOT do, and why. Send with update status:"in_review" (a ' +
-            'person completes it); the reviewer reads it.',
+            'person completes it); the reviewer reads it. On a task in_review or completed, sent alone they ' +
+            'replace its notes, if you wrote them, are its assignee, run its epic or administer the project ' +
+            '(else 403); other statuses ignore them.',
         },
         reason: {
           type: 'string',
@@ -582,7 +584,7 @@ export const TASK_TOOLS = [
     description: 'One task in full, by taskId, ref, or taskNumber + projectId (all of an epic\'s tasks: ' +
       'get_epic includeTasks). `reviewFeedback` on a task sent back from review: address it first. ' +
       '`answeredWhileAway` (each shown once): a person answered questions or decisions on the task; act ' +
-      'on those before continuing.',
+      'on those before continuing. `completionNotes`: its current ones.',
     inputSchema: {
       type: 'object',
       properties: {

@@ -25,7 +25,8 @@ export const KNOWLEDGE_LINT_TOOLS = [
       'entity\'s ref, title, a one-line `reason` and a `webUrl` where the entity has a page. Kinds and fixes:\n' +
       '- unresolved_ref: a typed ref (T:42, web/E:7, DOC:slug) that names nothing, in a task, epic or ' +
       'document title, description, comment or completion notes (detail.foundIn says which). Correct or ' +
-      'remove it there; check with resolve_refs. Legacy #42 / E-42 refs are counted in the note, not checked.\n' +
+      'remove it there (completion notes: manage_task update with corrected completionNotes; only the current ' +
+      'ones are checked); check with resolve_refs. Legacy #42 / E-42 refs are counted in the note, not checked.\n' +
       '- unlinked_document: a project document with no links in either direction. Link it to the feature, ' +
       'epic or task it describes (manage_link), or delete it.\n' +
       '- stale_fact: a fact past its staleAfter. manage_fact "confirm" it and "update" a new staleAfter, ' +
