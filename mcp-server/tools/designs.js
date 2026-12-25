@@ -122,7 +122,7 @@ export const DESIGN_TOOLS = [
         },
         expectedUpdatedAt: {
           type: 'string',
-          description: 'The updatedAt you read, exactly (update; required for restore). A design ' +
+          description: 'The updatedAt you read, exactly (update, set_approval; required for restore). A design ' +
             'changed since is refused with 409, not overwritten: fetch, reapply, retry. Always send it.',
         },
         // --- link / unlink fields ---
@@ -280,7 +280,7 @@ export const DESIGN_TOOLS = [
     name: 'list_designs',
     description: 'List an organization\'s Designs, optionally filtered by project, kind, status, theme ' +
       'surface, source, approval or a search. Returns one summary row per design (id, name, kind, status, ' +
-      'approval, openQuestionCount, summary, size, updatedAt), not its markup: fetch the ones you need ' +
+      'approval, approvalEdited, openQuestionCount, summary, size, updatedAt), not its markup: fetch the ones you need ' +
       'with get_design designIds. Paged: the answer carries total, hasMore and deprecatedCount; pass ' +
       'offset to read further. unit:"family" lists one row per family (a root and its descendants); ' +
       'membersOf pages one family\'s members.',
@@ -322,7 +322,8 @@ export const DESIGN_TOOLS = [
         },
         approval: {
           type: 'array',
-          items: { type: 'string', enum: ['waiting', 'changes_requested', 'approved', 'none'] },
+          items: { type: 'string', enum: ['waiting', 'changes_requested', 'approved', 'approved_edited', 'none'] },
+          description: 'approved_edited: approved, then html or css changed (approved finds them too)',
         },
         search: {
           type: 'string',
@@ -389,7 +390,7 @@ export const DESIGN_TOOLS = [
     name: 'get_design_system',
     description: 'Call this before authoring or designing any new UI, page, or component. Returns ' +
       'the house style as an INDEX: the chosen theme with its CSS tokens, plus one short row per ' +
-      'component and other theme (id, name, status, summary, size, updatedAt). Drafts are included ' +
+      'component and other theme (id, name, status, summary, size, updatedAt; approvalEdited: changed since it was approved). Drafts are included ' +
       'and labelled; deprecated designs are left out. It does not include component markup: pick the ' +
       'components relevant to what you are building and fetch them with get_design designIds. A ' +
       'project can have several themes, each owning code paths: pass `path`, the file you are about ' +

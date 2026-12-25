@@ -316,12 +316,17 @@ async function setThemePaths({ designId, pathsMode, paths }) {
 
 // Set a design's approval state by hand (T:4945): it wins until the next
 // approval question about the design is asked or answered.
-async function setDesignApproval({ designId, approval, note }) {
+async function setDesignApproval({ designId, approval, note, expectedUpdatedAt }) {
   if (!designId) throw new Error('designId is required for action "set_approval"');
   if (!approval) {
     throw new Error('approval is required for action "set_approval": waiting, changes_requested, approved or none');
   }
-  return callEzmodoAPI('mcpSetDesignApproval', { designId, state: approval, ...(note ? { note } : {}) });
+  return callEzmodoAPI('mcpSetDesignApproval', {
+    designId,
+    state: approval,
+    ...(note ? { note } : {}),
+    ...(expectedUpdatedAt ? { expectedUpdatedAt } : {}),
+  });
 }
 
 async function createDesign(args) {

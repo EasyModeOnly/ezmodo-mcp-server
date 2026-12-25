@@ -596,6 +596,14 @@ describe('Design Operations', () => {
       expect(result.approval.state).toBe('approved');
     });
 
+    it('set_approval sends the version that was read (T:5257)', async () => {
+      mockCallEzmodoAPI.mockResolvedValueOnce({ designId: 'd1', approval: { state: 'approved' } });
+      await manageDesign({ action: 'set_approval', designId: 'd1', approval: 'approved', expectedUpdatedAt: '2026-12-25T10:00:00.123456Z' });
+      expect(mockCallEzmodoAPI).toHaveBeenCalledWith('mcpSetDesignApproval', {
+        designId: 'd1', state: 'approved', expectedUpdatedAt: '2026-12-25T10:00:00.123456Z',
+      });
+    });
+
     it('set_approval clears with none and needs designId and approval', async () => {
       mockCallEzmodoAPI.mockResolvedValueOnce({ designId: 'd1', approval: null });
       await manageDesign({ action: 'set_approval', designId: 'd1', approval: 'none' });
