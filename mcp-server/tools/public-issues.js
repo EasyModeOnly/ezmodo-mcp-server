@@ -40,7 +40,8 @@ export const PUBLIC_ISSUE_TOOLS = [
       'widget, API, GitHub, email): each needs a decision — manage_issue publish_intake (becomes a public issue, ' +
       'in your own public wording), convert_intake (tracked on an internal task only) or reject_intake. ' +
       'Queue items carry piiFindings: personal data or secrets in the report, which must stay out of the ' +
-      'published wording. Private security reports are never in the queue and cannot be published. ' +
+      'published wording. Email addresses in a report read [removed]; they stay on the report, for people. `heldBack` counts ' +
+      'emails over a daily limit that wait outside the queue: only a person can let them in, on Issues → Inbox → Held back. Private security reports are never in the queue and cannot be published. ' +
       'Results are PAGED: read `total` and `hasMore`, not the row count.',
     inputSchema: {
       type: 'object',
